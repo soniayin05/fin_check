@@ -41,7 +41,7 @@ def main() -> int:
                                             "facts-report", "ratio", "build-index", "label-retrieval",
                                             "eval-retrieval", "answer-sheet", "score-answers", "verify-number", "compare-systems",
                                             "demo-memo", "ingest-memo", "extract-memo", "check-memo",
-                                            "check-workflow", "eval-faults", "traces", "export-traces", "serve", "freeze-eval"])
+                                            "check-workflow", "eval-faults", "traces", "export-traces", "serve", "freeze-eval", "eval-memo"])
     parser.add_argument("text", nargs="?", help="Claim for check, keywords for search, or an answer sheet path")
     parser.add_argument("--include-sec", action="store_true",
                         help="Also archive SEC Company Facts, 10-K filings and earnings releases")
@@ -59,6 +59,8 @@ def main() -> int:
     parser.add_argument("--cached-embeddings", action="store_true", help="Require cached vectors without making embedding API calls")
     parser.add_argument("--resume", action="store_true", help="Resume answer-sheet at the supplied CSV path")
     parser.add_argument("--facts", type=Path, help="Facts JSON. check/ratio/verify-number use SEC data when present")
+    parser.add_argument("--gold", type=Path, help="eval-memo: separately authored reference JSON")
+    parser.add_argument("--report", type=Path, help="eval-memo: optional verification report JSON")
     parser.add_argument("--operation", choices=["fact", "growth", "ratio"], default="fact")
     parser.add_argument("--measure", help="Metric or ratio name for verify-number")
     parser.add_argument("--value", help="Numeric literal as written in the claim, preserving decimal places")
@@ -95,6 +97,15 @@ def main() -> int:
                             'evals/dev/claims_stage4.jsonl' if args.command == 'compare-systems' else 'evals/dev/claims.jsonl')
     args.facts = facts_path(ROOT, args.command, args.facts)
     load_env(ROOT)
+    if args.command == 'eval-memo':
+        from .memo_eval import evaluate_memo
+        if not args.text or not args.gold:
+            parser.error('eval-memo requires claims.json and --gold reference.json')
+        try:
+            print(json.dumps(evaluate_memo(Path(args.text), args.gold, args.report), indent=2))
+        except (ValueError, OSError, KeyError, TypeError) as error:
+            parser.error(str(error))
+        return 0
     if args.command in {'traces','export-traces'}:
         from .trace_tools import summaries,export_summaries
         rows=summaries(ROOT,args.trace_scope,args.trace_tool,args.trace_status,args.text)

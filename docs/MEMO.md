@@ -157,3 +157,7 @@ The HTML report parses and all five source-page links resolve. Automated browser
 preview was unavailable in this environment, so HTML visual review remains a
 manual step. PDF page text/image checks and protocol regressions run in the
 test suite; the course's independent full-memo evaluation remains pending.
+
+## Offline reference evaluation
+
+Use `python3 -m fincheck eval-memo /absolute/path/claims.json --gold /absolute/path/reference.json --report /absolute/path/report.json` to measure exact extraction coverage and supplied reference metadata/verdict/correction fields. Omit `--report` for extraction-only evaluation. See `docs/FINALIZATION.md` for the schema, provenance requirements and exact-match limitations. No model calls are made. Independent memo gold remains pending.

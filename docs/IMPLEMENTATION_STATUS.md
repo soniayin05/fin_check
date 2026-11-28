@@ -7,14 +7,14 @@ has an older checkout with separate Git state and configuration.
 | Stage | Status | Remaining acceptance work |
 | --- | --- | --- |
 | SEC data | Pipeline and 546-row snapshot merged; 15 FY2024 core observations manually reconciled | Broader reconciliation; verify annual earnings-release selection |
-| Retrieval | Five methods implemented; 23 AI-assisted labels confirmed by Sonia; preliminary keyword/TF-IDF/BM25 comparison run | Resolve rq-07/rq-21, review rq-23 wording, pool embedding/hybrid candidates and run answer experiment |
+| Retrieval | Five methods implemented; 23 AI-assisted labels confirmed by Sonia; preliminary keyword/TF-IDF/BM25 comparison run | Independent held-out validation; F1 pooling and answer experiment completed November 28 (see FINALIZATION.md) |
 | Numeric agent tools | Merged into main | Broader claim interpretation evaluation |
 | Baseline and evaluation runner | Implemented: fixed baseline, shared scoring, repetitions, traces/statistics; full development batch recorded | Review 12 new variants and preselect repetitions; final frozen/held-out evaluation later |
 | Memo workflow | Implemented: PDF text/page images, exact-quote extraction, approval/qualifier gates, shared checking budgets, JSON/HTML report | Independently annotated multi-page memos, extraction coverage/atomicity/qualifier evaluation, scans/charts/OCR |
 | Reviewer workflow | Implemented: capability permissions, original-source reads, shared budgets/repairs; full development comparison recorded | Review gold and complete the final frozen evaluation; development results do not show a multi-agent advantage |
 | Recovery and observability experiments | Implemented: fifteen faults, recovery policy, case/scope/tool trace search and redacted export; full fault and prefetch contrast recorded | Final reporting; observed call reduction did not establish latency or quality gains |
 | Local interface | Implemented: PDF upload, claim approval, single/scoped checking, supplementary sources and annotated PDF | User acceptance/visual review and independent memo evaluation |
-| Offline mode and report history | Implemented: cached fact/growth/ratio form, persisted JSON/HTML, snapshot notices and safe reopening of memo/source pages; 145 tests and isolated-browser checks pass | Manual claim editor and independent memo-level development labels |
+| Offline mode and report history | Implemented: cached fact/growth/ratio form, persisted JSON/HTML, snapshot notices and safe reopening of memo/source pages; 145 tests and isolated-browser checks pass | Independent memo-level labels and UI acceptance; manual claim editor implemented |
 | Final evaluation and delivery | Freeze and guarded held-out commands implemented; final evaluation pending | Independently reviewed gold, final freeze, held-out run, interface/demo and write-up |
 
 November 27 evidence is documented in `docs/DEVELOPMENT_2026-11-27.md`.
@@ -72,8 +72,7 @@ model configuration in the active checkout's `.env` for ordinary CLI runs.
 ## Next stage
 
 Exercise `docs/WORKFLOW.md` and review claims against page images. Evaluate
-coverage on independently annotated memos. The final frozen comparison and
-embedding/hybrid candidate review also remain pending. Keep gold out of
+coverage on independently annotated memos. The final frozen held-out comparison remains pending. The embedding/hybrid candidate review and answer experiment are complete. Keep gold out of
 model/tool inputs; original sample development cases stay separate.
 Budget exhaustion yields `incomplete`; completed missing-evidence checks can
 yield `insufficient_evidence`.

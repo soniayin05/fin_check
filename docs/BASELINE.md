@@ -110,9 +110,9 @@ permission matrix and the separate fault/optimization experiments.
 This implements the evaluation infrastructure; it does not complete held-out
 testing or independent memo evaluation. Reserve a separate final
 claim set only after freezing sources and grading rules. Retrieval question
-labels now include the user's confirmation of AI-assisted review; rq-07 and
-rq-21 still require wording/source decisions. Embedding/hybrid pooling and the
-retrieval answer experiment remain pending.
+labels include the user's confirmation of AI-assisted review. rq-07/rq-21 are
+explicitly marked no-relevant-passage. Embedding/hybrid pooling and the answer
+experiment are complete; see `docs/FINALIZATION.md`.
 
 Source IDs are tied to the frozen local corpus. On another machine a newer
 download may produce a different index. The runner rejects missing expected
