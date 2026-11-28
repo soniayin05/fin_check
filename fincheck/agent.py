@@ -15,6 +15,7 @@ from .facts import METRICS
 from .ratios import RATIOS
 from .retrieval import PassageStore
 from .tools import FactStore, compare_growth, normalize_metric
+from .scope import checked_scope, validate_scope
 
 
 def declaration(name, description, properties, required):
@@ -166,12 +167,14 @@ class Agent:
         if not claim.strip() or len(claim) > 6000:
             raise ValueError("Enter one claim of 1–6000 characters.")
         messages = [{"role": "user", "parts": [{"text": claim}]}]
-        events, seen, calculations = [], {}, []
+        events, seen, calculations, lookups = [], {}, [], []
         planned, calls = False, 0
         fact_requested = False
         start = perf_counter()
 
         def finish(status, result):
+            if status == 'complete' and result.get('verdict') == 'insufficient_evidence':
+                result['checked_scope'] = checked_scope(lookups)
             return {"claim": claim, "status": status, "result": result, "events": events,
                     "model": self.model.model, "tool_calls": calls,
                     "latency_seconds": perf_counter() - start,
@@ -208,6 +211,8 @@ class Agent:
                     if name in {"calculate", "compare_growth", "get_financial_fact"}:
                         fact_requested = True
                     validate_args(name, args)
+                    if name in {'calculate', 'compare_growth', 'get_financial_fact', 'search_filings'}:
+                        validate_scope(claim, args)
                     if name == "record_plan":
                         if not args["plan"].strip():
                             raise ValueError("Plan cannot be empty")
@@ -256,6 +261,8 @@ class Agent:
                         seen.update({row["id"]: row for row in output.get("observations", [])})
                         if "calc_id" in output:
                             calculations.append(output)
+                    if name in {'calculate', 'compare_growth', 'get_financial_fact', 'search_filings'}:
+                        lookups.append(dict(args))
                 except (ValueError, KeyError, TypeError) as error:
                     output = {"error": str(error)}
                 events.append({"kind": "tool", "name": name, "input": args, "output": output,

@@ -93,6 +93,8 @@ def score_run(run, gold):
             continue
         wanted = normalize_company(gold[key]) if key == 'company' else gold[key]
         actual = calc.get(key)
+        if actual is None and result.get('verdict') == 'insufficient_evidence':
+            actual = (result.get('checked_scope') or {}).get(key)
         if key == 'company' and isinstance(actual, str):
             actual = normalize_company(actual)
         if actual is not None:
@@ -291,13 +293,15 @@ def comparison_command(args, parser, root, facts, passages):
         config=dict(max_calls=args.max_calls,max_turns=args.max_turns,retriever=passages.default_method,
                     temperature=0,pricing=pricing,case_ids=[c['id'] for c in cases])
         selected=args.systems.split(',')
-        if len(set(selected))!=len(selected) or len(selected)<2 or set(selected)-{'baseline','agent','multi','multi_prefetch'}:
-            raise ValueError('Choose distinct systems: baseline,agent,multi,multi_prefetch')
+        if len(set(selected))!=len(selected) or len(selected)<2 or set(selected)-{'baseline','agent','multi','multi_prefetch','multi_serial'}:
+            raise ValueError('Choose distinct systems: baseline,agent,multi,multi_prefetch,multi_serial')
         config['systems']=selected
         config.update(configuration(args,passages),split=args.split)
         if args.split=='heldout':
             if not args.freeze or args.cases.resolve().is_relative_to((Path(root)/'evals/dev').resolve()):
                 raise ValueError('Held-out runs need --freeze and an independently authored case file outside evals/dev')
+            from .protocol import validate_heldout
+            validate_heldout(root,args.cases,cases,args.freeze,getattr(args,'case_manifest',None),repeats,repeat_ids)
         if args.freeze:config['freeze_sha256']=verify(root,args.facts,config,args.freeze)
         if args.dry_run:
             print(json.dumps(dict(config,cases=len(cases),scheduled_runs=len(selected)*(len(cases)+(repeats-1)*len(repeat_ids)),
@@ -307,6 +311,7 @@ def comparison_command(args, parser, root, facts, passages):
         config['model']=model.model
         config['request_interval_seconds']=model.min_interval
         implementations={'baseline':FixedBaseline,'agent':Agent,'multi':Workflow,
+                         'multi_serial':lambda *a:Workflow(*a,batch_review=False),
                          'multi_prefetch':lambda *a:Workflow(*a,prefetch_fact=True)}
         systems={name:implementations[name](facts,passages,model,args.max_calls,args.max_turns) for name in selected}
         target,summary=run_comparison(root,cases,systems,args.facts,args.cases,config,repeats,repeat_ids)

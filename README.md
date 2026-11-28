@@ -162,3 +162,7 @@ remaining acceptance work.
 `.env`, downloaded sources, indexes, and local traces are ignored by Git. Never commit API keys or private documents. Commands load `.env` automatically without overriding existing environment variables. Keep reviewed final evaluation evidence in `evals/results/` for submission. Model access and quota depend on the account; configure `GEMINI_MODEL` if needed.
 
 The adapter follows Google's [generateContent API](https://ai.google.dev/api/generate-content). It uses Python's standard library so the first implementation is easy to inspect. No open-source license is selected for this course project. Write course reports in your own words and understand the submitted code.
+
+## Final rubric evaluation
+
+See [RUBRIC_EXECUTION.md](docs/RUBRIC_EXECUTION.md) for scope guards, serial/batched review comparison, complete per-case exports, author manual grading, frozen held-out requirements and submission evidence. `export-eval` creates blank manual grading fields; no AI score is relabeled human.

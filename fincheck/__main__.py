@@ -41,7 +41,7 @@ def main() -> int:
                                             "facts-report", "ratio", "build-index", "label-retrieval",
                                             "eval-retrieval", "answer-sheet", "score-answers", "verify-number", "compare-systems",
                                             "demo-memo", "ingest-memo", "extract-memo", "check-memo",
-                                            "check-workflow", "eval-faults", "traces", "export-traces", "serve", "freeze-eval", "eval-memo"])
+                                            "check-workflow", "eval-faults", "traces", "export-traces", "serve", "freeze-eval", "eval-memo", "export-eval", "grade-review"])
     parser.add_argument("text", nargs="?", help="Claim for check, keywords for search, or an answer sheet path")
     parser.add_argument("--include-sec", action="store_true",
                         help="Also archive SEC Company Facts, 10-K filings and earnings releases")
@@ -61,6 +61,9 @@ def main() -> int:
     parser.add_argument("--facts", type=Path, help="Facts JSON. check/ratio/verify-number use SEC data when present")
     parser.add_argument("--gold", type=Path, help="eval-memo: separately authored reference JSON")
     parser.add_argument("--report", type=Path, help="eval-memo: optional verification report JSON")
+    parser.add_argument("--output", type=Path, help="export-eval: new directory for inspectable results and manual review")
+    parser.add_argument("--reviewer", default="", help="grade-review: name of the person who actually graded the answers")
+    parser.add_argument("--case-manifest", type=Path, help="heldout: authorship/review record tied to the freeze and case file")
     parser.add_argument("--operation", choices=["fact", "growth", "ratio"], default="fact")
     parser.add_argument("--measure", help="Metric or ratio name for verify-number")
     parser.add_argument("--value", help="Numeric literal as written in the claim, preserving decimal places")
@@ -94,9 +97,20 @@ def main() -> int:
     args = parser.parse_args()
     if args.cases is None:
         args.cases = ROOT / ('evals/faults/cases.jsonl' if args.command=='eval-faults' else
-                            'evals/dev/claims_stage4.jsonl' if args.command == 'compare-systems' else 'evals/dev/claims.jsonl')
+                            'evals/dev/claims_stage4.jsonl' if args.command in {'compare-systems','export-eval'} else 'evals/dev/claims.jsonl')
     args.facts = facts_path(ROOT, args.command, args.facts)
     load_env(ROOT)
+    if args.command in {'export-eval','grade-review'}:
+        from .delivery import export_evaluation,grade_review
+        try:
+            if not args.text:raise ValueError('Supply a comparison directory or manual-review.csv')
+            if args.command=='export-eval':
+                if args.output is None:raise ValueError('Supply a new --output directory')
+                result=export_evaluation(Path(args.text),args.cases,args.output)
+            else:result=grade_review(Path(args.text),args.reviewer)
+            print(json.dumps(result,indent=2))
+        except (ValueError,OSError,KeyError,TypeError) as error:parser.error(str(error))
+        return 0
     if args.command == 'eval-memo':
         from .memo_eval import evaluate_memo
         if not args.text or not args.gold:

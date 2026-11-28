@@ -8,6 +8,7 @@ from .agent import Agent, TOOLS, declaration, numeric_verdict, validate_args
 from .calculations import NUMBER, calculate, financial_fact
 from .model import ModelError
 from .tools import compare_growth
+from .scope import checked_scope, validate_scope
 
 PLAN = declaration('set_plan','Write a verification plan and dispatch evidence work.',
                    {'plan':{'type':'STRING'}},['plan'])
@@ -18,12 +19,14 @@ for key in ('left_growth_pct','right_growth_pct'):
     DRAFT['parameters']['properties'].pop(key,None)
 READ = declaration('read_evidence','Read an original cited source, observation, or __coverage__.',
                    {'source_id':{'type':'STRING'}},['source_id'])
+READ_BATCH = declaration('read_evidence_batch','Read multiple required ORIGINAL evidence IDs in one read-only call. Prefer this for all required reads.',
+                        {'source_ids':{'type':'ARRAY','items':{'type':'STRING'}}},['source_ids'])
 REVIEW = declaration('record_review','Approve only after reading required original evidence, or reject with issues.',
                      {'approved':{'type':'BOOLEAN'},'issues':{'type':'ARRAY','items':{'type':'STRING'}}},
                      ['approved','issues'])
 EVIDENCE_NAMES={'calculate','compare_growth','get_financial_fact','search_filings','read_source'}
 CAPABILITIES={'plan':{'set_plan'},'evidence':EVIDENCE_NAMES|{'propose_verdict'},
-              'review':{'read_evidence','record_review'}}
+              'review':{'read_evidence','read_evidence_batch','record_review'}}
 
 
 class BudgetExceeded(RuntimeError):pass
@@ -35,12 +38,13 @@ class Workflow:
     """Same model may be reused; separate conversations and allowed tools define scope."""
 
     def __init__(self,facts,passages,model,max_calls=12,max_turns=10,max_repairs=2,
-                 require_plan=True,fault=None,retry_wait=.1,prefetch_fact=False):
+                 require_plan=True,fault=None,retry_wait=.1,prefetch_fact=False,batch_review=True):
         self.facts,self.passages,self.model=facts,passages,model
         self.max_calls,self.max_turns=max_calls,max_turns
         self.max_repairs=max_repairs
         self.require_plan,self.fault,self.retry_wait=require_plan,fault,retry_wait
         self.prefetch_fact=prefetch_fact
+        self.batch_review=batch_review
         if not 1<=max_calls<=100 or not 1<=max_turns<=100 or not 0<=max_repairs<=2:
             raise ValueError('Invalid shared budget or repair limit (maximum two repairs)')
         self.scope=Agent(facts,passages,model).instruction.split('Loaded numeric years by company: ',1)[1]
@@ -53,10 +57,13 @@ class Workflow:
         self.calls=self.turns=self.repairs=0
         self.plan='';self.draft=None;self.issues=[];self.review=None;self.reads=set()
         self.numeric_attempted=False
+        self.lookups=[]
         self.retrieval_attempted=False
         started=perf_counter()
 
         def finish(status,result):
+            if status == 'complete' and result.get('verdict') == 'insufficient_evidence':
+                result['checked_scope'] = checked_scope(self.lookups)
             return dict(claim=claim,status=status,result=result,model=self.model.model,
                 events=self.events,tool_calls=self.calls,latency_seconds=perf_counter()-started,
                 fault_injections=deepcopy(self.fault.events) if self.fault else [],
@@ -100,13 +107,14 @@ class Workflow:
 
     def declarations(self,scope):
         if scope=='plan':return [PLAN]
-        if scope=='review':return [READ,REVIEW]
+        if scope=='review':return [READ,REVIEW]+([READ_BATCH] if self.batch_review else [])
         draft=deepcopy(DRAFT)
         if not self.calculations:draft['parameters']['properties'].pop('calc_id',None)
         return [t for t in TOOLS if t['name'] in self.allowed('evidence')]+[draft]
 
     def allowed(self,scope):
         result=set(CAPABILITIES[scope])
+        if scope=='review' and not self.batch_review:result.discard('read_evidence_batch')
         if scope=='evidence' and not self.prefetch_fact:result.discard('get_financial_fact')
         return result
 
@@ -134,8 +142,13 @@ class Workflow:
             instruction+=' Use calculate(operation="growth") for one metric\'s claimed percentage growth compared with a prior year; compare_growth is for two-metric relative comparisons. A numeric equality still needs calculate for an unavailable year, so its checked scope is recorded. A successful numeric calculation supplies its observations and source IDs; do not retrieve redundant filing passages unless the claim needs additional textual evidence. Missing coverage means absent from the loaded dataset, not all public sources.'
         while True:
             if self.turns>=self.max_turns:raise BudgetExceeded('Shared model-turn budget exhausted')
+            budget_hint=f' Remaining shared model turns: {self.max_turns-self.turns}; remaining tool calls: {self.max_calls-self.calls}.'
+            if scope=='review' and self.batch_review:
+                budget_hint+=' Use read_evidence_batch for all required_original_reads, then record_review. All reads still return original evidence.'
+            if scope=='evidence':
+                budget_hint+=' Reserve turns for original-source review and approval. Propose immediately once the calculation or disclosure evidence is sufficient; never substitute a different fiscal year.'
             self.turns+=1;tick=perf_counter()
-            try:reply=self.model.generate(messages,self.declarations(scope),instruction)
+            try:reply=self.model.generate(messages,self.declarations(scope),instruction+budget_hint)
             except ModelError as error:
                 self.events.append(dict(kind='model',scope=scope,status='error',error=str(error),latency_seconds=perf_counter()-tick))
                 raise WorkerFailure(f'{scope} model failed: {error}') from None
@@ -170,6 +183,8 @@ class Workflow:
                     def execute():return self.evidence(name,args)
                     output=self.fault(name,args,execute) if self.fault else execute()
                     self.check_integrity(name,args,output)
+                    if name in {'calculate','compare_growth','get_financial_fact','search_filings'}:
+                        self.lookups.append(deepcopy(args))
                     if name in {'calculate','compare_growth','get_financial_fact'}:
                         self.seen.update(deepcopy(output.get('sources',{})))
                         self.seen.update({o['id']:deepcopy(o) for o in output.get('observations',[])})
@@ -200,7 +215,7 @@ class Workflow:
     def validate(self,name,args):
         if name in EVIDENCE_NAMES:validate_args(name,args);return
         if name=='propose_verdict':validate_args('submit_verdict',args);return
-        spec=next(t for t in [PLAN,READ,REVIEW] if t['name']==name)['parameters']
+        spec=next(t for t in [PLAN,READ,READ_BATCH,REVIEW] if t['name']==name)['parameters']
         if not isinstance(args,dict) or set(args)!=set(spec['required']):raise ValueError('Invalid scope-tool arguments')
         for key,value in args.items():
             kind=spec['properties'][key]['type']
@@ -209,6 +224,8 @@ class Workflow:
             if kind=='ARRAY' and (not isinstance(value,list) or any(not isinstance(x,str) or not x.strip() for x in value)):raise ValueError('Issues must be nonempty strings')
 
     def evidence(self,name,args):
+        if name in {'calculate','compare_growth','get_financial_fact','search_filings'}:
+            validate_scope(self.claim,args)
         if name in {'calculate','compare_growth','get_financial_fact'}:self.numeric_attempted=True
         if name=='calculate':
             if args['claimed_value'].replace(',','') not in [x.replace(',','') for x in NUMBER.findall(self.claim)]:raise ValueError('Copy claimed_value from the original claim')
@@ -231,6 +248,13 @@ class Workflow:
                 if original is None or any(p.get(k)!=original.get(k) for k in original):raise ReplanRequired('Retrieved text differs from the archived source')
 
     def control(self,scope,name,args):
+        if name=='read_evidence_batch':
+            ids=args['source_ids']
+            if not ids or len(ids)!=len(set(ids)) or len(ids)>100:
+                raise ValueError('Read 1-100 distinct required evidence IDs')
+            if set(ids)-self.required_reads():
+                raise ValueError('Review may read only draft dependencies')
+            return {'original_evidence':[self.control(scope,'read_evidence',{'source_id':key})[0] for key in ids]},False
         if name=='set_plan':self.plan=args['plan'];return {'recorded':True},True
         if name=='propose_verdict':
             if not self.numeric_attempted and not self.retrieval_attempted:

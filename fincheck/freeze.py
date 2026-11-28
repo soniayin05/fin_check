@@ -12,7 +12,7 @@ from .embeddings import DEFAULT_MODEL,DEFAULT_DIM
 
 def configuration(args,passages):
     systems=args.systems.split(',')
-    if len(systems)<2 or len(systems)!=len(set(systems)) or set(systems)-{'baseline','agent','multi','multi_prefetch'}:
+    if len(systems)<2 or len(systems)!=len(set(systems)) or set(systems)-{'baseline','agent','multi','multi_prefetch','multi_serial'}:
         raise ValueError('Choose at least two distinct supported systems')
     interval=float(os.getenv('GEMINI_MIN_INTERVAL_SECONDS','1'))
     if not 0<=interval<=60 or not 1<=args.max_calls<=100 or not 1<=args.max_turns<=100:

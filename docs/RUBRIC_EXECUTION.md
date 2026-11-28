@@ -1,0 +1,127 @@
+# Rubric execution protocol (solo)
+
+Target features: F1 (10), F3 (12), F4 (10), F7 (8): 40 possible raw points.
+Credit is awarded by the instructor against evidence; implementation alone does
+not establish full credit. Feature eligibility follows instructor approval.
+The project author chose author manual review, not an external model-judge
+validation experiment. No model-generated score is certified as human grading.
+
+## 1. Scope correctness
+
+The controller recognizes unambiguous known company names and explicit FY/fiscal
+year expressions in the original claim. calculate, compare_growth, fact reads
+and filing searches reject a different company or fiscal year. Multiple explicit
+years are permitted; this conservative guard does not resolve every calendar,
+quarter, segment, cross-company or linguistic ambiguity. Successful lookups
+record their actual checked scope; parsing a claim alone never establishes
+coverage. An insufficient-evidence answer can therefore preserve the scope
+that was really checked. Wrong-year evidence cannot be a numeric contradiction.
+
+## 2. Bounded original-evidence review (F3/F7)
+
+The final `multi` mode offers `read_evidence_batch` only to the review scope.
+It reads 1–100 distinct required original IDs; arbitrary IDs fail. Approval
+still requires every dependency to have been read. Batch execution does not
+grant search, calculation, writing or finalization permissions. The serial
+`multi_serial` mode uses the same scope guard and checker but reads separately.
+Compare these two configurations on the full final core set to measure the
+batch-read bottleneck fix, including correctness and per-scope timing/cost.
+Do not infer a live speed gain from a protocol-test call reduction.
+
+## 3. Per-case evidence and genuine manual review
+
+```bash
+python3 -m fincheck export-eval /absolute/path/comparison-RUN --cases evals/dev/claims_stage4.jsonl --output artifacts/local/review-RUN
+python3 -m fincheck grade-review artifacts/local/review-RUN/manual-review.csv --reviewer "Sonia Yin"
+```
+
+The export contains every input, expected result, actual output, score, events,
+configuration, trace hash, usage and timings. Inspect/redact private content
+before copying an export under evals/results. It is more than a summary/hash.
+The CSV hides system identity and prior scores and leaves grade/reason blank.
+The author must read answers and evidence, then actually fill these fields.
+The key restores identities for statistics; this is not outside-team blind
+validation. grade-review combines mandatory programmatic constraints AND
+manual content/evidence judgments. It preserves failures rather than replacing
+them with a favorable human score. Valid alternate evidence needs explicit
+adjudication under the frozen rules; never silently modify gold after inspection.
+
+Manual rule: core answer must be substantively correct and supported, with
+correct entity, period and units and no material unsupported addition. Accept
+equivalent wording, ordinary rounding and sufficient correct values for simple
+arithmetic; optional reference details need not be copied verbatim. Reject
+missing core information, wrong numbers, scope mistakes and unsupported
+conclusions. Apply the same rule to every system. Numeric programmatic gold
+specifies exact values, units, tolerances and citation requirements.
+
+No LLM judge is used for final credit. Historical AI-assisted F1 grades remain
+development evidence only until the author actually grades saved answers under
+the fixed rule. This avoids falsely labeling AI recommendations human work.
+
+## 4. Development experiments before freezing
+
+```bash
+python3 -m fincheck compare-systems --systems baseline,agent,multi,multi_serial --method embedding
+python3 -m fincheck eval-faults --dry-run --repeats 3 --repeat-ids fault-01,fault-03,fault-06,fault-08,fault-11
+```
+
+The repeat IDs above are preselected across failure, timeout and bad-data categories.
+Fault experiments report injection reached, recovery and task success separately.
+There must be five failures, five timeouts and five bad-data cases. Repeats
+do not increase the primary denominator. Preserve all attempted runs.
+
+## 5. Freeze and held-out preflight
+
+After inspecting/fixing dev results, commit code and freeze with the same system
+list, retriever and budgets planned for the final run:
+
+```bash
+python3 -m fincheck freeze-eval --systems baseline,agent,multi,multi_serial --method embedding
+```
+
+Then author at least 25 NEW claims (30 target), without running model outcomes
+or copying already inspected dev inputs. Verify expected facts/evidence before
+running. Record the actual author/reviewer, grading method and timezone-aware
+creation/review dates after the freeze. A manifest must contain:
+
+```json
+{"author":"ACTUAL AUTHOR","reviewed_by":"ACTUAL REVIEWER","grading_method":"programmatic constraints plus author manual review","created_at":"TIME AFTER FREEZE","reviewed_at":"ACTUAL REVIEW TIME","freeze_sha256":"HASH OF FREEZE FILE","cases_sha256":"HASH OF CASE FILE","inspection_count_before_primary":0}
+```
+
+This is a schema, not a filled provenance record. Never mark a review completed
+before the person has done it. Preflight checks counts, at least five preselected
+repeat IDs, three total runs, duplicate/dev inputs and manifest hashes/dates.
+It does not certify truth of an author's statements or semantic independence.
+
+```bash
+python3 -m fincheck compare-systems --cases /absolute/path/new-cases.jsonl --case-manifest /absolute/path/manifest.json --freeze /absolute/path/freeze.json --split heldout --systems baseline,agent,multi,multi_serial --method embedding --repeats 3 --repeat-ids CASE1,CASE2,CASE3,CASE4,CASE5 --dry-run
+```
+
+Remove --dry-run only after the actual gold review. Freeze guard rejects code,
+data and configuration changes. If tuning follows inspection, reclassify those
+cases dev and prepare a fresh final test set. Record inspection count and any
+post-run decisions in the report. With 25 cases and four systems, the schedule
+is 100 primary plus 40 additional runs, not 140 API calls.
+
+## 6. Final evidence and delivery
+
+Export the full held-out comparison, complete manual grades and report Wilson
+and paired-bootstrap intervals, paired outcomes, sample p95 and repeated-case
+spread. Compare agent/multi for F3 and multi_serial/multi for F7. F1 needs its
+own retrieval/answer comparison and costs; F4 needs its own fault evidence.
+Fair negative results are reportable; never claim gains when intervals include 0.
+
+Actual billing must come from account records; do not equate prepaid credit
+purchases with experiment spend. Provide provider/date-specific list prices
+only when applicable to the actual model alias. Otherwise mark estimates
+unavailable and report tokens, including embeddings and retries/caching limits.
+Break down model/tool latency by scope; nested span totals are not wall time.
+
+Prepare author-written six-page core PDF in the handout's five-section order,
+plus at most one page per feature with evidence paths. Include README setup,
+agent/eval commands, pinned requirements, final commit, source archive with
+results and git log --stat. Check complete history and artifacts for credentials.
+The private demo must run a real task live and locate output/trace, including
+honest failures. Record known limits of OCR, charts, extraction and company scope.
+Two genuinely reviewed real memos are project acceptance work, not a handout
+minimum count. Final acceptance and human understanding cannot be automated.
