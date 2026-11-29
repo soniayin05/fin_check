@@ -31,7 +31,7 @@ Broader independently reviewed memo/visual accuracy remains unestablished.
 | Product flow | PDF text/page images, exact quotes, revision-aware manual editor, reports/annotations; offline numeric checks and saved history. | Reused synthetic memo checks do not establish real-memo extraction accuracy. |
 | Scope and review optimization | Company/FY argument guards and required-original batch reading. | Controlled development comparison preceded the final freeze. |
 | Freeze and final evaluation | New author-confirmed references, four-system 30-case run, preselected repetitions and full exports. | Core numerical scores use the frozen checker; author open-ended answer grades are separate. |
-| Optional vision | Images/scanned PDF pages, editable labeled readings, source-region display and offline checking after explicit review. | Separate `fincheck_visual/` package; only small synthetic development tests, not core accuracy results. |
+| Optional vision | Images/scanned PDF pages, editable labeled readings, source-region display and offline checking after explicit review. | Separate `fincheck/visual/` package; only small synthetic development tests, not core accuracy results. |
 
 ## Versioned inspected experiments
 
@@ -99,10 +99,26 @@ against the snapshot, but the new samples are not all live vision evaluations.
 
 This file replaces the separate dated development/progress notes, check-in
 instructions, implementation-stage log and old roadmap. Old finalization and
-review to-do lists were split into the current user/report guides. Baseline,
+review to-do lists were consolidated or removed. The author-facing report guide
+is a separate local PDF, not repository documentation. Baseline,
 workflow and rubric plans were consolidated into Architecture and Evaluation.
 Manual data reconciliation remains in Data, including its original review
 scope, accession references and hashes. Visual/PDF/offline instructions are
-in User guide. The seven current documents are indexed in the repository README.
+in User guide. The six current documents are indexed in the repository README.
 Superseded text remains recoverable from Git history; no raw evaluation artifact,
 manual grade or source snapshot was deleted during this cleanup.
+
+## Package and script cleanup
+
+Optional visual reading now lives at `fincheck/visual/`, launched with
+`python3 -m fincheck.visual serve`. Its old separate top-level package was
+removed. The frozen top-level `fincheck/*.py` files and numerical evaluation
+artifacts were not edited. This move does not add visual evidence to the
+earlier core evaluation. The visual CLI resolves the same project root and
+configuration as before.
+
+The four maintenance/example scripts were consolidated. Analysis, packaging
+and actual-author score import are subcommands of `scripts/manage.py`. Visual
+sample generation belongs to `fincheck/visual/examples.py` and the visual demo
+command. Obsolete standalone script files and their empty package marker were
+removed. Tests follow the new imports; existing scores are not regenerated.

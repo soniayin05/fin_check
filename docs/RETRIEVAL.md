@@ -132,7 +132,7 @@ Preselect repeated questions before their first run and keep repeats separate
 from primary denominators. Review immutable answers against the reference and
 evidence; accept equivalent wording, reject material errors or unsupported additions.
 The older `score-answers` works on a sheet with both grade columns completed.
-The fresh author import used `scripts/import_author_review.py` to validate
+The fresh author import used `scripts/manage.py import-review` to validate
 all original texts and preserve actual blank rationales. The stricter
 `grade-review` CLI requires a written reason; do not invent human reasons to
 make it pass. Existing labels and grades need no further action.

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 import zipfile
 
-from scripts.build_submission import build
+from scripts.manage import build
 
 
 class BuildSubmissionTests(unittest.TestCase):

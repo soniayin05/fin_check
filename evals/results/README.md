@@ -1,8 +1,8 @@
 # Final evaluation evidence
 
 The completed core evaluation is in `heldout_20261128/`; the new actual-author
-F1 answer grades are in `f1_preselected_20261128/`. Start with
-`docs/FINAL_REPORT_GUIDE.md` for the current writing plan and evidence tables.
+F1 answer grades are in `f1_preselected_20261128/`. See
+`docs/EVALUATION.md` for the current protocol and evidence tables.
 
 Historical development records below include interrupted and failed attempts.
 They are retained for provenance and must not replace the current final figures.
@@ -25,5 +25,5 @@ These are programmatic task scores, not human ratings of all generated prose.
 F1's 66 actual author binary grades are archived separately: primary 10/23 without retrieval and 21/23 with retrieval. Written rationales were omitted and remain blank.
 
 Recompute secondary cost/latency diagnostics offline with
-`python3 scripts/analyze_export.py evals/results/heldout_20261128`.
+`python3 scripts/manage.py analyze evals/results/heldout_20261128`.
 This does not call models, rerun tests, or replace any original primary score.

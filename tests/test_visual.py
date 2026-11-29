@@ -8,10 +8,10 @@ from unittest.mock import patch
 
 from fincheck.memo import pdf_module, write_json
 from fincheck.model import ModelError
-from fincheck_visual.__main__ import demo
-from fincheck_visual.core import (GeminiVision, check_visual, extract_visual,
+from fincheck.visual.__main__ import demo
+from fincheck.visual.core import (GeminiVision, check_visual, extract_visual,
                                  prepare_document, validate_reading)
-from fincheck_visual.web import VisualApplication
+from fincheck.visual.web import VisualApplication
 
 ROOT=Path(__file__).resolve().parent.parent
 
@@ -144,7 +144,7 @@ class VisualTests(unittest.TestCase):
         app=VisualApplication(self.root);self.addCleanup(app.executor.shutdown)
         # Executor completion is deterministic here, not a polling/sleep test.
         def immediate(task):task()
-        with patch.object(app.executor,'submit',side_effect=immediate),patch('fincheck_visual.web.GeminiVision',return_value=FakeVision()):
+        with patch.object(app.executor,'submit',side_effect=immediate),patch('fincheck.visual.web.GeminiVision',return_value=FakeVision()):
             identifier=app.visual_upload(dict(visual=('chart.png',(self.source/'demo-chart.png').read_bytes()),pages='1'))
         state=app.snapshot(identifier)
         self.assertEqual(state['status'],'review')

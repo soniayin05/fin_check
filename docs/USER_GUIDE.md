@@ -4,7 +4,8 @@ This guide covers the current local application and CLI. For measured results
 read [Evaluation](EVALUATION.md); for the development history read
 [Development](DEVELOPMENT.md). Source labels and the 66 F1 answer grades are
 complete. The remaining author tasks are real-document acceptance, the report
-and the live demo, described in the [report guide](FINAL_REPORT_GUIDE.md).
+and the live demo. [Evaluation](EVALUATION.md#packaging-and-delivery) includes
+the technical packaging command.
 
 ## Setup and data
 
@@ -38,7 +39,7 @@ change a frozen snapshot, so preserve the evaluated versions for submission.
 
 ```bash
 source .venv/bin/activate
-python3 -m fincheck_visual serve
+python3 -m fincheck.visual serve
 ```
 
 Open http://127.0.0.1:8766 for all tools, or
@@ -151,10 +152,10 @@ annual company-wide numbers can reach the cached checker. Preview edges are
 bounded to 1,800 pixels; small text may need a clearer crop. Visual accuracy
 has only small development smoke tests, not the formal core evaluation.
 
-`python3 -m fincheck_visual extract /absolute/path/chart.png --dry-run` prepares
+`python3 -m fincheck.visual extract /absolute/path/chart.png --dry-run` prepares
 images without an API request. Remove `--dry-run` for CLI extraction; use
 `--pages 1,3` and `--context "Microsoft annual results"` when appropriate.
-`python3 -m fincheck_visual demo` creates synthetic examples. The API follows
+`python3 -m fincheck.visual demo` creates synthetic examples. The API follows
 [Google image input](https://aistudio.google.com/docs/image-understanding) and
 [structured output](https://aistudio.google.com/docs/structured-output).
 

@@ -38,7 +38,7 @@ broader margin/expense changes specifically to gaming and compresses the
 acquisition's contribution; rq-23 abstains despite the broader competition
 reference. These observations do not overwrite human scores or prompts.
 
-Reproduce the import offline with scripts/import_author_review.py, supplying
+Reproduce the import offline with scripts/manage.py import-review, supplying
 the original local review key and a new output path. Original per-generation
 CSV/checkpoints and the preselected plan are retained. The public joined result
 also restores question/condition/repeat identities for every decision.

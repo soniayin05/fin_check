@@ -70,7 +70,7 @@ for its own assertions. Uploaded supplementary evidence is labeled user-supplied
 
 Permissions and source-integrity checks limit actions, but are not a completed
 F6 adversarial-security experiment. The evaluated core has no visual reader.
-The optional `fincheck_visual` extension now reads labeled image/scanned-page
+The optional `fincheck.visual` extension now reads labeled image/scanned-page
 values, requires pixel review and delegates approved annual numeric fields to
 the unchanged calculator. See [User guide](USER_GUIDE.md); its development evidence does
 not change or extend the frozen core accuracy measurements.
@@ -103,7 +103,7 @@ completed adversarial-security experiment.
 | Model adapter and single/fixed/scoped policies | `model.py`, `agent.py`, `baseline.py`, `workflow.py` |
 | PDF/manual review and local interface | `memo.py`, `manual_memo.py`, `web.py`, `offline.py`, `uploads.py` |
 | Evaluation, freezes, faults and traces | `evaluation.py`, `protocol.py`, `freeze.py`, `fault_eval.py`, `trace_tools.py` |
-| Optional image front end | `fincheck_visual/` |
+| Optional image front end | `fincheck/visual/` |
 
 File names without a directory are under `fincheck/`. The model adapter uses
 Python's standard library; PDF/image handling uses the pinned PyMuPDF package.

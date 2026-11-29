@@ -7,7 +7,7 @@ Run ID: `comparison-20261129T002453900673Z` (UTC; November 28 in America/Cancun)
 Evaluation source commit: `5cc3bbc`; design freeze: `07d1815` runtime/data/config.
 Results-only commits follow without changing the evaluated runtime.
 
-After these evaluations, an optional `fincheck_visual` package was developed
+After these evaluations, an optional `fincheck.visual` package was developed
 for reviewed image/scanned-page inputs. Its operating limits are in the [User guide](USER_GUIDE.md), and development
 evidence is summarized in [Development](DEVELOPMENT.md). Original `fincheck/*.py`, numerical snapshots, final case grades
 and F1 author judgments remain unchanged. None of the accuracy figures below
@@ -191,14 +191,14 @@ binary grading are complete; neither needs to be repeated.
 
 ## Reproducing secondary analysis and packaging
 
-`python3 scripts/analyze_export.py evals/results/heldout_20261128` recomputes
+`python3 scripts/manage.py analyze evals/results/heldout_20261128` recomputes
 cache-aware text resource estimates and supplementary paired mean latency from
 saved event exports, with no model calls or score changes. Post-evaluation
 analysis/packaging utilities were added separately from the unchanged evaluated
 fincheck runtime. Source-reference confirmation is recorded; mandatory human
 answer grading applies to F1's open-ended answers, not duplicate manual grading
 of all programmatically checked numerical core attempts. Use
-scripts/build_submission.py after the author's PDF exists; actual F1 grades are already recorded.
+scripts/manage.py package after the author's PDF exists; actual F1 grades are already recorded.
 
 ## Detailed tables and evidence
 
@@ -348,7 +348,7 @@ Do not reuse the old AI-assisted answer score (19/23 or a historical 20/23) as t
 python3 -m unittest discover -s tests -v
 python3 -m fincheck eval-dev
 python3 -m fincheck compare-systems --systems baseline,agent,multi,multi_serial --method embedding --dry-run
-python3 scripts/analyze_export.py evals/results/heldout_20261128
+python3 scripts/manage.py analyze evals/results/heldout_20261128
 ```
 
 The tests, deterministic checks, comparison dry run and export analysis make
@@ -411,3 +411,21 @@ citation support; those need actual reviewed memo references. The existing
 five-page synthetic fixture gave 5/5 exact claims, 4/4 historical checks and
 1/1 forecast-review status on reused development outputs. It is not independent
 real-memo acceptance or an OCR benchmark.
+
+## Packaging and delivery
+
+The author PDF is supplied separately. The technical packaging preflight uses
+the saved actual-author F1 decisions and frozen numerical evidence:
+
+```bash
+python3 scripts/manage.py package --f1-review evals/results/f1_preselected_20261128/manually-reviewed-results.json --writeup /absolute/path/author-writeup.pdf --output /absolute/path/fincheck-submission.zip --dry-run
+```
+
+Remove --dry-run only after it passes. The archive includes source, public-data
+index snapshot, results, author PDF, commit metadata and Git history export.
+Credentials/history are scanned; private uploads and the untracked local
+labeling-review note must stay out. The optional visual subpackage is included
+as source but is not claimed as part of the earlier core accuracy measurement.
+The old `package-submission` CLI is a stricter optional core-QA path; the
+maintenance command does not require redundant human grades for all 160
+programmatically scored numeric attempts.

@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.import_author_review import import_review
+from scripts.manage import import_review
 
 
 class ImportAuthorReviewTests(unittest.TestCase):

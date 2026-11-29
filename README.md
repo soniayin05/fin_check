@@ -15,9 +15,8 @@ numeric checks, and an optional image/scanned-page reader.
 | Understand search, embeddings, labels and retrieval commands | [Retrieval](docs/RETRIEVAL.md) |
 | Read the protocol, current results, failures, cost and timing | [Evaluation](docs/EVALUATION.md) |
 | Trace implementation stages and earlier inspected experiments | [Development](docs/DEVELOPMENT.md) |
-| Write the final report and package the submission | [Report guide](docs/FINAL_REPORT_GUIDE.md) |
 
-These seven guides replace the overlapping progress notes and old to-do lists.
+These six guides replace the overlapping progress notes and old to-do lists.
 Raw case inputs, outputs and scores remain in `evals/`; historical document
 versions remain in Git history.
 
@@ -31,7 +30,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install -r requirements.txt
 cp .env.example .env
-python3 -m fincheck_visual serve
+python3 -m fincheck.visual serve
 ```
 
 Preserve an existing `.env`. Set `GEMINI_API_KEY` there for live extraction and
@@ -72,7 +71,7 @@ The tests and dry run make no model calls. Removing --dry-run starts a new
 Offline analysis of saved exports is also available:
 
 ```bash
-python3 scripts/analyze_export.py evals/results/heldout_20261128
+python3 scripts/manage.py analyze evals/results/heldout_20261128
 ```
 
 | Recorded comparison | Result |
@@ -100,3 +99,21 @@ are ignored by Git. Never commit API keys or private documents. Reviewed public
 results belong in `evals/results/`. No open-source license is selected for this
 course project. Write the course report in your own words and be able to explain
 submitted code, including AI-assisted work.
+
+## Maintenance utilities
+
+`scripts/manage.py` is the single offline maintenance entry point:
+
+```bash
+python3 scripts/manage.py --help
+python3 scripts/manage.py analyze evals/results/heldout_20261128 --output /absolute/path/secondary-analysis.json
+python3 scripts/manage.py package --help
+python3 scripts/manage.py import-review --help
+```
+
+Analysis reuses saved model usage and timings without rescoring. Import-review
+validates actual human judgments; the existing grades need no re-import. Package
+checks the evaluated core, data and evidence before building a submission with
+the author's PDF. [Evaluation](docs/EVALUATION.md#packaging-and-delivery) gives
+the packaging command. `python3 -m fincheck.visual demo` generates visual
+examples without another standalone script.
