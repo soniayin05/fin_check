@@ -5,15 +5,15 @@ Filing text is split into chunks and searched with one of five methods through
 
 | Method | What it does |
 | --- | --- |
-| `keyword` | The check-in scorer: counts how many query words a passage contains. Kept as the baseline. |
+| `keyword` | Counts matching query words; a simple retrieval reference. |
 | `tfidf` | Cosine similarity of log-scaled TF-IDF vectors. |
 | `bm25` | Okapi BM25, k1 = 1.5, b = 0.75. |
 | `embedding` | Cosine similarity of Gemini `gemini-embedding-001` vectors (768 dimensions). |
 | `hybrid` | Reciprocal rank fusion of `bm25` and `embedding`, k = 60. |
 
 Company, fiscal year and source type filters are applied before ranking. The
-agent uses `FINCHECK_RETRIEVER` from `.env` (default `keyword`) until the
-evaluation below picks a method.
+agent uses `FINCHECK_RETRIEVER` from `.env` (default `keyword`). The recorded
+final comparison explicitly selected embedding retrieval.
 
 ## Chunking
 
@@ -31,7 +31,10 @@ command prints the API calls, tokens (as reported by Gemini) and list-price
 cost. Embedding and hybrid search need `GEMINI_API_KEY`; without it they stop
 with an error and never switch to another method.
 
-## Evaluation workflow
+## Development workflow
+
+The existing author review is complete; these commands are for new development,
+not instructions to repeat the finished grading.
 
 1. `python -m fincheck prepare-data --include-sec`
 2. `python -m fincheck build-index`
@@ -48,8 +51,9 @@ ranked, is saved under `artifacts/local/<run>/retrieval.json`.
 
 ### The question set
 
-The 25 questions in `evals/retrieval/questions.jsonl` are drafts written
-before any retrieval results were seen. They cover all three companies, both
+The 25 development questions in `evals/retrieval/questions.jsonl` now have
+reviewed labels: 23 positive-source questions and two with no relevant passage
+in the indexed scope (rq-07 and rq-21). Original drafts preceded retrieval inspection. They cover all three companies, both
 10-K filings and earnings releases, and four types:
 
 - `lexical`: uses the filing's own wording (favours keyword methods)
@@ -57,7 +61,7 @@ before any retrieval results were seen. They cover all three companies, both
 - `numeric`: asks for a specific number stated in text
 - `table`: the answer is in a table
 
-Before labeling, check each question: is it something a junior analyst would
+For new development questions, check: is it something a junior analyst would
 ask, and is the fiscal year one that is in your index? Edit or replace
 questions freely, and record your changes in `notes` and `author`.
 
@@ -105,31 +109,33 @@ python3 -m fincheck eval-retrieval --cached-embeddings
 Both commands use the saved vectors. A missing vector stops the command with
 an error.
 
-### Answer experiment
+### Answer experiment and recorded grades
 
-After reviewing the labels and reference answers, preview the model call
-count and then generate answers on the same questions:
+The fresh 66-answer experiment is complete: 23 primary questions in each of
+two conditions, plus two additional generations on five preselected questions.
+Sonia supplied the actual binary grades. Current primary correctness is 10/23
+without retrieval and 21/23 with retrieval. Written reasons were blank and
+remain blank. No model judge or historical AI grades were substituted.
+See [Evaluation](EVALUATION.md) and `evals/results/f1_preselected_20261128/`.
+
+For future development, preview generation before spending:
 
 ```bash
 python3 -m fincheck answer-sheet --method embedding --cached-embeddings --dry-run
 python3 -m fincheck answer-sheet --method embedding --cached-embeddings
 ```
 
-The experiment uses one model call per condition per question. It alternates
-which condition goes first and keeps reference answers out of model prompts.
-Questions marked as having no relevant passage are excluded.
-
-The command prints the CSV path and saves a companion `.run.json` with each
-answer, the retrieved passages, token usage, timing and any interruption.
-If interrupted, rerun `answer-sheet "<saved CSV path>" --resume --method
-embedding --cached-embeddings`. It skips answers already saved for the same
-questions, model and evidence.
-
-In the CSV, enter `1` or `0` in each grade column. Check the answer against the
-reference and confirm that any citations in the retrieval condition point to
-passages supporting the answer. Grade a wrong, missing or unsupported answer
-as `0`. Run `python3 -m fincheck score-answers "<saved CSV path>"` for paired
-accuracy and uncertainty.
+Each answer condition uses a fresh model call. The companion `.run.json` retains
+answer text, source passages, usage, timing and failures. `--resume` continues
+an interrupted sheet; it does not create an independent repeated generation.
+Preselect repeated questions before their first run and keep repeats separate
+from primary denominators. Review immutable answers against the reference and
+evidence; accept equivalent wording, reject material errors or unsupported additions.
+The older `score-answers` works on a sheet with both grade columns completed.
+The fresh author import used `scripts/import_author_review.py` to validate
+all original texts and preserve actual blank rationales. The stricter
+`grade-review` CLI requires a written reason; do not invent human reasons to
+make it pass. Existing labels and grades need no further action.
 
 ### Measurement boundaries
 
@@ -137,6 +143,7 @@ accuracy and uncertainty.
   includes the Gemini call that embeds the query, unless the query vector was
   already cached. `embedding_usage.cache_hits` in the saved output shows how
   many were.
-- Cost is the embedding list price per million input tokens, as of
-  2026-11-16. Free-tier usage is not billed.
+- Embedding setup and text generation have separate resource costs. Use the
+  dated prices and accounting limits in [Evaluation](EVALUATION.md); a warm
+  cache does not imply zero lifetime embedding cost.
 - The answer experiment uses manual grading only. No model grades answers.

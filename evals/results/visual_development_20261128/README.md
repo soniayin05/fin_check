@@ -19,4 +19,4 @@ development attempts and an integration test, not new held-out accuracy results.
 The PNG and scanned PDF depict the same synthetic chart, available in
 evals/visual. They do not form four independent accuracy cases. Original core
 and F1 evaluations were not rerun, relabeled or tuned on during this extension.
-Read docs/VISUAL_INPUT.md for usage, architecture and remaining limitations.
+Read docs/USER_GUIDE.md for usage, architecture and remaining limitations.

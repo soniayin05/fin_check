@@ -72,8 +72,38 @@ Permissions and source-integrity checks limit actions, but are not a completed
 F6 adversarial-security experiment. The evaluated core has no visual reader.
 The optional `fincheck_visual` extension now reads labeled image/scanned-page
 values, requires pixel review and delegates approved annual numeric fields to
-the unchanged calculator. See VISUAL_INPUT.md; its development evidence does
+the unchanged calculator. See [User guide](USER_GUIDE.md); its development evidence does
 not change or extend the frozen core accuracy measurements.
 Human review is required for coverage, decomposition and ambiguous qualifiers.
 Accuracy, runtime and resource estimates are empirical sample measurements,
 not guarantees of production correctness, security or p95 latency.
+
+## Permission matrix
+
+| Scope | Allowed work | Context |
+| --- | --- | --- |
+| Plan | Record a plan | Claim and previous issues |
+| Evidence | Retrieve, calculate and propose a draft | Claim, plan and retrieved evidence |
+| Review | Read required originals and record a review | Claim, draft and source identifiers |
+| Controller | Validate, route, stop and release an approved result | Shared state and budgets |
+
+The reviewer receives no evidence worker conversation. Read tracking is enforced
+by Python; claiming to have read a source is insufficient. A rejection permits
+at most two repairs within the same total budget. Batch reading changes the
+number of calls, not the required evidence. Permission separation is not a
+completed adversarial-security experiment.
+
+## Code map
+
+| Component | Files |
+| --- | --- |
+| Source acquisition and annual observations | `sec.py`, `filings.py`, `ingest.py`, `facts.py`, `tools.py` |
+| Arithmetic and financial definitions | `calculations.py`, `ratios.py` |
+| Retrieval and vectors | `retrieval.py`, `embeddings.py` |
+| Model adapter and single/fixed/scoped policies | `model.py`, `agent.py`, `baseline.py`, `workflow.py` |
+| PDF/manual review and local interface | `memo.py`, `manual_memo.py`, `web.py`, `offline.py`, `uploads.py` |
+| Evaluation, freezes, faults and traces | `evaluation.py`, `protocol.py`, `freeze.py`, `fault_eval.py`, `trace_tools.py` |
+| Optional image front end | `fincheck_visual/` |
+
+File names without a directory are under `fincheck/`. The model adapter uses
+Python's standard library; PDF/image handling uses the pinned PyMuPDF package.
