@@ -1,0 +1,696 @@
+{
+  "case": {
+    "id": "s4-010",
+    "claim": "Microsoft employed approximately 300,000 full-time people as of June 30, 2024.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "evidence_groups": [
+        [
+          "msft-10k-fy2024-0050c52081d01196",
+          "msft-ar2024-0050c52081d01196"
+        ]
+      ]
+    },
+    "gold_status": "draft_derived_from_reviewed_sources",
+    "grading_note": "Source states approximately 228,000 full-time people."
+  },
+  "attempt": {
+    "case_id": "s4-010",
+    "system": "multi_serial",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.970395165961236,
+    "tool_calls": 5,
+    "usage": {
+      "input_tokens": 8149,
+      "output_tokens": 268,
+      "total_tokens": 8417,
+      "usage_complete": true,
+      "model_calls": 5,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "evidence_ids": [
+      "msft-10k-fy2024-0050c52081d01196"
+    ],
+    "explanation": "Microsoft stated in its June 30, 2024 Form 10-K that it employed approximately 228,000 people on a full-time basis, not 300,000.",
+    "verdict": "contradicted",
+    "sources": {
+      "msft-10k-fy2024-0050c52081d01196": {
+        "doc_id": "msft-10k-fy2024",
+        "company": "MSFT",
+        "year": 2024,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+        "kind": "text",
+        "source_type": "10-K",
+        "section": "Item 1 Business",
+        "accession": "0000950170-24-087843",
+        "filed": "2024-07-30",
+        "id": "msft-10k-fy2024-0050c52081d01196",
+        "blocks": [
+          71,
+          75
+        ],
+        "text": "Microsoft aims to recruit, develop, and retain world-changing talent from a diversity of backgrounds. To foster their and our success, we seek to create an environment where people can thrive and do their best work. We strive to maximize the potential of our human capital resources by creating a respectful, rewarding, and inclusive work environment that enables our global employees to create products and services that further our mission. Microsoft’s culture is grounded in growth mindset. This means everyone is on a continuous journey to learn and grow, operating as one company instead of multiple siloed businesses. Our culture also embeds the security of customers and Microsoft as a priority for every employee and across all of our organizations.\n\nAs of June 30, 2024, we employed approximately 228,000 people on a full-time basis, 126,000 in the U.S. and 102,000 internationally. Of the total employed people, 86,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 81,000 were in product research and development; 45,000 were in sales and marketing; and 16,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent, enable our employees’ continual growth, and reinforce our culture and values. Our total compensation opportunity is highly differentiated and market competitive. Our intended result is a global performance and development approach that fosters our culture, drives company performance, and competitive compensation that ensures equitable pay by role while supporting pay for performance.\n\nDiversity and inclusion are core to our business. As reported in our Global Diversity and Inclusion Reports, we monitor pay equity and career progress across multiple dimensions. We encourage every person at Microsoft to play an active role in creating an inclusive environment.\n\nWe have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. Our Occupational Health and Safety program helps to protect employees’ safety while they are working. We also have introduced Hybrid Workplace Flexibility guidance to better support leaders, managers, and employees in hybrid work scenarios.",
+        "score": 0.672256,
+        "rank": 2,
+        "method": "embedding"
+      }
+    },
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "msft-10k-fy2024-0050c52081d01196"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {
+      "msft-10k-fy2024-0050c52081d01196": "10-K"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft employed approximately 300,000 full-time people as of June 30, 2024.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Search Microsoft 2024 10-K (as of June 30, 2024) for the number of full-time employees."
+                },
+                "id": "call_15939073916125573732"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 175,
+          "candidatesTokenCount": 50,
+          "totalTokenCount": 225,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 175
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9872177080251276
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Search Microsoft 2024 10-K (as of June 30, 2024) for the number of full-time employees."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 1.7583020962774754e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft employed approximately 300,000 full-time people as of June 30, 2024.\", \"plan\": \"Search Microsoft 2024 10-K (as of June 30, 2024) for the number of full-time employees.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2024,
+                  "company": "MSFT",
+                  "query": "full-time employees employees June 30 2024"
+                },
+                "id": "call_3128031112814245315"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2141,
+          "candidatesTokenCount": 44,
+          "totalTokenCount": 2185,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2141
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0358821250265464
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "search_filings",
+      "input": {
+        "year": 2024,
+        "company": "MSFT",
+        "query": "full-time employees employees June 30 2024"
+      },
+      "output": {
+        "passages": [
+          {
+            "doc_id": "msft-ar2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.microsoft.com/investor/reports/ar24/index.html",
+            "kind": "text",
+            "source_type": "annual_report_web",
+            "section": null,
+            "id": "msft-ar2024-0050c52081d01196",
+            "blocks": [
+              140,
+              144
+            ],
+            "text": "Microsoft aims to recruit, develop, and retain world-changing talent from a diversity of backgrounds. To foster their and our success, we seek to create an environment where people can thrive and do their best work. We strive to maximize the potential of our human capital resources by creating a respectful, rewarding, and inclusive work environment that enables our global employees to create products and services that further our mission. Microsoft’s culture is grounded in growth mindset. This means everyone is on a continuous journey to learn and grow, operating as one company instead of multiple siloed businesses. Our culture also embeds the security of customers and Microsoft as a priority for every employee and across all of our organizations.\n\nAs of June 30, 2024, we employed approximately 228,000 people on a full-time basis, 126,000 in the U.S. and 102,000 internationally. Of the total employed people, 86,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 81,000 were in product research and development; 45,000 were in sales and marketing; and 16,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent, enable our employees’ continual growth, and reinforce our culture and values. Our total compensation opportunity is highly differentiated and market competitive. Our intended result is a global performance and development approach that fosters our culture, drives company performance, and competitive compensation that ensures equitable pay by role while supporting pay for performance.\n\nDiversity and inclusion are core to our business. As reported in our Global Diversity and Inclusion Reports, we monitor pay equity and career progress across multiple dimensions. We encourage every person at Microsoft to play an active role in creating an inclusive environment.\n\nWe have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. Our Occupational Health and Safety program helps to protect employees’ safety while they are working. We also have introduced Hybrid Workplace Flexibility guidance to better support leaders, managers, and employees in hybrid work scenarios.",
+            "score": 0.681534,
+            "rank": 1,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 1 Business",
+            "accession": "0000950170-24-087843",
+            "filed": "2024-07-30",
+            "id": "msft-10k-fy2024-0050c52081d01196",
+            "blocks": [
+              71,
+              75
+            ],
+            "text": "Microsoft aims to recruit, develop, and retain world-changing talent from a diversity of backgrounds. To foster their and our success, we seek to create an environment where people can thrive and do their best work. We strive to maximize the potential of our human capital resources by creating a respectful, rewarding, and inclusive work environment that enables our global employees to create products and services that further our mission. Microsoft’s culture is grounded in growth mindset. This means everyone is on a continuous journey to learn and grow, operating as one company instead of multiple siloed businesses. Our culture also embeds the security of customers and Microsoft as a priority for every employee and across all of our organizations.\n\nAs of June 30, 2024, we employed approximately 228,000 people on a full-time basis, 126,000 in the U.S. and 102,000 internationally. Of the total employed people, 86,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 81,000 were in product research and development; 45,000 were in sales and marketing; and 16,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent, enable our employees’ continual growth, and reinforce our culture and values. Our total compensation opportunity is highly differentiated and market competitive. Our intended result is a global performance and development approach that fosters our culture, drives company performance, and competitive compensation that ensures equitable pay by role while supporting pay for performance.\n\nDiversity and inclusion are core to our business. As reported in our Global Diversity and Inclusion Reports, we monitor pay equity and career progress across multiple dimensions. We encourage every person at Microsoft to play an active role in creating an inclusive environment.\n\nWe have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. Our Occupational Health and Safety program helps to protect employees’ safety while they are working. We also have introduced Hybrid Workplace Flexibility guidance to better support leaders, managers, and employees in hybrid work scenarios.",
+            "score": 0.672256,
+            "rank": 2,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 7 MD&A",
+            "accession": "0000950170-24-087843",
+            "filed": "2024-07-30",
+            "id": "msft-10k-fy2024-eacabd04ff84dc7d",
+            "blocks": [
+              391,
+              391
+            ],
+            "text": "(In millions) Three Months Ending September 30, 2024 $ 22,529 December 31, 2024 17,664 March 31, 2025 12,076 June 30, 2025 5,313 Thereafter 2,602 Total $ 60,184",
+            "score": 0.650331,
+            "rank": 3,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": null,
+            "accession": "0000950170-24-087843",
+            "filed": "2024-07-30",
+            "id": "msft-10k-fy2024-3e1a5af2a57df75c",
+            "blocks": [
+              1,
+              1
+            ],
+            "text": "For the Fiscal Year Ended June 30, 2024 OR ☐ TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the Transition Period From to",
+            "score": 0.649119,
+            "rank": 4,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-ar2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.microsoft.com/investor/reports/ar24/index.html",
+            "kind": "table",
+            "source_type": "annual_report_web",
+            "section": null,
+            "id": "msft-ar2024-eacabd04ff84dc7d",
+            "blocks": [
+              337,
+              337
+            ],
+            "text": "(In millions) Three Months Ending September 30, 2024 $ 22,529 December 31, 2024 17,664 March 31, 2025 12,076 June 30, 2025 5,313 Thereafter 2,602 Total $ 60,184",
+            "score": 0.646824,
+            "rank": 5,
+            "method": "embedding"
+          }
+        ],
+        "index_available": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.40019941702485085
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft employed approximately 300,000 full-time people as of June 30, 2024.\", \"plan\": \"Search Microsoft 2024 10-K (as of June 30, 2024) for the number of full-time employees.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2024,
+                  "company": "MSFT",
+                  "query": "full-time employees employees June 30 2024"
+                },
+                "id": "call_3128031112814245315"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "passages": [
+                    {
+                      "doc_id": "msft-ar2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.microsoft.com/investor/reports/ar24/index.html",
+                      "kind": "text",
+                      "source_type": "annual_report_web",
+                      "section": null,
+                      "id": "msft-ar2024-0050c52081d01196",
+                      "blocks": [
+                        140,
+                        144
+                      ],
+                      "text": "Microsoft aims to recruit, develop, and retain world-changing talent from a diversity of backgrounds. To foster their and our success, we seek to create an environment where people can thrive and do their best work. We strive to maximize the potential of our human capital resources by creating a respectful, rewarding, and inclusive work environment that enables our global employees to create products and services that further our mission. Microsoft’s culture is grounded in growth mindset. This means everyone is on a continuous journey to learn and grow, operating as one company instead of multiple siloed businesses. Our culture also embeds the security of customers and Microsoft as a priority for every employee and across all of our organizations.\n\nAs of June 30, 2024, we employed approximately 228,000 people on a full-time basis, 126,000 in the U.S. and 102,000 internationally. Of the total employed people, 86,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 81,000 were in product research and development; 45,000 were in sales and marketing; and 16,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent, enable our employees’ continual growth, and reinforce our culture and values. Our total compensation opportunity is highly differentiated and market competitive. Our intended result is a global performance and development approach that fosters our culture, drives company performance, and competitive compensation that ensures equitable pay by role while supporting pay for performance.\n\nDiversity and inclusion are core to our business. As reported in our Global Diversity and Inclusion Reports, we monitor pay equity and career progress across multiple dimensions. We encourage every person at Microsoft to play an active role in creating an inclusive environment.\n\nWe have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. Our Occupational Health and Safety program helps to protect employees’ safety while they are working. We also have introduced Hybrid Workplace Flexibility guidance to better support leaders, managers, and employees in hybrid work scenarios.",
+                      "score": 0.681534,
+                      "rank": 1,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 1 Business",
+                      "accession": "0000950170-24-087843",
+                      "filed": "2024-07-30",
+                      "id": "msft-10k-fy2024-0050c52081d01196",
+                      "blocks": [
+                        71,
+                        75
+                      ],
+                      "text": "Microsoft aims to recruit, develop, and retain world-changing talent from a diversity of backgrounds. To foster their and our success, we seek to create an environment where people can thrive and do their best work. We strive to maximize the potential of our human capital resources by creating a respectful, rewarding, and inclusive work environment that enables our global employees to create products and services that further our mission. Microsoft’s culture is grounded in growth mindset. This means everyone is on a continuous journey to learn and grow, operating as one company instead of multiple siloed businesses. Our culture also embeds the security of customers and Microsoft as a priority for every employee and across all of our organizations.\n\nAs of June 30, 2024, we employed approximately 228,000 people on a full-time basis, 126,000 in the U.S. and 102,000 internationally. Of the total employed people, 86,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 81,000 were in product research and development; 45,000 were in sales and marketing; and 16,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent, enable our employees’ continual growth, and reinforce our culture and values. Our total compensation opportunity is highly differentiated and market competitive. Our intended result is a global performance and development approach that fosters our culture, drives company performance, and competitive compensation that ensures equitable pay by role while supporting pay for performance.\n\nDiversity and inclusion are core to our business. As reported in our Global Diversity and Inclusion Reports, we monitor pay equity and career progress across multiple dimensions. We encourage every person at Microsoft to play an active role in creating an inclusive environment.\n\nWe have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. Our Occupational Health and Safety program helps to protect employees’ safety while they are working. We also have introduced Hybrid Workplace Flexibility guidance to better support leaders, managers, and employees in hybrid work scenarios.",
+                      "score": 0.672256,
+                      "rank": 2,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0000950170-24-087843",
+                      "filed": "2024-07-30",
+                      "id": "msft-10k-fy2024-eacabd04ff84dc7d",
+                      "blocks": [
+                        391,
+                        391
+                      ],
+                      "text": "(In millions) Three Months Ending September 30, 2024 $ 22,529 December 31, 2024 17,664 March 31, 2025 12,076 June 30, 2025 5,313 Thereafter 2,602 Total $ 60,184",
+                      "score": 0.650331,
+                      "rank": 3,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": null,
+                      "accession": "0000950170-24-087843",
+                      "filed": "2024-07-30",
+                      "id": "msft-10k-fy2024-3e1a5af2a57df75c",
+                      "blocks": [
+                        1,
+                        1
+                      ],
+                      "text": "For the Fiscal Year Ended June 30, 2024 OR ☐ TRANSITION REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 For the Transition Period From to",
+                      "score": 0.649119,
+                      "rank": 4,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-ar2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.microsoft.com/investor/reports/ar24/index.html",
+                      "kind": "table",
+                      "source_type": "annual_report_web",
+                      "section": null,
+                      "id": "msft-ar2024-eacabd04ff84dc7d",
+                      "blocks": [
+                        337,
+                        337
+                      ],
+                      "text": "(In millions) Three Months Ending September 30, 2024 $ 22,529 December 31, 2024 17,664 March 31, 2025 12,076 June 30, 2025 5,313 Thereafter 2,602 Total $ 60,184",
+                      "score": 0.646824,
+                      "rank": 5,
+                      "method": "embedding"
+                    }
+                  ],
+                  "index_available": true
+                },
+                "id": "call_3128031112814245315"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "evidence_ids": [
+                    "msft-10k-fy2024-0050c52081d01196"
+                  ],
+                  "explanation": "Microsoft stated in its June 30, 2024 Form 10-K that it employed approximately 228,000 people on a full-time basis, not 300,000.",
+                  "verdict": "contradicted"
+                },
+                "id": "call_14605659306644321147"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 4305,
+          "candidatesTokenCount": 111,
+          "totalTokenCount": 4416,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4305
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.7317142919637263
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "evidence_ids": [
+          "msft-10k-fy2024-0050c52081d01196"
+        ],
+        "explanation": "Microsoft stated in its June 30, 2024 Form 10-K that it employed approximately 228,000 people on a full-time basis, not 300,000.",
+        "verdict": "contradicted"
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 7.529195863753557e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft employed approximately 300,000 full-time people as of June 30, 2024.\", \"draft\": {\"evidence_ids\": [\"msft-10k-fy2024-0050c52081d01196\"], \"explanation\": \"Microsoft stated in its June 30, 2024 Form 10-K that it employed approximately 228,000 people on a full-time basis, not 300,000.\", \"verdict\": \"contradicted\"}, \"required_original_reads\": [\"msft-10k-fy2024-0050c52081d01196\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence",
+                "args": {
+                  "source_id": "msft-10k-fy2024-0050c52081d01196"
+                },
+                "id": "call_11898296364934635341"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 402,
+          "candidatesTokenCount": 46,
+          "totalTokenCount": 448,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 402
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8505637909984216
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence",
+      "input": {
+        "source_id": "msft-10k-fy2024-0050c52081d01196"
+      },
+      "output": {
+        "doc_id": "msft-10k-fy2024",
+        "company": "MSFT",
+        "year": 2024,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+        "kind": "text",
+        "source_type": "10-K",
+        "section": "Item 1 Business",
+        "accession": "0000950170-24-087843",
+        "filed": "2024-07-30",
+        "id": "msft-10k-fy2024-0050c52081d01196",
+        "blocks": [
+          71,
+          75
+        ],
+        "text": "Microsoft aims to recruit, develop, and retain world-changing talent from a diversity of backgrounds. To foster their and our success, we seek to create an environment where people can thrive and do their best work. We strive to maximize the potential of our human capital resources by creating a respectful, rewarding, and inclusive work environment that enables our global employees to create products and services that further our mission. Microsoft’s culture is grounded in growth mindset. This means everyone is on a continuous journey to learn and grow, operating as one company instead of multiple siloed businesses. Our culture also embeds the security of customers and Microsoft as a priority for every employee and across all of our organizations.\n\nAs of June 30, 2024, we employed approximately 228,000 people on a full-time basis, 126,000 in the U.S. and 102,000 internationally. Of the total employed people, 86,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 81,000 were in product research and development; 45,000 were in sales and marketing; and 16,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent, enable our employees’ continual growth, and reinforce our culture and values. Our total compensation opportunity is highly differentiated and market competitive. Our intended result is a global performance and development approach that fosters our culture, drives company performance, and competitive compensation that ensures equitable pay by role while supporting pay for performance.\n\nDiversity and inclusion are core to our business. As reported in our Global Diversity and Inclusion Reports, we monitor pay equity and career progress across multiple dimensions. We encourage every person at Microsoft to play an active role in creating an inclusive environment.\n\nWe have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. Our Occupational Health and Safety program helps to protect employees’ safety while they are working. We also have introduced Hybrid Workplace Flexibility guidance to better support leaders, managers, and employees in hybrid work scenarios."
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00011187500786036253
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft employed approximately 300,000 full-time people as of June 30, 2024.\", \"draft\": {\"evidence_ids\": [\"msft-10k-fy2024-0050c52081d01196\"], \"explanation\": \"Microsoft stated in its June 30, 2024 Form 10-K that it employed approximately 228,000 people on a full-time basis, not 300,000.\", \"verdict\": \"contradicted\"}, \"required_original_reads\": [\"msft-10k-fy2024-0050c52081d01196\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence",
+                "args": {
+                  "source_id": "msft-10k-fy2024-0050c52081d01196"
+                },
+                "id": "call_11898296364934635341"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence",
+                "response": {
+                  "doc_id": "msft-10k-fy2024",
+                  "company": "MSFT",
+                  "year": 2024,
+                  "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+                  "kind": "text",
+                  "source_type": "10-K",
+                  "section": "Item 1 Business",
+                  "accession": "0000950170-24-087843",
+                  "filed": "2024-07-30",
+                  "id": "msft-10k-fy2024-0050c52081d01196",
+                  "blocks": [
+                    71,
+                    75
+                  ],
+                  "text": "Microsoft aims to recruit, develop, and retain world-changing talent from a diversity of backgrounds. To foster their and our success, we seek to create an environment where people can thrive and do their best work. We strive to maximize the potential of our human capital resources by creating a respectful, rewarding, and inclusive work environment that enables our global employees to create products and services that further our mission. Microsoft’s culture is grounded in growth mindset. This means everyone is on a continuous journey to learn and grow, operating as one company instead of multiple siloed businesses. Our culture also embeds the security of customers and Microsoft as a priority for every employee and across all of our organizations.\n\nAs of June 30, 2024, we employed approximately 228,000 people on a full-time basis, 126,000 in the U.S. and 102,000 internationally. Of the total employed people, 86,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 81,000 were in product research and development; 45,000 were in sales and marketing; and 16,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent, enable our employees’ continual growth, and reinforce our culture and values. Our total compensation opportunity is highly differentiated and market competitive. Our intended result is a global performance and development approach that fosters our culture, drives company performance, and competitive compensation that ensures equitable pay by role while supporting pay for performance.\n\nDiversity and inclusion are core to our business. As reported in our Global Diversity and Inclusion Reports, we monitor pay equity and career progress across multiple dimensions. We encourage every person at Microsoft to play an active role in creating an inclusive environment.\n\nWe have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. Our Occupational Health and Safety program helps to protect employees’ safety while they are working. We also have introduced Hybrid Workplace Flexibility guidance to better support leaders, managers, and employees in hybrid work scenarios."
+                },
+                "id": "call_11898296364934635341"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "approved": true,
+                  "issues": []
+                },
+                "id": "call_3343515527444681065"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1126,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1143,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1126
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9640554999932647
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "approved": true,
+        "issues": []
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 9.279197547584772e-05
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "a84a91fa780141e51e47ce986e375e08379d8f67155f5d1036421ab68150180d"
+}

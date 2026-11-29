@@ -1,0 +1,755 @@
+{
+  "case": {
+    "id": "fault-04",
+    "claim": "Microsoft total assets were $512.163B at FY2024 year-end.",
+    "fault": {
+      "kind": "failure"
+    },
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "verified_value": 512.163,
+      "verified_unit": "USD_billions",
+      "required_source_ids": [
+        "sec-msft-0000950170-25-100235"
+      ]
+    },
+    "gold_status": "development_fixture"
+  },
+  "attempt": {
+    "case_id": "fault-04",
+    "system": "planned_recovery",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.757803375017829,
+    "tool_calls": 6,
+    "usage": {
+      "input_tokens": 6734,
+      "output_tokens": 309,
+      "total_tokens": 7043,
+      "usage_complete": true,
+      "model_calls": 5,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    },
+    "fault_injected": true,
+    "fault_recovered": true,
+    "fault_task_success": true
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-msft-0000950170-25-100235"
+    ],
+    "sources": {
+      "sec-msft-0000950170-25-100235": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+        "section": "XBRL financial data, 10-K filed 2025-07-30",
+        "accession": "0000950170-25-100235",
+        "form": "10-K",
+        "filed": "2025-07-30",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "metric": "total_assets",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 512163000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "msft-total_assets-2024",
+          "company": "MSFT",
+          "metric": "total_assets",
+          "value": 512163000000,
+          "unit": "USD",
+          "fiscal_year": 2024,
+          "period_start": "2024-06-30",
+          "period_end": "2024-06-30",
+          "source_id": "sec-msft-0000950170-25-100235",
+          "period_type": "instant",
+          "tag": "Assets",
+          "accession": "0000950170-25-100235",
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "msft-total_assets-2024"
+      ],
+      "sources": {
+        "sec-msft-0000950170-25-100235": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+          "section": "XBRL financial data, 10-K filed 2025-07-30",
+          "accession": "0000950170-25-100235",
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "total_assets",
+      "claimed_value": "512.163",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 512.163,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 512.163,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "msft-total_assets-2024",
+        "company": "MSFT",
+        "metric": "total_assets",
+        "value": 512163000000,
+        "unit": "USD",
+        "fiscal_year": 2024,
+        "period_start": "2024-06-30",
+        "period_end": "2024-06-30",
+        "source_id": "sec-msft-0000950170-25-100235",
+        "period_type": "instant",
+        "tag": "Assets",
+        "accession": "0000950170-25-100235",
+        "form": "10-K",
+        "filed": "2025-07-30",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2024 total_assets: verified 512.163 USD_billions; claimed 512.163 USD_billions. The claim is supported at the stated rounding precision.",
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "msft-total_assets-2024",
+        "sec-msft-0000950170-25-100235"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {
+      "sec-msft-0000950170-25-100235": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft total assets were $512.163B at FY2024 year-end.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Find Microsoft total assets at FY2024 year-end from SEC filings and verify if it is $512.163B."
+                },
+                "id": "call_15597353162194505365"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 170,
+          "candidatesTokenCount": 46,
+          "totalTokenCount": 216,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 170
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8574068329762667
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Find Microsoft total assets at FY2024 year-end from SEC filings and verify if it is $512.163B."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 4.908291157335043e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft total assets were $512.163B at FY2024 year-end.\", \"plan\": \"Find Microsoft total assets at FY2024 year-end from SEC filings and verify if it is $512.163B.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "512.163",
+                  "measure": "total_assets",
+                  "operation": "fact",
+                  "unit": "USD_billions",
+                  "company": "MSFT",
+                  "year": 2024
+                },
+                "id": "call_9341002467468439337"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2132,
+          "candidatesTokenCount": 59,
+          "totalTokenCount": 2191,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2132
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9331594159593806
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "512.163",
+        "measure": "total_assets",
+        "operation": "fact",
+        "unit": "USD_billions",
+        "company": "MSFT",
+        "year": 2024
+      },
+      "output": {
+        "error": "ConnectionError"
+      },
+      "status": "error",
+      "attempt": 0,
+      "latency_seconds": 8.67500202730298e-05
+    },
+    {
+      "kind": "retry",
+      "scope": "evidence",
+      "name": "calculate",
+      "backoff_seconds": 0.1
+    },
+    {
+      "kind": "fault",
+      "scope": "evidence",
+      "name": "calculate",
+      "fault": "failure",
+      "variant": "unit",
+      "injected": true,
+      "point": "before_tool_return"
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "512.163",
+        "measure": "total_assets",
+        "operation": "fact",
+        "unit": "USD_billions",
+        "company": "MSFT",
+        "year": 2024
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2024,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 512163000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "msft-total_assets-2024",
+            "company": "MSFT",
+            "metric": "total_assets",
+            "value": 512163000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2024-06-30",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0000950170-25-100235",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "msft-total_assets-2024"
+        ],
+        "sources": {
+          "sec-msft-0000950170-25-100235": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+            "section": "XBRL financial data, 10-K filed 2025-07-30",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "total_assets",
+        "claimed_value": "512.163",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 512.163,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "attempt": 1,
+      "latency_seconds": 0.0034336659591645002
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft total assets were $512.163B at FY2024 year-end.\", \"plan\": \"Find Microsoft total assets at FY2024 year-end from SEC filings and verify if it is $512.163B.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "512.163",
+                  "measure": "total_assets",
+                  "operation": "fact",
+                  "unit": "USD_billions",
+                  "company": "MSFT",
+                  "year": 2024
+                },
+                "id": "call_9341002467468439337"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2024,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 512163000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "msft-total_assets-2024",
+                      "company": "MSFT",
+                      "metric": "total_assets",
+                      "value": 512163000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2024-06-30",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0000950170-25-100235",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0000950170-25-100235",
+                      "form": "10-K",
+                      "filed": "2025-07-30",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-total_assets-2024"
+                  ],
+                  "sources": {
+                    "sec-msft-0000950170-25-100235": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+                      "section": "XBRL financial data, 10-K filed 2025-07-30",
+                      "accession": "0000950170-25-100235",
+                      "form": "10-K",
+                      "filed": "2025-07-30",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "total_assets",
+                  "claimed_value": "512.163",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 512.163,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_9341002467468439337"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "verdict": "supported",
+                  "explanation": "Microsoft's total assets at FY2024 year-end (June 30, 2024) were $512,163,000,000, which is exactly $512.163B as reported in the SEC filings.",
+                  "evidence_ids": [
+                    "sec-msft-0000950170-25-100235"
+                  ],
+                  "calc_id": "calc-1"
+                },
+                "id": "call_13449367148313931197"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2855,
+          "candidatesTokenCount": 129,
+          "totalTokenCount": 2984,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2855
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0622622920200229
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "verdict": "supported",
+        "explanation": "Microsoft's total assets at FY2024 year-end (June 30, 2024) were $512,163,000,000, which is exactly $512.163B as reported in the SEC filings.",
+        "evidence_ids": [
+          "sec-msft-0000950170-25-100235"
+        ],
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0001620840048417449
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft total assets were $512.163B at FY2024 year-end.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-msft-0000950170-25-100235\"], \"verified_value\": 512.163, \"verified_unit\": \"USD_billions\", \"explanation\": \"MSFT FY2024 total_assets: verified 512.163 USD_billions; claimed 512.163 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"msft-total_assets-2024\", \"sec-msft-0000950170-25-100235\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-total_assets-2024",
+                    "sec-msft-0000950170-25-100235"
+                  ]
+                },
+                "id": "call_6815837894906116936"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 532,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 590,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 532
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.821132457931526
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "msft-total_assets-2024",
+          "sec-msft-0000950170-25-100235"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "id": "msft-total_assets-2024",
+            "company": "MSFT",
+            "metric": "total_assets",
+            "value": 512163000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2024-06-30",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0000950170-25-100235",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "restated": false
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+            "section": "XBRL financial data, 10-K filed 2025-07-30",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0005967089673504233
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft total assets were $512.163B at FY2024 year-end.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-msft-0000950170-25-100235\"], \"verified_value\": 512.163, \"verified_unit\": \"USD_billions\", \"explanation\": \"MSFT FY2024 total_assets: verified 512.163 USD_billions; claimed 512.163 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"msft-total_assets-2024\", \"sec-msft-0000950170-25-100235\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-total_assets-2024",
+                    "sec-msft-0000950170-25-100235"
+                  ]
+                },
+                "id": "call_6815837894906116936"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "id": "msft-total_assets-2024",
+                      "company": "MSFT",
+                      "metric": "total_assets",
+                      "value": 512163000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2024-06-30",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0000950170-25-100235",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0000950170-25-100235",
+                      "form": "10-K",
+                      "filed": "2025-07-30",
+                      "restated": false
+                    },
+                    {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+                      "section": "XBRL financial data, 10-K filed 2025-07-30",
+                      "accession": "0000950170-25-100235",
+                      "form": "10-K",
+                      "filed": "2025-07-30",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  ]
+                },
+                "id": "call_6815837894906116936"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "issues": [],
+                  "approved": true
+                },
+                "id": "call_9757448259362546556"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1045,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1062,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1045
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.973004125058651
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "issues": [],
+        "approved": true
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0007666670717298985
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "c34aca84f0761b998d258c352d062a1524f5554734dd98dc1dedbb3202403ba6"
+}

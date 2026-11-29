@@ -1,0 +1,866 @@
+{
+  "case": {
+    "id": "fault-12",
+    "claim": "Alphabet diluted EPS was $8.04 in FY2024.",
+    "fault": {
+      "kind": "bad_data",
+      "variant": "period"
+    },
+    "expected": {
+      "verdict": "supported",
+      "company": "GOOGL",
+      "fiscal_year": 2024,
+      "verified_value": 8.04,
+      "verified_unit": "USD/shares",
+      "required_source_ids": [
+        "sec-googl-0001652044-26-000018"
+      ]
+    },
+    "gold_status": "development_fixture"
+  },
+  "attempt": {
+    "case_id": "fault-12",
+    "system": "planned_recovery",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 6.9521879580570385,
+    "tool_calls": 7,
+    "usage": {
+      "input_tokens": 9023,
+      "output_tokens": 374,
+      "total_tokens": 9397,
+      "usage_complete": true,
+      "model_calls": 7,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    },
+    "fault_injected": true,
+    "fault_recovered": true,
+    "fault_task_success": true
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-googl-0001652044-26-000018"
+    ],
+    "sources": {
+      "sec-googl-0001652044-26-000018": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+        "section": "XBRL financial data, 10-K filed 2026-02-05",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+        "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "GOOGL",
+      "fiscal_year": 2024,
+      "metric": "eps_diluted",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 8.04,
+      "unit": "USD/shares",
+      "observations": [
+        {
+          "id": "googl-eps_diluted-2024",
+          "company": "GOOGL",
+          "metric": "eps_diluted",
+          "value": 8.04,
+          "unit": "USD/shares",
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "source_id": "sec-googl-0001652044-26-000018",
+          "period_type": "duration",
+          "tag": "EarningsPerShareDiluted",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "googl-eps_diluted-2024"
+      ],
+      "sources": {
+        "sec-googl-0001652044-26-000018": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+          "section": "XBRL financial data, 10-K filed 2026-02-05",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+          "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "eps_diluted",
+      "claimed_value": "8.04",
+      "claimed_unit": "USD/shares",
+      "verdict": "supported",
+      "verified_value": 8.04,
+      "verified_unit": "USD/shares",
+      "tolerance": 0.005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 8.04,
+    "verified_unit": "USD/shares",
+    "observations": [
+      {
+        "id": "googl-eps_diluted-2024",
+        "company": "GOOGL",
+        "metric": "eps_diluted",
+        "value": 8.04,
+        "unit": "USD/shares",
+        "fiscal_year": 2024,
+        "period_start": "2024-01-01",
+        "period_end": "2024-12-31",
+        "source_id": "sec-googl-0001652044-26-000018",
+        "period_type": "duration",
+        "tag": "EarningsPerShareDiluted",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "restated": false
+      }
+    ],
+    "explanation": "GOOGL FY2024 eps_diluted: verified 8.04 USD/shares; claimed 8.04 USD/shares. The claim is supported at the stated rounding precision.",
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "googl-eps_diluted-2024",
+        "sec-googl-0001652044-26-000018"
+      ],
+      "repairs": 1
+    },
+    "evidence_provenance": {
+      "sec-googl-0001652044-26-000018": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet diluted EPS was $8.04 in FY2024.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Search Alphabet FY2024 diluted EPS and calculate or verify from the 10-K filing text."
+                },
+                "id": "call_13914728503634883050"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 163,
+          "candidatesTokenCount": 38,
+          "totalTokenCount": 201,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 163
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9564932909561321
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Search Alphabet FY2024 diluted EPS and calculate or verify from the 10-K filing text."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 5.737505853176117e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet diluted EPS was $8.04 in FY2024.\", \"plan\": \"Search Alphabet FY2024 diluted EPS and calculate or verify from the 10-K filing text.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "measure": "eps_diluted",
+                  "claimed_value": "8.04",
+                  "operation": "fact",
+                  "year": 2024,
+                  "unit": "USD/shares",
+                  "company": "GOOGL"
+                },
+                "id": "call_9301898020985422042"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2117,
+          "candidatesTokenCount": 57,
+          "totalTokenCount": 2174,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2117
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0366593329235911
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "measure": "eps_diluted",
+        "claimed_value": "8.04",
+        "operation": "fact",
+        "year": 2024,
+        "unit": "USD/shares",
+        "company": "GOOGL"
+      },
+      "output": {
+        "error": "Numeric tool data differs from original observations; replan and retrieve again"
+      },
+      "status": "error",
+      "requires_replan": true,
+      "latency_seconds": 0.004454166046343744
+    },
+    {
+      "kind": "fault",
+      "scope": "evidence",
+      "name": "calculate",
+      "fault": "bad_data",
+      "variant": "period",
+      "injected": true,
+      "point": "before_tool_return"
+    },
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet diluted EPS was $8.04 in FY2024.\", \"previous_plan\": \"Search Alphabet FY2024 diluted EPS and calculate or verify from the 10-K filing text.\", \"review_issues\": [\"Numeric tool data differs from original observations; replan and retrieve again\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Search Alphabet FY2024 10-K for diluted earnings per share (diluted EPS) to verify if it is $8.04."
+                },
+                "id": "call_957416562343292960"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 198,
+          "candidatesTokenCount": 48,
+          "totalTokenCount": 246,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 198
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9891383749200031
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Search Alphabet FY2024 10-K for diluted earnings per share (diluted EPS) to verify if it is $8.04."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 6.800005212426186e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 1
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet diluted EPS was $8.04 in FY2024.\", \"plan\": \"Search Alphabet FY2024 10-K for diluted earnings per share (diluted EPS) to verify if it is $8.04.\", \"review_issues\": [\"Numeric tool data differs from original observations; replan and retrieve again\"], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "company": "GOOGL",
+                  "measure": "eps_diluted",
+                  "operation": "fact",
+                  "year": 2024,
+                  "unit": "USD/shares",
+                  "claimed_value": "8.04"
+                },
+                "id": "call_2542511844699127245"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2140,
+          "candidatesTokenCount": 57,
+          "totalTokenCount": 2197,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2140
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.034985207952559
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "company": "GOOGL",
+        "measure": "eps_diluted",
+        "operation": "fact",
+        "year": 2024,
+        "unit": "USD/shares",
+        "claimed_value": "8.04"
+      },
+      "output": {
+        "company": "GOOGL",
+        "fiscal_year": 2024,
+        "metric": "eps_diluted",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 8.04,
+        "unit": "USD/shares",
+        "observations": [
+          {
+            "id": "googl-eps_diluted-2024",
+            "company": "GOOGL",
+            "metric": "eps_diluted",
+            "value": 8.04,
+            "unit": "USD/shares",
+            "fiscal_year": 2024,
+            "period_start": "2024-01-01",
+            "period_end": "2024-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "googl-eps_diluted-2024"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "eps_diluted",
+        "claimed_value": "8.04",
+        "claimed_unit": "USD/shares",
+        "verdict": "supported",
+        "verified_value": 8.04,
+        "verified_unit": "USD/shares",
+        "tolerance": 0.005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0013234999496489763
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet diluted EPS was $8.04 in FY2024.\", \"plan\": \"Search Alphabet FY2024 10-K for diluted earnings per share (diluted EPS) to verify if it is $8.04.\", \"review_issues\": [\"Numeric tool data differs from original observations; replan and retrieve again\"], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "company": "GOOGL",
+                  "measure": "eps_diluted",
+                  "operation": "fact",
+                  "year": 2024,
+                  "unit": "USD/shares",
+                  "claimed_value": "8.04"
+                },
+                "id": "call_2542511844699127245"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "GOOGL",
+                  "fiscal_year": 2024,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 8.04,
+                  "unit": "USD/shares",
+                  "observations": [
+                    {
+                      "id": "googl-eps_diluted-2024",
+                      "company": "GOOGL",
+                      "metric": "eps_diluted",
+                      "value": 8.04,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2024,
+                      "period_start": "2024-01-01",
+                      "period_end": "2024-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "googl-eps_diluted-2024"
+                  ],
+                  "sources": {
+                    "sec-googl-0001652044-26-000018": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "eps_diluted",
+                  "claimed_value": "8.04",
+                  "claimed_unit": "USD/shares",
+                  "verdict": "supported",
+                  "verified_value": 8.04,
+                  "verified_unit": "USD/shares",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_2542511844699127245"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "verdict": "supported",
+                  "evidence_ids": [
+                    "sec-googl-0001652044-26-000018"
+                  ],
+                  "explanation": "Alphabet's FY2024 diluted EPS was reported as $8.04, which is supported by the 10-K filing data.",
+                  "calc_id": "calc-1"
+                },
+                "id": "call_14327905374977040794"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2855,
+          "candidatesTokenCount": 98,
+          "totalTokenCount": 2953,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2855
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.08184104191605
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "verdict": "supported",
+        "evidence_ids": [
+          "sec-googl-0001652044-26-000018"
+        ],
+        "explanation": "Alphabet's FY2024 diluted EPS was reported as $8.04, which is supported by the 10-K filing data.",
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00016200006939470768
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 1
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet diluted EPS was $8.04 in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-googl-0001652044-26-000018\"], \"verified_value\": 8.04, \"verified_unit\": \"USD/shares\", \"explanation\": \"GOOGL FY2024 eps_diluted: verified 8.04 USD/shares; claimed 8.04 USD/shares. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"googl-eps_diluted-2024\", \"sec-googl-0001652044-26-000018\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "googl-eps_diluted-2024",
+                    "sec-googl-0001652044-26-000018"
+                  ]
+                },
+                "id": "call_8716060842753056976"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 516,
+          "candidatesTokenCount": 59,
+          "totalTokenCount": 575,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 516
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8598661249270663
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "googl-eps_diluted-2024",
+          "sec-googl-0001652044-26-000018"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "id": "googl-eps_diluted-2024",
+            "company": "GOOGL",
+            "metric": "eps_diluted",
+            "value": 8.04,
+            "unit": "USD/shares",
+            "fiscal_year": 2024,
+            "period_start": "2024-01-01",
+            "period_end": "2024-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0009666660334914923
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet diluted EPS was $8.04 in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-googl-0001652044-26-000018\"], \"verified_value\": 8.04, \"verified_unit\": \"USD/shares\", \"explanation\": \"GOOGL FY2024 eps_diluted: verified 8.04 USD/shares; claimed 8.04 USD/shares. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"googl-eps_diluted-2024\", \"sec-googl-0001652044-26-000018\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "googl-eps_diluted-2024",
+                    "sec-googl-0001652044-26-000018"
+                  ]
+                },
+                "id": "call_8716060842753056976"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "id": "googl-eps_diluted-2024",
+                      "company": "GOOGL",
+                      "metric": "eps_diluted",
+                      "value": 8.04,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2024,
+                      "period_start": "2024-01-01",
+                      "period_end": "2024-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    },
+                    {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  ]
+                },
+                "id": "call_8716060842753056976"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "issues": [],
+                  "approved": true
+                },
+                "id": "call_2544978177077162464"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1034,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1051,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1034
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9843610420357436
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "issues": [],
+        "approved": true
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0008408749708905816
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 1
+    }
+  ],
+  "original_trace_sha256": "a7d0bc0e1d87671765194b2a0223db9fa2d09dfdb910e8e77b208c02a63f00c1"
+}

@@ -1,0 +1,895 @@
+{
+  "case": {
+    "id": "s4-004",
+    "claim": "Apple diluted earnings per share were $6.08 in FY2024.",
+    "expected": {
+      "verdict": "supported",
+      "company": "AAPL",
+      "fiscal_year": 2024,
+      "verified_value": 6.08,
+      "verified_unit": "USD/shares",
+      "tolerance": 1e-06,
+      "required_source_ids": [
+        "sec-aapl-0000320193-26-000026"
+      ]
+    },
+    "gold_status": "draft_derived_from_reviewed_sources"
+  },
+  "attempt": {
+    "case_id": "s4-004",
+    "system": "agent",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.227098166011274,
+    "tool_calls": 4,
+    "usage": {
+      "input_tokens": 12641,
+      "output_tokens": 217,
+      "total_tokens": 12858,
+      "usage_complete": true,
+      "model_calls": 4,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-aapl-0000320193-26-000026"
+    ],
+    "sources": {
+      "sec-aapl-0000320193-26-000026": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+        "section": "XBRL financial data, 10-K filed 2026-11-03",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "AAPL",
+      "fiscal_year": 2024,
+      "metric": "eps_diluted",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 6.08,
+      "unit": "USD/shares",
+      "observations": [
+        {
+          "id": "aapl-eps_diluted-2024",
+          "company": "AAPL",
+          "metric": "eps_diluted",
+          "value": 6.08,
+          "unit": "USD/shares",
+          "fiscal_year": 2024,
+          "period_start": "2023-10-01",
+          "period_end": "2024-09-28",
+          "source_id": "sec-aapl-0000320193-26-000026",
+          "period_type": "duration",
+          "tag": "EarningsPerShareDiluted",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "aapl-eps_diluted-2024"
+      ],
+      "sources": {
+        "sec-aapl-0000320193-26-000026": {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+          "section": "XBRL financial data, 10-K filed 2026-11-03",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "eps_diluted",
+      "claimed_value": "6.08",
+      "claimed_unit": "USD/shares",
+      "verdict": "supported",
+      "verified_value": 6.08,
+      "verified_unit": "USD/shares",
+      "tolerance": 0.005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 6.08,
+    "verified_unit": "USD/shares",
+    "observations": [
+      {
+        "id": "aapl-eps_diluted-2024",
+        "company": "AAPL",
+        "metric": "eps_diluted",
+        "value": 6.08,
+        "unit": "USD/shares",
+        "fiscal_year": 2024,
+        "period_start": "2023-10-01",
+        "period_end": "2024-09-28",
+        "source_id": "sec-aapl-0000320193-26-000026",
+        "period_type": "duration",
+        "tag": "EarningsPerShareDiluted",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "restated": false
+      }
+    ],
+    "explanation": "AAPL FY2024 eps_diluted: verified 6.08 USD/shares; claimed 6.08 USD/shares. The claim is supported at the stated rounding precision.",
+    "evidence_provenance": {
+      "sec-aapl-0000320193-26-000026": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple diluted earnings per share were $6.08 in FY2024."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's diluted EPS in FY2024 using get_financial_fact and calculate."
+                },
+                "id": "call_2988633219016591974"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2640,
+          "candidatesTokenCount": 36,
+          "totalTokenCount": 2676,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2640
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.987747916020453
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Verify Apple's diluted EPS in FY2024 using get_financial_fact and calculate."
+      },
+      "output": {
+        "plan": "Verify Apple's diluted EPS in FY2024 using get_financial_fact and calculate.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 3.545801155269146e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple diluted earnings per share were $6.08 in FY2024."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's diluted EPS in FY2024 using get_financial_fact and calculate."
+                },
+                "id": "call_2988633219016591974"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's diluted EPS in FY2024 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_2988633219016591974"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "company": "AAPL",
+                  "year": 2024,
+                  "metric": "eps_diluted"
+                },
+                "id": "call_12967903540569059367"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2714,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 2748,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2714
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9816147920209914
+    },
+    {
+      "kind": "tool",
+      "name": "get_financial_fact",
+      "input": {
+        "company": "AAPL",
+        "year": 2024,
+        "metric": "eps_diluted"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2024,
+        "metric": "eps_diluted",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 6.08,
+        "unit": "USD/shares",
+        "observations": [
+          {
+            "id": "aapl-eps_diluted-2024",
+            "company": "AAPL",
+            "metric": "eps_diluted",
+            "value": 6.08,
+            "unit": "USD/shares",
+            "fiscal_year": 2024,
+            "period_start": "2023-10-01",
+            "period_end": "2024-09-28",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-eps_diluted-2024"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": []
+      },
+      "status": "ok",
+      "latency_seconds": 0.0016272499924525619
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple diluted earnings per share were $6.08 in FY2024."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's diluted EPS in FY2024 using get_financial_fact and calculate."
+                },
+                "id": "call_2988633219016591974"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's diluted EPS in FY2024 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_2988633219016591974"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "company": "AAPL",
+                  "year": 2024,
+                  "metric": "eps_diluted"
+                },
+                "id": "call_12967903540569059367"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2024,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 6.08,
+                  "unit": "USD/shares",
+                  "observations": [
+                    {
+                      "id": "aapl-eps_diluted-2024",
+                      "company": "AAPL",
+                      "metric": "eps_diluted",
+                      "value": 6.08,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-eps_diluted-2024"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_12967903540569059367"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "6.08",
+                  "operation": "fact",
+                  "company": "AAPL",
+                  "year": 2024,
+                  "unit": "USD/shares",
+                  "measure": "eps_diluted"
+                },
+                "id": "call_9492661457869407357"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3298,
+          "candidatesTokenCount": 55,
+          "totalTokenCount": 3353,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3298
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.0439333750400692
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "6.08",
+        "operation": "fact",
+        "company": "AAPL",
+        "year": 2024,
+        "unit": "USD/shares",
+        "measure": "eps_diluted"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2024,
+        "metric": "eps_diluted",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 6.08,
+        "unit": "USD/shares",
+        "observations": [
+          {
+            "id": "aapl-eps_diluted-2024",
+            "company": "AAPL",
+            "metric": "eps_diluted",
+            "value": 6.08,
+            "unit": "USD/shares",
+            "fiscal_year": 2024,
+            "period_start": "2023-10-01",
+            "period_end": "2024-09-28",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-eps_diluted-2024"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "eps_diluted",
+        "claimed_value": "6.08",
+        "claimed_unit": "USD/shares",
+        "verdict": "supported",
+        "verified_value": 6.08,
+        "verified_unit": "USD/shares",
+        "tolerance": 0.005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0006532500265166163
+    },
+    {
+      "kind": "model",
+      "turn": 3,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple diluted earnings per share were $6.08 in FY2024."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's diluted EPS in FY2024 using get_financial_fact and calculate."
+                },
+                "id": "call_2988633219016591974"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's diluted EPS in FY2024 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_2988633219016591974"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "company": "AAPL",
+                  "year": 2024,
+                  "metric": "eps_diluted"
+                },
+                "id": "call_12967903540569059367"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2024,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 6.08,
+                  "unit": "USD/shares",
+                  "observations": [
+                    {
+                      "id": "aapl-eps_diluted-2024",
+                      "company": "AAPL",
+                      "metric": "eps_diluted",
+                      "value": 6.08,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-eps_diluted-2024"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_12967903540569059367"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "6.08",
+                  "operation": "fact",
+                  "company": "AAPL",
+                  "year": 2024,
+                  "unit": "USD/shares",
+                  "measure": "eps_diluted"
+                },
+                "id": "call_9492661457869407357"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2024,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 6.08,
+                  "unit": "USD/shares",
+                  "observations": [
+                    {
+                      "id": "aapl-eps_diluted-2024",
+                      "company": "AAPL",
+                      "metric": "eps_diluted",
+                      "value": 6.08,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-eps_diluted-2024"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "eps_diluted",
+                  "claimed_value": "6.08",
+                  "claimed_unit": "USD/shares",
+                  "verdict": "supported",
+                  "verified_value": 6.08,
+                  "verified_unit": "USD/shares",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_9492661457869407357"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "calc_id": "calc-1",
+                  "evidence_ids": [
+                    "sec-aapl-0000320193-26-000026"
+                  ],
+                  "explanation": "Apple's diluted earnings per share in FY2024 were reported as $6.08, which matches the claim.",
+                  "verdict": "supported"
+                },
+                "id": "call_15408489694330501756"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3989,
+          "candidatesTokenCount": 92,
+          "totalTokenCount": 4081,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3989
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.211323625058867
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "explanation": "Apple's diluted earnings per share in FY2024 were reported as $6.08, which matches the claim.",
+        "verdict": "supported"
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "AAPL",
+          "fiscal_year": 2024,
+          "metric": "eps_diluted",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 6.08,
+          "unit": "USD/shares",
+          "observations": [
+            {
+              "id": "aapl-eps_diluted-2024",
+              "company": "AAPL",
+              "metric": "eps_diluted",
+              "value": 6.08,
+              "unit": "USD/shares",
+              "fiscal_year": 2024,
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "source_id": "sec-aapl-0000320193-26-000026",
+              "period_type": "duration",
+              "tag": "EarningsPerShareDiluted",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "aapl-eps_diluted-2024"
+          ],
+          "sources": {
+            "sec-aapl-0000320193-26-000026": {
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+              "section": "XBRL financial data, 10-K filed 2026-11-03",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "eps_diluted",
+          "claimed_value": "6.08",
+          "claimed_unit": "USD/shares",
+          "verdict": "supported",
+          "verified_value": 6.08,
+          "verified_unit": "USD/shares",
+          "tolerance": 0.005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 6.08,
+        "verified_unit": "USD/shares",
+        "observations": [
+          {
+            "id": "aapl-eps_diluted-2024",
+            "company": "AAPL",
+            "metric": "eps_diluted",
+            "value": 6.08,
+            "unit": "USD/shares",
+            "fiscal_year": 2024,
+            "period_start": "2023-10-01",
+            "period_end": "2024-09-28",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "explanation": "AAPL FY2024 eps_diluted: verified 6.08 USD/shares; claimed 6.08 USD/shares. The claim is supported at the stated rounding precision.",
+        "evidence_provenance": {
+          "sec-aapl-0000320193-26-000026": "sec_company_facts"
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 8.320808410644531e-05
+    }
+  ],
+  "original_trace_sha256": "db5612cdea6c95b4bc79846b7592ad05fc5859c8d86df1561b48c36b940dd9c5"
+}

@@ -1,0 +1,755 @@
+{
+  "case": {
+    "id": "fault-02",
+    "claim": "Microsoft diluted EPS was $11.80 in FY2024.",
+    "fault": {
+      "kind": "failure"
+    },
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "verified_value": 11.8,
+      "verified_unit": "USD/shares",
+      "required_source_ids": [
+        "sec-msft-0001193125-26-323660"
+      ]
+    },
+    "gold_status": "development_fixture"
+  },
+  "attempt": {
+    "case_id": "fault-02",
+    "system": "planned_recovery",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.8223834169330075,
+    "tool_calls": 6,
+    "usage": {
+      "input_tokens": 6664,
+      "output_tokens": 273,
+      "total_tokens": 6937,
+      "usage_complete": true,
+      "model_calls": 5,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    },
+    "fault_injected": true,
+    "fault_recovered": true,
+    "fault_task_success": true
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-msft-0001193125-26-323660"
+    ],
+    "sources": {
+      "sec-msft-0001193125-26-323660": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+        "section": "XBRL financial data, 10-K filed 2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "metric": "eps_diluted",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 11.8,
+      "unit": "USD/shares",
+      "observations": [
+        {
+          "id": "msft-eps_diluted-2024",
+          "company": "MSFT",
+          "metric": "eps_diluted",
+          "value": 11.8,
+          "unit": "USD/shares",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "duration",
+          "tag": "EarningsPerShareDiluted",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "msft-eps_diluted-2024"
+      ],
+      "sources": {
+        "sec-msft-0001193125-26-323660": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+          "section": "XBRL financial data, 10-K filed 2026-07-29",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "eps_diluted",
+      "claimed_value": "11.80",
+      "claimed_unit": "USD/shares",
+      "verdict": "supported",
+      "verified_value": 11.8,
+      "verified_unit": "USD/shares",
+      "tolerance": 0.005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 11.8,
+    "verified_unit": "USD/shares",
+    "observations": [
+      {
+        "id": "msft-eps_diluted-2024",
+        "company": "MSFT",
+        "metric": "eps_diluted",
+        "value": 11.8,
+        "unit": "USD/shares",
+        "fiscal_year": 2024,
+        "period_start": "2023-07-01",
+        "period_end": "2024-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "duration",
+        "tag": "EarningsPerShareDiluted",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2024 eps_diluted: verified 11.8 USD/shares; claimed 11.80 USD/shares. The claim is supported at the stated rounding precision.",
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "msft-eps_diluted-2024",
+        "sec-msft-0001193125-26-323660"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {
+      "sec-msft-0001193125-26-323660": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft diluted EPS was $11.80 in FY2024.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Calculate or verify Microsoft diluted EPS for FY2024 by searching for the 10-K filing or financial summary."
+                },
+                "id": "call_7840155020716419075"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 164,
+          "candidatesTokenCount": 41,
+          "totalTokenCount": 205,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 164
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8938027089461684
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Calculate or verify Microsoft diluted EPS for FY2024 by searching for the 10-K filing or financial summary."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 4.912493750452995e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft diluted EPS was $11.80 in FY2024.\", \"plan\": \"Calculate or verify Microsoft diluted EPS for FY2024 by searching for the 10-K filing or financial summary.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "measure": "eps_diluted",
+                  "year": 2024,
+                  "unit": "USD/shares",
+                  "claimed_value": "11.80",
+                  "company": "MSFT",
+                  "operation": "fact"
+                },
+                "id": "call_14943516091621714683"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2121,
+          "candidatesTokenCount": 57,
+          "totalTokenCount": 2178,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2121
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9941351250745356
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "measure": "eps_diluted",
+        "year": 2024,
+        "unit": "USD/shares",
+        "claimed_value": "11.80",
+        "company": "MSFT",
+        "operation": "fact"
+      },
+      "output": {
+        "error": "ConnectionError"
+      },
+      "status": "error",
+      "attempt": 0,
+      "latency_seconds": 6.749993190169334e-05
+    },
+    {
+      "kind": "retry",
+      "scope": "evidence",
+      "name": "calculate",
+      "backoff_seconds": 0.1
+    },
+    {
+      "kind": "fault",
+      "scope": "evidence",
+      "name": "calculate",
+      "fault": "failure",
+      "variant": "unit",
+      "injected": true,
+      "point": "before_tool_return"
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "measure": "eps_diluted",
+        "year": 2024,
+        "unit": "USD/shares",
+        "claimed_value": "11.80",
+        "company": "MSFT",
+        "operation": "fact"
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2024,
+        "metric": "eps_diluted",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 11.8,
+        "unit": "USD/shares",
+        "observations": [
+          {
+            "id": "msft-eps_diluted-2024",
+            "company": "MSFT",
+            "metric": "eps_diluted",
+            "value": 11.8,
+            "unit": "USD/shares",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "msft-eps_diluted-2024"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "eps_diluted",
+        "claimed_value": "11.80",
+        "claimed_unit": "USD/shares",
+        "verdict": "supported",
+        "verified_value": 11.8,
+        "verified_unit": "USD/shares",
+        "tolerance": 0.005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "attempt": 1,
+      "latency_seconds": 0.10482558398507535
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft diluted EPS was $11.80 in FY2024.\", \"plan\": \"Calculate or verify Microsoft diluted EPS for FY2024 by searching for the 10-K filing or financial summary.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "measure": "eps_diluted",
+                  "year": 2024,
+                  "unit": "USD/shares",
+                  "claimed_value": "11.80",
+                  "company": "MSFT",
+                  "operation": "fact"
+                },
+                "id": "call_14943516091621714683"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2024,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 11.8,
+                  "unit": "USD/shares",
+                  "observations": [
+                    {
+                      "id": "msft-eps_diluted-2024",
+                      "company": "MSFT",
+                      "metric": "eps_diluted",
+                      "value": 11.8,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-eps_diluted-2024"
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "eps_diluted",
+                  "claimed_value": "11.80",
+                  "claimed_unit": "USD/shares",
+                  "verdict": "supported",
+                  "verified_value": 11.8,
+                  "verified_unit": "USD/shares",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_14943516091621714683"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "explanation": "Microsoft's diluted EPS for FY2024 was $11.80, which is directly verified by the 10-K filing data.",
+                  "verdict": "supported",
+                  "evidence_ids": [
+                    "sec-msft-0001193125-26-323660"
+                  ],
+                  "calc_id": "calc-1"
+                },
+                "id": "call_14696363936877546625"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2831,
+          "candidatesTokenCount": 99,
+          "totalTokenCount": 2930,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2831
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0230427499627694
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "explanation": "Microsoft's diluted EPS for FY2024 was $11.80, which is directly verified by the 10-K filing data.",
+        "verdict": "supported",
+        "evidence_ids": [
+          "sec-msft-0001193125-26-323660"
+        ],
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.000137584051117301
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft diluted EPS was $11.80 in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-msft-0001193125-26-323660\"], \"verified_value\": 11.8, \"verified_unit\": \"USD/shares\", \"explanation\": \"MSFT FY2024 eps_diluted: verified 11.8 USD/shares; claimed 11.80 USD/shares. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"msft-eps_diluted-2024\", \"sec-msft-0001193125-26-323660\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-eps_diluted-2024",
+                    "sec-msft-0001193125-26-323660"
+                  ]
+                },
+                "id": "call_7553941819765158364"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 517,
+          "candidatesTokenCount": 59,
+          "totalTokenCount": 576,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 517
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.6805671250913292
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "msft-eps_diluted-2024",
+          "sec-msft-0001193125-26-323660"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "id": "msft-eps_diluted-2024",
+            "company": "MSFT",
+            "metric": "eps_diluted",
+            "value": 11.8,
+            "unit": "USD/shares",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0007500830106437206
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft diluted EPS was $11.80 in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-msft-0001193125-26-323660\"], \"verified_value\": 11.8, \"verified_unit\": \"USD/shares\", \"explanation\": \"MSFT FY2024 eps_diluted: verified 11.8 USD/shares; claimed 11.80 USD/shares. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"msft-eps_diluted-2024\", \"sec-msft-0001193125-26-323660\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-eps_diluted-2024",
+                    "sec-msft-0001193125-26-323660"
+                  ]
+                },
+                "id": "call_7553941819765158364"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "id": "msft-eps_diluted-2024",
+                      "company": "MSFT",
+                      "metric": "eps_diluted",
+                      "value": 11.8,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    },
+                    {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  ]
+                },
+                "id": "call_7553941819765158364"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "approved": true,
+                  "issues": []
+                },
+                "id": "call_3068948471507122767"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1031,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1048,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1031
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0197258749976754
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "approved": true,
+        "issues": []
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0006857919506728649
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "98715c7cbaafdc27d204a3ff46cc2a3bfc425d9e27102dddc3ef2c91b0ab1e76"
+}

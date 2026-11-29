@@ -125,3 +125,63 @@ The private demo must run a real task live and locate output/trace, including
 honest failures. Record known limits of OCR, charts, extraction and company scope.
 Two genuinely reviewed real memos are project acceptance work, not a handout
 minimum count. Final acceptance and human understanding cannot be automated.
+
+## Fresh manual review of saved F1 answers
+
+```bash
+python3 -m fincheck export-answer-review /absolute/path/answers.csv --output artifacts/local/f1-author-review
+python3 -m fincheck grade-review artifacts/local/f1-author-review/manual-review.csv --reviewer "Sonia Yin"
+```
+
+The 46 saved answers can be reused without API calls, but prior AI scores are
+not imported. Read the reference passages and fill grade/reason yourself.
+Numbers should not require copying optional reference details; material extra
+claims must also be supported. This generates genuine author-graded evidence
+only after you have done the review. Historical single-generation results lack
+preselected repeats; for a fully compliant final F1 binary comparison, preselect
+five question IDs before a new primary generation, then run those IDs twice more
+with `answer-sheet --only rq-01,rq-04,rq-09,rq-17,rq-23` into new output files.
+Never resume a prior completed answer as a repeat: repeats require new model calls.
+
+## Submission archive
+
+```bash
+python3 -m fincheck package-submission /absolute/path/exported-final-evaluation --report /absolute/path/author-writeup.pdf --output /absolute/path/fincheck-submission.zip --dry-run
+```
+
+After checking the preflight, remove --dry-run to create the ZIP. It includes
+tracked source at HEAD, evaluation export, PDF write-up, commit metadata and
+`git log --stat`. A results-only commit is allowed if runtime source hashes
+still match the evaluated code. A changed manual review CSV, unreviewed export,
+non-held-out dataset or missing repeat sample blocks packaging. Credential
+checks scan reachable history and archive inputs for known configured secrets
+and common provider-token patterns; investigate any detection. These checks
+cannot certify that every unknown secret or every sensitive PDF fragment was
+found. Do not include the local LABELING_REVIEW.md or raw private PDFs.
+
+## Recorded development outcomes for this implementation
+
+- Four modes on 12 cases: baseline 11/12, single agent 11/12, batched workflow
+  11/12, serial workflow 10/12. The paired accuracy intervals include zero.
+  Mean wall time: baseline 1.95 s, agent 4.71 s, batched 5.17 s, serial 6.19 s.
+  Tool calls across primary cases: 23, 55, 66, 82 respectively.
+- F3 example s4-001: both agent and multi correct, but multi used 5 versus 4
+  model calls and 4.773 versus 4.043 seconds (coordination overhead).
+- F3 example s4-008: agent correctly finished the missing-year claim, while
+  multi exhausted its shared turn budget (coordination hurt completion).
+- F3 example s4-011: multi passed the dividend claim in 5 calls/4.670 seconds,
+  while agent exhausted 10 calls/9.993 seconds (workflow helped this attempt).
+  These inspected examples are not causal proofs or held-out gains.
+- F4 completed 50/50 scheduled runs: 15 primary cases per condition plus
+  20 additional repeats on five preselected cases. Each condition reached
+  all 15 primary injections. Planned recovery passed/recovered 14/15;
+  no-explicit-plan/no-recovery passed 0/15. This is a bundled policy comparison.
+- Repeats preserve variability: fault-06 planned recovery failed 3/3 due to
+  reviewer/source-ID issues and shared-budget exhaustion; fault-11 passed 2/3.
+  Do not drop the failed repeat or inflate the primary denominator with repeats.
+
+Full per-case outputs/events and primary/repeat step breakdowns are under
+`evals/results/development_scope_20261128/` and
+`evals/results/development_faults_20261128/`. Historical raw traces stay local.
+Final core/F3/F7 still require the full fresh held-out set. F1 still requires
+actual author manual judgments and preselected answer-generation repeats.

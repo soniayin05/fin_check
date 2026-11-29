@@ -1,0 +1,889 @@
+{
+  "case": {
+    "id": "fault-05",
+    "claim": "Microsoft net income was $88.136B in FY2024.",
+    "fault": {
+      "kind": "failure"
+    },
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "verified_value": 88.136,
+      "verified_unit": "USD_billions",
+      "required_source_ids": [
+        "sec-msft-0001193125-26-323660"
+      ]
+    },
+    "gold_status": "development_fixture"
+  },
+  "attempt": {
+    "case_id": "fault-05",
+    "system": "planned_recovery",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 5.98753020807635,
+    "tool_calls": 7,
+    "usage": {
+      "input_tokens": 8921,
+      "output_tokens": 331,
+      "total_tokens": 9252,
+      "usage_complete": true,
+      "model_calls": 6,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    },
+    "fault_injected": true,
+    "fault_recovered": true,
+    "fault_task_success": true
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "msft-net_income-2024"
+    ],
+    "sources": {
+      "sec-msft-0001193125-26-323660": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+        "section": "XBRL financial data, 10-K filed 2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "metric": "net_income",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 88136000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "msft-net_income-2024",
+          "company": "MSFT",
+          "metric": "net_income",
+          "value": 88136000000,
+          "unit": "USD",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "msft-net_income-2024"
+      ],
+      "sources": {
+        "sec-msft-0001193125-26-323660": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+          "section": "XBRL financial data, 10-K filed 2026-07-29",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "net_income",
+      "claimed_value": "88.136",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 88.136,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 88.136,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "msft-net_income-2024",
+        "company": "MSFT",
+        "metric": "net_income",
+        "value": 88136000000,
+        "unit": "USD",
+        "fiscal_year": 2024,
+        "period_start": "2023-07-01",
+        "period_end": "2024-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2024 net_income: verified 88.136 USD_billions; claimed 88.136 USD_billions. The claim is supported at the stated rounding precision.",
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "msft-net_income-2024",
+        "sec-msft-0001193125-26-323660"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {
+      "sec-msft-0001193125-26-323660": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft net income was $88.136B in FY2024.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Verify Microsoft's net income for FY2024 by searching filing text/figures."
+                },
+                "id": "call_4551937320525696656"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 166,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 200,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 166
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9871683339588344
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Verify Microsoft's net income for FY2024 by searching filing text/figures."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 4.470790736377239e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft net income was $88.136B in FY2024.\", \"plan\": \"Verify Microsoft's net income for FY2024 by searching filing text/figures.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "company": "MSFT",
+                  "year": 2024,
+                  "measure": "net_income",
+                  "claimed_value": "88136",
+                  "unit": "USD_millions",
+                  "operation": "fact"
+                },
+                "id": "call_730254448055729104"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2116,
+          "candidatesTokenCount": 57,
+          "totalTokenCount": 2173,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2116
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0986513750394806
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "company": "MSFT",
+        "year": 2024,
+        "measure": "net_income",
+        "claimed_value": "88136",
+        "unit": "USD_millions",
+        "operation": "fact"
+      },
+      "output": {
+        "error": "ConnectionError"
+      },
+      "status": "error",
+      "attempt": 0,
+      "latency_seconds": 0.00010941701475530863
+    },
+    {
+      "kind": "retry",
+      "scope": "evidence",
+      "name": "calculate",
+      "backoff_seconds": 0.1
+    },
+    {
+      "kind": "fault",
+      "scope": "evidence",
+      "name": "calculate",
+      "fault": "failure",
+      "variant": "unit",
+      "injected": true,
+      "point": "before_tool_return"
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "company": "MSFT",
+        "year": 2024,
+        "measure": "net_income",
+        "claimed_value": "88136",
+        "unit": "USD_millions",
+        "operation": "fact"
+      },
+      "output": {
+        "error": "Copy claimed_value from the original claim"
+      },
+      "status": "error",
+      "latency_seconds": 0.0003712499747052789
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft net income was $88.136B in FY2024.\", \"plan\": \"Verify Microsoft's net income for FY2024 by searching filing text/figures.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "company": "MSFT",
+                  "year": 2024,
+                  "measure": "net_income",
+                  "claimed_value": "88136",
+                  "unit": "USD_millions",
+                  "operation": "fact"
+                },
+                "id": "call_730254448055729104"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "error": "Copy claimed_value from the original claim"
+                },
+                "id": "call_730254448055729104"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "USD_billions",
+                  "year": 2024,
+                  "operation": "fact",
+                  "claimed_value": "88.136",
+                  "company": "MSFT",
+                  "measure": "net_income"
+                },
+                "id": "call_15353396748414315676"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2191,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 2249,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2191
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8674801250454038
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "unit": "USD_billions",
+        "year": 2024,
+        "operation": "fact",
+        "claimed_value": "88.136",
+        "company": "MSFT",
+        "measure": "net_income"
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2024,
+        "metric": "net_income",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 88136000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "msft-net_income-2024",
+            "company": "MSFT",
+            "metric": "net_income",
+            "value": 88136000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "msft-net_income-2024"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "net_income",
+        "claimed_value": "88.136",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 88.136,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0015584590146318078
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft net income was $88.136B in FY2024.\", \"plan\": \"Verify Microsoft's net income for FY2024 by searching filing text/figures.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "company": "MSFT",
+                  "year": 2024,
+                  "measure": "net_income",
+                  "claimed_value": "88136",
+                  "unit": "USD_millions",
+                  "operation": "fact"
+                },
+                "id": "call_730254448055729104"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "error": "Copy claimed_value from the original claim"
+                },
+                "id": "call_730254448055729104"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "USD_billions",
+                  "year": 2024,
+                  "operation": "fact",
+                  "claimed_value": "88.136",
+                  "company": "MSFT",
+                  "measure": "net_income"
+                },
+                "id": "call_15353396748414315676"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2024,
+                  "metric": "net_income",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 88136000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "msft-net_income-2024",
+                      "company": "MSFT",
+                      "metric": "net_income",
+                      "value": 88136000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-net_income-2024"
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "net_income",
+                  "claimed_value": "88.136",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 88.136,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_15353396748414315676"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "verdict": "supported",
+                  "calc_id": "calc-1",
+                  "evidence_ids": [
+                    "msft-net_income-2024"
+                  ],
+                  "explanation": "Microsoft's net income for FY2024 was $88,136 million ($88.136 billion), as reported in its Form 10-K for the fiscal year ended June 30, 2024."
+                },
+                "id": "call_11738595741672865107"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2912,
+          "candidatesTokenCount": 107,
+          "totalTokenCount": 3019,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2912
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0762970830546692
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "msft-net_income-2024"
+        ],
+        "explanation": "Microsoft's net income for FY2024 was $88,136 million ($88.136 billion), as reported in its Form 10-K for the fiscal year ended June 30, 2024."
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00013099994976073503
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft net income was $88.136B in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"msft-net_income-2024\"], \"verified_value\": 88.136, \"verified_unit\": \"USD_billions\", \"explanation\": \"MSFT FY2024 net_income: verified 88.136 USD_billions; claimed 88.136 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"msft-net_income-2024\", \"sec-msft-0001193125-26-323660\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-net_income-2024",
+                    "sec-msft-0001193125-26-323660"
+                  ]
+                },
+                "id": "call_10624290824946459516"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 511,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 569,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 511
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8126244170125574
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "msft-net_income-2024",
+          "sec-msft-0001193125-26-323660"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "id": "msft-net_income-2024",
+            "company": "MSFT",
+            "metric": "net_income",
+            "value": 88136000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0006439579883590341
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft net income was $88.136B in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"msft-net_income-2024\"], \"verified_value\": 88.136, \"verified_unit\": \"USD_billions\", \"explanation\": \"MSFT FY2024 net_income: verified 88.136 USD_billions; claimed 88.136 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"msft-net_income-2024\", \"sec-msft-0001193125-26-323660\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-net_income-2024",
+                    "sec-msft-0001193125-26-323660"
+                  ]
+                },
+                "id": "call_10624290824946459516"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "id": "msft-net_income-2024",
+                      "company": "MSFT",
+                      "metric": "net_income",
+                      "value": 88136000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    },
+                    {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  ]
+                },
+                "id": "call_10624290824946459516"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "issues": [],
+                  "approved": true
+                },
+                "id": "call_10759673310652752035"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1025,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1042,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1025
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0401937920833007
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "issues": [],
+        "approved": true
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0006799579132348299
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "deaae332c10143a99b00f12a99fdce9b84882f74c02fa85cb73b43862285bfb5"
+}

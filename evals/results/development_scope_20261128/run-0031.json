@@ -1,0 +1,775 @@
+{
+  "case": {
+    "id": "s4-008",
+    "claim": "Microsoft revenue was $250B in FY2030.",
+    "expected": {
+      "verdict": "insufficient_evidence",
+      "company": "MSFT",
+      "fiscal_year": 2030
+    },
+    "gold_status": "draft_derived_from_reviewed_sources",
+    "grading_note": "Missing only in the frozen snapshot; execution errors do not satisfy this verdict."
+  },
+  "attempt": {
+    "case_id": "s4-008",
+    "system": "agent",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 5.149680207949132,
+    "tool_calls": 5,
+    "usage": {
+      "input_tokens": 14249,
+      "output_tokens": 346,
+      "total_tokens": 14595,
+      "usage_complete": true,
+      "model_calls": 5,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "insufficient_evidence",
+    "calc_id": "calc-1",
+    "evidence_ids": [],
+    "sources": {},
+    "calculation": {
+      "company": "MSFT",
+      "fiscal_year": 2030,
+      "metric": "revenue",
+      "formula": "reported observation",
+      "status": "insufficient_evidence",
+      "reason": "Expected one MSFT/revenue/2030 observation; found 0",
+      "sources": {},
+      "observations": [],
+      "operation": "fact",
+      "measure": "revenue",
+      "claimed_value": "250",
+      "claimed_unit": "USD_billions",
+      "verdict": "insufficient_evidence",
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "explanation": "Expected one MSFT/revenue/2030 observation; found 0",
+    "evidence_provenance": {},
+    "checked_scope": {
+      "company": "MSFT",
+      "fiscal_year": 2030
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft revenue was $250B in FY2030."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot."
+                },
+                "id": "call_3989517288421564877"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2637,
+          "candidatesTokenCount": 32,
+          "totalTokenCount": 2669,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2637
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9823830410605296
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot."
+      },
+      "output": {
+        "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 5.6292046792805195e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft revenue was $250B in FY2030."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot."
+                },
+                "id": "call_3989517288421564877"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot.",
+                  "recorded": true
+                },
+                "id": "call_3989517288421564877"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "year": 2030,
+                  "company": "MSFT",
+                  "metric": "revenue"
+                },
+                "id": "call_3639730306218763022"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2703,
+          "candidatesTokenCount": 32,
+          "totalTokenCount": 2735,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2703
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.0670755420578644
+    },
+    {
+      "kind": "tool",
+      "name": "get_financial_fact",
+      "input": {
+        "year": 2030,
+        "company": "MSFT",
+        "metric": "revenue"
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2030,
+        "metric": "revenue",
+        "formula": "reported observation",
+        "status": "insufficient_evidence",
+        "reason": "Expected one MSFT/revenue/2030 observation; found 0",
+        "sources": {},
+        "observations": []
+      },
+      "status": "ok",
+      "latency_seconds": 0.0009947079233825207
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft revenue was $250B in FY2030."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot."
+                },
+                "id": "call_3989517288421564877"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot.",
+                  "recorded": true
+                },
+                "id": "call_3989517288421564877"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "year": 2030,
+                  "company": "MSFT",
+                  "metric": "revenue"
+                },
+                "id": "call_3639730306218763022"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2030,
+                  "metric": "revenue",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one MSFT/revenue/2030 observation; found 0",
+                  "sources": {},
+                  "observations": []
+                },
+                "id": "call_3639730306218763022"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "left_growth_pct": 0,
+                  "calc_id": "",
+                  "right_growth_pct": 0,
+                  "verdict": "insufficient_evidence",
+                  "explanation": "The loaded dataset for Microsoft (MSFT) does not contain financial data for FY2030 (the available loaded years for MSFT are 2022, 2023, 2024, 2025, and 2026). Therefore, there is insufficient evidence to verify the claim.",
+                  "evidence_ids": []
+                },
+                "id": "call_1806391612853740641"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2810,
+          "candidatesTokenCount": 125,
+          "totalTokenCount": 2935,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2810
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.0655910409986973
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "left_growth_pct": 0,
+        "calc_id": "",
+        "right_growth_pct": 0,
+        "verdict": "insufficient_evidence",
+        "explanation": "The loaded dataset for Microsoft (MSFT) does not contain financial data for FY2030 (the available loaded years for MSFT are 2022, 2023, 2024, 2025, and 2026). Therefore, there is insufficient evidence to verify the claim.",
+        "evidence_ids": []
+      },
+      "output": {
+        "error": "Call calculate before submitting a numeric verdict"
+      },
+      "status": "error",
+      "latency_seconds": 0.00010687496978789568
+    },
+    {
+      "kind": "model",
+      "turn": 3,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft revenue was $250B in FY2030."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot."
+                },
+                "id": "call_3989517288421564877"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot.",
+                  "recorded": true
+                },
+                "id": "call_3989517288421564877"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "year": 2030,
+                  "company": "MSFT",
+                  "metric": "revenue"
+                },
+                "id": "call_3639730306218763022"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2030,
+                  "metric": "revenue",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one MSFT/revenue/2030 observation; found 0",
+                  "sources": {},
+                  "observations": []
+                },
+                "id": "call_3639730306218763022"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "left_growth_pct": 0,
+                  "calc_id": "",
+                  "right_growth_pct": 0,
+                  "verdict": "insufficient_evidence",
+                  "explanation": "The loaded dataset for Microsoft (MSFT) does not contain financial data for FY2030 (the available loaded years for MSFT are 2022, 2023, 2024, 2025, and 2026). Therefore, there is insufficient evidence to verify the claim.",
+                  "evidence_ids": []
+                },
+                "id": "call_1806391612853740641"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "submit_verdict",
+                "response": {
+                  "error": "Call calculate before submitting a numeric verdict"
+                },
+                "id": "call_1806391612853740641"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "year": 2030,
+                  "measure": "revenue",
+                  "company": "MSFT",
+                  "claimed_value": "250",
+                  "unit": "USD_billions",
+                  "operation": "fact"
+                },
+                "id": "call_310588251804379035"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2956,
+          "candidatesTokenCount": 53,
+          "totalTokenCount": 3009,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2956
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.8671309580095112
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "year": 2030,
+        "measure": "revenue",
+        "company": "MSFT",
+        "claimed_value": "250",
+        "unit": "USD_billions",
+        "operation": "fact"
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2030,
+        "metric": "revenue",
+        "formula": "reported observation",
+        "status": "insufficient_evidence",
+        "reason": "Expected one MSFT/revenue/2030 observation; found 0",
+        "sources": {},
+        "observations": [],
+        "operation": "fact",
+        "measure": "revenue",
+        "claimed_value": "250",
+        "claimed_unit": "USD_billions",
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0004704580642282963
+    },
+    {
+      "kind": "model",
+      "turn": 4,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft revenue was $250B in FY2030."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot."
+                },
+                "id": "call_3989517288421564877"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check if Microsoft has FY2030 revenue data available in the loaded snapshot.",
+                  "recorded": true
+                },
+                "id": "call_3989517288421564877"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "year": 2030,
+                  "company": "MSFT",
+                  "metric": "revenue"
+                },
+                "id": "call_3639730306218763022"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2030,
+                  "metric": "revenue",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one MSFT/revenue/2030 observation; found 0",
+                  "sources": {},
+                  "observations": []
+                },
+                "id": "call_3639730306218763022"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "left_growth_pct": 0,
+                  "calc_id": "",
+                  "right_growth_pct": 0,
+                  "verdict": "insufficient_evidence",
+                  "explanation": "The loaded dataset for Microsoft (MSFT) does not contain financial data for FY2030 (the available loaded years for MSFT are 2022, 2023, 2024, 2025, and 2026). Therefore, there is insufficient evidence to verify the claim.",
+                  "evidence_ids": []
+                },
+                "id": "call_1806391612853740641"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "submit_verdict",
+                "response": {
+                  "error": "Call calculate before submitting a numeric verdict"
+                },
+                "id": "call_1806391612853740641"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "year": 2030,
+                  "measure": "revenue",
+                  "company": "MSFT",
+                  "claimed_value": "250",
+                  "unit": "USD_billions",
+                  "operation": "fact"
+                },
+                "id": "call_310588251804379035"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2030,
+                  "metric": "revenue",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one MSFT/revenue/2030 observation; found 0",
+                  "sources": {},
+                  "observations": [],
+                  "operation": "fact",
+                  "measure": "revenue",
+                  "claimed_value": "250",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "insufficient_evidence",
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_310588251804379035"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "The loaded dataset for Microsoft (MSFT) does not contain financial data for FY2030 (loaded years are 2022 through 2026). Therefore, there is insufficient evidence to verify the claim.",
+                  "left_growth_pct": 0,
+                  "evidence_ids": [],
+                  "right_growth_pct": 0,
+                  "verdict": "insufficient_evidence",
+                  "calc_id": "calc-1"
+                },
+                "id": "call_1777607012322716865"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3143,
+          "candidatesTokenCount": 104,
+          "totalTokenCount": 3247,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3143
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1656005840050057
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "explanation": "The loaded dataset for Microsoft (MSFT) does not contain financial data for FY2030 (loaded years are 2022 through 2026). Therefore, there is insufficient evidence to verify the claim.",
+        "left_growth_pct": 0,
+        "evidence_ids": [],
+        "right_growth_pct": 0,
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1",
+        "evidence_ids": [],
+        "sources": {},
+        "calculation": {
+          "company": "MSFT",
+          "fiscal_year": 2030,
+          "metric": "revenue",
+          "formula": "reported observation",
+          "status": "insufficient_evidence",
+          "reason": "Expected one MSFT/revenue/2030 observation; found 0",
+          "sources": {},
+          "observations": [],
+          "operation": "fact",
+          "measure": "revenue",
+          "claimed_value": "250",
+          "claimed_unit": "USD_billions",
+          "verdict": "insufficient_evidence",
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "explanation": "Expected one MSFT/revenue/2030 observation; found 0",
+        "evidence_provenance": {},
+        "checked_scope": {
+          "company": "MSFT",
+          "fiscal_year": 2030
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 0.00012174993753433228
+    }
+  ],
+  "original_trace_sha256": "716347d3ab85a3eb4acc2f725c3c21f75cedc208fa8645c18e832ac980ffcd62"
+}

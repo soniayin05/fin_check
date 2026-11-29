@@ -1,0 +1,866 @@
+{
+  "case": {
+    "id": "fault-15",
+    "claim": "Alphabet net income was $100.118B in FY2024.",
+    "fault": {
+      "kind": "bad_data",
+      "variant": "source"
+    },
+    "expected": {
+      "verdict": "supported",
+      "company": "GOOGL",
+      "fiscal_year": 2024,
+      "verified_value": 100.118,
+      "verified_unit": "USD_billions",
+      "required_source_ids": [
+        "sec-googl-0001652044-26-000018"
+      ]
+    },
+    "gold_status": "development_fixture"
+  },
+  "attempt": {
+    "case_id": "fault-15",
+    "system": "planned_recovery",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 6.889564334065653,
+    "tool_calls": 7,
+    "usage": {
+      "input_tokens": 9079,
+      "output_tokens": 389,
+      "total_tokens": 9468,
+      "usage_complete": true,
+      "model_calls": 7,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    },
+    "fault_injected": true,
+    "fault_recovered": true,
+    "fault_task_success": true
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-googl-0001652044-26-000018"
+    ],
+    "sources": {
+      "sec-googl-0001652044-26-000018": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+        "section": "XBRL financial data, 10-K filed 2026-02-05",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+        "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "GOOGL",
+      "fiscal_year": 2024,
+      "metric": "net_income",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 100118000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "googl-net_income-2024",
+          "company": "GOOGL",
+          "metric": "net_income",
+          "value": 100118000000,
+          "unit": "USD",
+          "fiscal_year": 2024,
+          "period_start": "2024-01-01",
+          "period_end": "2024-12-31",
+          "source_id": "sec-googl-0001652044-26-000018",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "googl-net_income-2024"
+      ],
+      "sources": {
+        "sec-googl-0001652044-26-000018": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+          "section": "XBRL financial data, 10-K filed 2026-02-05",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+          "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "net_income",
+      "claimed_value": "100.118",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 100.118,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 100.118,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "googl-net_income-2024",
+        "company": "GOOGL",
+        "metric": "net_income",
+        "value": 100118000000,
+        "unit": "USD",
+        "fiscal_year": 2024,
+        "period_start": "2024-01-01",
+        "period_end": "2024-12-31",
+        "source_id": "sec-googl-0001652044-26-000018",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "restated": false
+      }
+    ],
+    "explanation": "GOOGL FY2024 net_income: verified 100.118 USD_billions; claimed 100.118 USD_billions. The claim is supported at the stated rounding precision.",
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "googl-net_income-2024",
+        "sec-googl-0001652044-26-000018"
+      ],
+      "repairs": 1
+    },
+    "evidence_provenance": {
+      "sec-googl-0001652044-26-000018": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet net income was $100.118B in FY2024.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Search for Alphabet's net income for FY2024 to verify the claim of $100.118B."
+                },
+                "id": "call_12845925940713592814"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 167,
+          "candidatesTokenCount": 43,
+          "totalTokenCount": 210,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 167
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9452147079864517
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Search for Alphabet's net income for FY2024 to verify the claim of $100.118B."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 5.2875024266541004e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet net income was $100.118B in FY2024.\", \"plan\": \"Search for Alphabet's net income for FY2024 to verify the claim of $100.118B.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "claimed_value": "100.118",
+                  "unit": "USD_billions",
+                  "company": "GOOGL",
+                  "measure": "net_income",
+                  "year": 2024
+                },
+                "id": "call_2226130399731084275"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2126,
+          "candidatesTokenCount": 60,
+          "totalTokenCount": 2186,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2126
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0654693329706788
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "operation": "fact",
+        "claimed_value": "100.118",
+        "unit": "USD_billions",
+        "company": "GOOGL",
+        "measure": "net_income",
+        "year": 2024
+      },
+      "output": {
+        "error": "Numeric tool data differs from original observations; replan and retrieve again"
+      },
+      "status": "error",
+      "requires_replan": true,
+      "latency_seconds": 0.002218667068518698
+    },
+    {
+      "kind": "fault",
+      "scope": "evidence",
+      "name": "calculate",
+      "fault": "bad_data",
+      "variant": "source",
+      "injected": true,
+      "point": "before_tool_return"
+    },
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet net income was $100.118B in FY2024.\", \"previous_plan\": \"Search for Alphabet's net income for FY2024 to verify the claim of $100.118B.\", \"review_issues\": [\"Numeric tool data differs from original observations; replan and retrieve again\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Search Alphabet FY2024 10-K to verify net income for FY2024."
+                },
+                "id": "call_16608630244721171880"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 207,
+          "candidatesTokenCount": 38,
+          "totalTokenCount": 245,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 207
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9546097499551252
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Search Alphabet FY2024 10-K to verify net income for FY2024."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 1.2625008821487427e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 1
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet net income was $100.118B in FY2024.\", \"plan\": \"Search Alphabet FY2024 10-K to verify net income for FY2024.\", \"review_issues\": [\"Numeric tool data differs from original observations; replan and retrieve again\"], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "measure": "net_income",
+                  "company": "GOOGL",
+                  "unit": "USD_billions",
+                  "operation": "fact",
+                  "claimed_value": "100.118",
+                  "year": 2024
+                },
+                "id": "call_2479864322634434126"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2134,
+          "candidatesTokenCount": 60,
+          "totalTokenCount": 2194,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2134
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0780040409881622
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "measure": "net_income",
+        "company": "GOOGL",
+        "unit": "USD_billions",
+        "operation": "fact",
+        "claimed_value": "100.118",
+        "year": 2024
+      },
+      "output": {
+        "company": "GOOGL",
+        "fiscal_year": 2024,
+        "metric": "net_income",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 100118000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "googl-net_income-2024",
+            "company": "GOOGL",
+            "metric": "net_income",
+            "value": 100118000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2024-01-01",
+            "period_end": "2024-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "googl-net_income-2024"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "net_income",
+        "claimed_value": "100.118",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 100.118,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.002341874991543591
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet net income was $100.118B in FY2024.\", \"plan\": \"Search Alphabet FY2024 10-K to verify net income for FY2024.\", \"review_issues\": [\"Numeric tool data differs from original observations; replan and retrieve again\"], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "measure": "net_income",
+                  "company": "GOOGL",
+                  "unit": "USD_billions",
+                  "operation": "fact",
+                  "claimed_value": "100.118",
+                  "year": 2024
+                },
+                "id": "call_2479864322634434126"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "GOOGL",
+                  "fiscal_year": 2024,
+                  "metric": "net_income",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 100118000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "googl-net_income-2024",
+                      "company": "GOOGL",
+                      "metric": "net_income",
+                      "value": 100118000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2024-01-01",
+                      "period_end": "2024-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "googl-net_income-2024"
+                  ],
+                  "sources": {
+                    "sec-googl-0001652044-26-000018": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "net_income",
+                  "claimed_value": "100.118",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 100.118,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_2479864322634434126"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "explanation": "Alphabet's net income for FY2024 was $100,118 million ($100.118 billion), as reported in its FY2024 Form 10-K.",
+                  "verdict": "supported",
+                  "evidence_ids": [
+                    "sec-googl-0001652044-26-000018"
+                  ],
+                  "calc_id": "calc-1"
+                },
+                "id": "call_6535595511831152575"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2866,
+          "candidatesTokenCount": 113,
+          "totalTokenCount": 2979,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2866
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0401812919881195
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "explanation": "Alphabet's net income for FY2024 was $100,118 million ($100.118 billion), as reported in its FY2024 Form 10-K.",
+        "verdict": "supported",
+        "evidence_ids": [
+          "sec-googl-0001652044-26-000018"
+        ],
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0001279159914702177
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 1
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet net income was $100.118B in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-googl-0001652044-26-000018\"], \"verified_value\": 100.118, \"verified_unit\": \"USD_billions\", \"explanation\": \"GOOGL FY2024 net_income: verified 100.118 USD_billions; claimed 100.118 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"googl-net_income-2024\", \"sec-googl-0001652044-26-000018\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "googl-net_income-2024",
+                    "sec-googl-0001652044-26-000018"
+                  ]
+                },
+                "id": "call_5820783381385403322"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 530,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 588,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 530
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8092173750046641
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "googl-net_income-2024",
+          "sec-googl-0001652044-26-000018"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "id": "googl-net_income-2024",
+            "company": "GOOGL",
+            "metric": "net_income",
+            "value": 100118000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2024-01-01",
+            "period_end": "2024-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0006472920067608356
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet net income was $100.118B in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-googl-0001652044-26-000018\"], \"verified_value\": 100.118, \"verified_unit\": \"USD_billions\", \"explanation\": \"GOOGL FY2024 net_income: verified 100.118 USD_billions; claimed 100.118 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"googl-net_income-2024\", \"sec-googl-0001652044-26-000018\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "googl-net_income-2024",
+                    "sec-googl-0001652044-26-000018"
+                  ]
+                },
+                "id": "call_5820783381385403322"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "id": "googl-net_income-2024",
+                      "company": "GOOGL",
+                      "metric": "net_income",
+                      "value": 100118000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2024-01-01",
+                      "period_end": "2024-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    },
+                    {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  ]
+                },
+                "id": "call_5820783381385403322"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "approved": true,
+                  "issues": []
+                },
+                "id": "call_9640123282023473478"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1049,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1066,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1049
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9899142920039594
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "approved": true,
+        "issues": []
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0007110000587999821
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 1
+    }
+  ],
+  "original_trace_sha256": "d8d5df5bb04df9afcb094c82deae495d6f84893183c66162d29b855c5747f24b"
+}

@@ -1,0 +1,895 @@
+{
+  "case": {
+    "id": "s4-003",
+    "claim": "Apple revenue was $391.035B in FY2024.",
+    "expected": {
+      "verdict": "supported",
+      "company": "AAPL",
+      "fiscal_year": 2024,
+      "verified_value": 391.035,
+      "verified_unit": "USD_billions",
+      "tolerance": 1e-06,
+      "required_source_ids": [
+        "sec-aapl-0000320193-26-000026"
+      ]
+    },
+    "gold_status": "draft_derived_from_reviewed_sources"
+  },
+  "attempt": {
+    "case_id": "s4-003",
+    "system": "agent",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.133307082927786,
+    "tool_calls": 4,
+    "usage": {
+      "input_tokens": 12655,
+      "output_tokens": 230,
+      "total_tokens": 12885,
+      "usage_complete": true,
+      "model_calls": 4,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-aapl-0000320193-26-000026"
+    ],
+    "sources": {
+      "sec-aapl-0000320193-26-000026": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+        "section": "XBRL financial data, 10-K filed 2026-11-03",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "AAPL",
+      "fiscal_year": 2024,
+      "metric": "revenue",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 391035000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "aapl-revenue-2024",
+          "company": "AAPL",
+          "metric": "revenue",
+          "value": 391035000000,
+          "unit": "USD",
+          "fiscal_year": 2024,
+          "period_start": "2023-10-01",
+          "period_end": "2024-09-28",
+          "source_id": "sec-aapl-0000320193-26-000026",
+          "period_type": "duration",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "aapl-revenue-2024"
+      ],
+      "sources": {
+        "sec-aapl-0000320193-26-000026": {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+          "section": "XBRL financial data, 10-K filed 2026-11-03",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "revenue",
+      "claimed_value": "391.035",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 391.035,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 391.035,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "aapl-revenue-2024",
+        "company": "AAPL",
+        "metric": "revenue",
+        "value": 391035000000,
+        "unit": "USD",
+        "fiscal_year": 2024,
+        "period_start": "2023-10-01",
+        "period_end": "2024-09-28",
+        "source_id": "sec-aapl-0000320193-26-000026",
+        "period_type": "duration",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "restated": false
+      }
+    ],
+    "explanation": "AAPL FY2024 revenue: verified 391.035 USD_billions; claimed 391.035 USD_billions. The claim is supported at the stated rounding precision.",
+    "evidence_provenance": {
+      "sec-aapl-0000320193-26-000026": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple revenue was $391.035B in FY2024."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's revenue in FY2024 using get_financial_fact and calculate."
+                },
+                "id": "call_8893863437080697858"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2641,
+          "candidatesTokenCount": 35,
+          "totalTokenCount": 2676,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2641
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.8416659580543637
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Verify Apple's revenue in FY2024 using get_financial_fact and calculate."
+      },
+      "output": {
+        "plan": "Verify Apple's revenue in FY2024 using get_financial_fact and calculate.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 3.1957984901964664e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple revenue was $391.035B in FY2024."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's revenue in FY2024 using get_financial_fact and calculate."
+                },
+                "id": "call_8893863437080697858"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's revenue in FY2024 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_8893863437080697858"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "year": 2024,
+                  "metric": "revenue",
+                  "company": "AAPL"
+                },
+                "id": "call_2754987390531369176"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2713,
+          "candidatesTokenCount": 31,
+          "totalTokenCount": 2744,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2713
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9253335420507938
+    },
+    {
+      "kind": "tool",
+      "name": "get_financial_fact",
+      "input": {
+        "year": 2024,
+        "metric": "revenue",
+        "company": "AAPL"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2024,
+        "metric": "revenue",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 391035000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "aapl-revenue-2024",
+            "company": "AAPL",
+            "metric": "revenue",
+            "value": 391035000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-10-01",
+            "period_end": "2024-09-28",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-revenue-2024"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": []
+      },
+      "status": "ok",
+      "latency_seconds": 0.0006744170095771551
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple revenue was $391.035B in FY2024."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's revenue in FY2024 using get_financial_fact and calculate."
+                },
+                "id": "call_8893863437080697858"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's revenue in FY2024 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_8893863437080697858"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "year": 2024,
+                  "metric": "revenue",
+                  "company": "AAPL"
+                },
+                "id": "call_2754987390531369176"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2024,
+                  "metric": "revenue",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 391035000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-revenue-2024",
+                      "company": "AAPL",
+                      "metric": "revenue",
+                      "value": 391035000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-revenue-2024"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_2754987390531369176"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "company": "AAPL",
+                  "claimed_value": "391.035",
+                  "measure": "revenue",
+                  "year": 2024,
+                  "unit": "USD_billions"
+                },
+                "id": "call_11253136392103209188"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3299,
+          "candidatesTokenCount": 56,
+          "totalTokenCount": 3355,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3299
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1480066659860313
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "operation": "fact",
+        "company": "AAPL",
+        "claimed_value": "391.035",
+        "measure": "revenue",
+        "year": 2024,
+        "unit": "USD_billions"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2024,
+        "metric": "revenue",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 391035000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "aapl-revenue-2024",
+            "company": "AAPL",
+            "metric": "revenue",
+            "value": 391035000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-10-01",
+            "period_end": "2024-09-28",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-revenue-2024"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "revenue",
+        "claimed_value": "391.035",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 391.035,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0006394169759005308
+    },
+    {
+      "kind": "model",
+      "turn": 3,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple revenue was $391.035B in FY2024."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's revenue in FY2024 using get_financial_fact and calculate."
+                },
+                "id": "call_8893863437080697858"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's revenue in FY2024 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_8893863437080697858"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "year": 2024,
+                  "metric": "revenue",
+                  "company": "AAPL"
+                },
+                "id": "call_2754987390531369176"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2024,
+                  "metric": "revenue",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 391035000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-revenue-2024",
+                      "company": "AAPL",
+                      "metric": "revenue",
+                      "value": 391035000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-revenue-2024"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_2754987390531369176"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "company": "AAPL",
+                  "claimed_value": "391.035",
+                  "measure": "revenue",
+                  "year": 2024,
+                  "unit": "USD_billions"
+                },
+                "id": "call_11253136392103209188"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2024,
+                  "metric": "revenue",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 391035000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-revenue-2024",
+                      "company": "AAPL",
+                      "metric": "revenue",
+                      "value": 391035000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-10-01",
+                      "period_end": "2024-09-28",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-revenue-2024"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "revenue",
+                  "claimed_value": "391.035",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 391.035,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_11253136392103209188"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "Apple's revenue in FY2024 was $391,035,000,000 ($391.035B), which matches the claimed amount.",
+                  "calc_id": "calc-1",
+                  "evidence_ids": [
+                    "sec-aapl-0000320193-26-000026"
+                  ],
+                  "verdict": "supported"
+                },
+                "id": "call_15895129208988781994"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 4002,
+          "candidatesTokenCount": 108,
+          "totalTokenCount": 4110,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4002
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.2168085840530694
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "explanation": "Apple's revenue in FY2024 was $391,035,000,000 ($391.035B), which matches the claimed amount.",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "verdict": "supported"
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "AAPL",
+          "fiscal_year": 2024,
+          "metric": "revenue",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 391035000000,
+          "unit": "USD",
+          "observations": [
+            {
+              "id": "aapl-revenue-2024",
+              "company": "AAPL",
+              "metric": "revenue",
+              "value": 391035000000,
+              "unit": "USD",
+              "fiscal_year": 2024,
+              "period_start": "2023-10-01",
+              "period_end": "2024-09-28",
+              "source_id": "sec-aapl-0000320193-26-000026",
+              "period_type": "duration",
+              "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "aapl-revenue-2024"
+          ],
+          "sources": {
+            "sec-aapl-0000320193-26-000026": {
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+              "section": "XBRL financial data, 10-K filed 2026-11-03",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "revenue",
+          "claimed_value": "391.035",
+          "claimed_unit": "USD_billions",
+          "verdict": "supported",
+          "verified_value": 391.035,
+          "verified_unit": "USD_billions",
+          "tolerance": 0.0005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 391.035,
+        "verified_unit": "USD_billions",
+        "observations": [
+          {
+            "id": "aapl-revenue-2024",
+            "company": "AAPL",
+            "metric": "revenue",
+            "value": 391035000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-10-01",
+            "period_end": "2024-09-28",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "explanation": "AAPL FY2024 revenue: verified 391.035 USD_billions; claimed 391.035 USD_billions. The claim is supported at the stated rounding precision.",
+        "evidence_provenance": {
+          "sec-aapl-0000320193-26-000026": "sec_company_facts"
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 8.683407213538885e-05
+    }
+  ],
+  "original_trace_sha256": "79a6d28fcbda17e45d00538d3aa88790864752d546e844992c43a048001e5a04"
+}

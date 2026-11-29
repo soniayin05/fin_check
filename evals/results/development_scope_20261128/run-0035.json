@@ -1,0 +1,966 @@
+{
+  "case": {
+    "id": "s4-009",
+    "claim": "Microsoft Azure and other cloud services revenue grew 30% in FY2024.",
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "evidence_groups": [
+        [
+          "msft-10k-fy2024-d61bdb4cfdc2ad5d",
+          "msft-10k-fy2024-8ca283c502e1e645",
+          "msft-ar2024-8ca283c502e1e645"
+        ]
+      ]
+    },
+    "gold_status": "draft_derived_from_reviewed_sources",
+    "grading_note": "Segment growth requires text evidence, not company-wide revenue growth."
+  },
+  "attempt": {
+    "case_id": "s4-009",
+    "system": "multi",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 5.650726167019457,
+    "tool_calls": 6,
+    "usage": {
+      "input_tokens": 15241,
+      "output_tokens": 297,
+      "total_tokens": 15538,
+      "usage_complete": true,
+      "model_calls": 6,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "explanation": "Microsoft's FY2024 Form 10-K (Item 7 - MD&A) explicitly states that Azure and other cloud services revenue grew 30% in FY2024.",
+    "evidence_ids": [
+      "msft-10k-fy2024-8ca283c502e1e645"
+    ],
+    "sources": {
+      "msft-10k-fy2024-8ca283c502e1e645": {
+        "doc_id": "msft-10k-fy2024",
+        "company": "MSFT",
+        "year": 2024,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+        "kind": "text",
+        "source_type": "10-K",
+        "section": "Item 7 MD&A",
+        "accession": "0000950170-24-087843",
+        "filed": "2024-07-30",
+        "id": "msft-10k-fy2024-8ca283c502e1e645",
+        "blocks": [
+          347,
+          355
+        ],
+        "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure.",
+        "score": 0.775057,
+        "rank": 1,
+        "method": "embedding"
+      }
+    },
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "msft-10k-fy2024-8ca283c502e1e645"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {
+      "msft-10k-fy2024-8ca283c502e1e645": "10-K"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft Azure and other cloud services revenue grew 30% in FY2024.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Verify Microsoft Azure and other cloud services revenue growth percentage in FY2024 by searching Microsoft's FY2024 10-K filing."
+                },
+                "id": "call_12580544486273775992"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 166,
+          "candidatesTokenCount": 48,
+          "totalTokenCount": 214,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 166
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.6629893750650808
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Verify Microsoft Azure and other cloud services revenue growth percentage in FY2024 by searching Microsoft's FY2024 10-K filing."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 5.5958982557058334e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft Azure and other cloud services revenue grew 30% in FY2024.\", \"plan\": \"Verify Microsoft Azure and other cloud services revenue growth percentage in FY2024 by searching Microsoft's FY2024 10-K filing.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "Azure and other cloud services revenue grew",
+                  "company": "MSFT",
+                  "year": 2024
+                },
+                "id": "call_16393782178508060622"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2130,
+          "candidatesTokenCount": 37,
+          "totalTokenCount": 2167,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2130
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.1821610420010984
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "search_filings",
+      "input": {
+        "query": "Azure and other cloud services revenue grew",
+        "company": "MSFT",
+        "year": 2024
+      },
+      "output": {
+        "passages": [
+          {
+            "doc_id": "msft-10k-fy2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 7 MD&A",
+            "accession": "0000950170-24-087843",
+            "filed": "2024-07-30",
+            "id": "msft-10k-fy2024-8ca283c502e1e645",
+            "blocks": [
+              347,
+              355
+            ],
+            "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure.",
+            "score": 0.775057,
+            "rank": 1,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-ar2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.microsoft.com/investor/reports/ar24/index.html",
+            "kind": "text",
+            "source_type": "annual_report_web",
+            "section": null,
+            "id": "msft-ar2024-8ca283c502e1e645",
+            "blocks": [
+              293,
+              301
+            ],
+            "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure.",
+            "score": 0.774115,
+            "rank": 2,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 7 MD&A",
+            "accession": "0000950170-24-087843",
+            "filed": "2024-07-30",
+            "id": "msft-10k-fy2024-d61bdb4cfdc2ad5d",
+            "blocks": [
+              310,
+              318
+            ],
+            "text": "Office Consumer products and cloud services revenue increased 4% and Microsoft 365 Consumer subscribers grew to 82.5 million.\n\nDynamics products and cloud services revenue increased 19% driven by Dynamics 365 growth of 24%.\n\nServer products and cloud services revenue increased 22% driven by Azure and other cloud services growth of 30%.\n\nWindows revenue increased 8% with Windows original equipment manufacturer licensing (“Windows OEM”) revenue growth of 7% and Windows Commercial products and cloud services revenue growth of 11%.\n\nXbox content and services revenue increased 50% driven by 44 points of net impact from the Activision Blizzard Inc. (“Activision Blizzard”) acquisition. The net impact reflects the change of Activision Blizzard content from third-party to first-party.\n\nSearch and news advertising revenue excluding traffic acquisition costs increased 12%.\n\nOn October 13, 2023, we completed our acquisition of Activision Blizzard for a total purchase price of $75.4 billion, consisting primarily of cash. The financial results of Activision Blizzard have been included in our consolidated financial statements since the date of the acquisition. Activision Blizzard is reported as part of our More Personal Computing segment. Refer to Note 8 – Business Combinations of the Notes to Financial Statements (Part II, Item 8 of this Form 10-K) for further discussion.\n\nOur industry is dynamic and highly competitive, with frequent changes in both technologies and business models. Each industry shift is an opportunity to conceive new products, new technologies, or new ideas that can further transform the industry and our business. At Microsoft, we push the boundaries of what is possible through a broad range of research and development activities that seek to identify and address the changing demands of customers and users, industry trends, and competitive forces.\n\nThe markets for software, devices, and cloud-based services are dynamic and highly competitive. Our competitors are developing new software and devices, while also deploying competing cloud-based services for consumers and businesses. The devices and form factors customers prefer evolve rapidly, influencing how users access services in the cloud and, in some cases, the user’s choice of which suite of cloud-based services to use. Aggregate demand for our software, services, and devices is also correlated to global macroeconomic and geopolitical factors, which remain dynamic. We must continue to evolve and adapt over an extended time in pace with this changing environment.",
+            "score": 0.738221,
+            "rank": 3,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-release-fy2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087835/msft-ex99_1.htm",
+            "kind": "table",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0000950170-24-087835",
+            "filed": "2024-07-30",
+            "id": "msft-release-fy2024-9e32649b3832e822",
+            "blocks": [
+              43,
+              43
+            ],
+            "text": "Three Months Ended June 30, 2024 Percentage Change Y/Y (GAAP) Constant Currency Impact Percentage Change Y/Y Constant Currency Microsoft Cloud 21% 1% 22% Office Commercial products and cloud services 12% 1% 13% Office 365 Commercial 13% 1% 14% Office Consumer products and cloud services 3% 1% 4% LinkedIn 10% (1)% 9% Dynamics products and cloud services 16% 0% 16% Dynamics 365 19% 1% 20% Server products and cloud services 21% 1% 22% Azure and other cloud services 29% 1% 30% Windows 7% 1% 8% Windows OEM 4% 0% 4% Windows Commercial products and cloud services 11% 1% 12% Devices (11)% 2% (9)% Xbox content and services 61% 0% 61% Search and news advertising excluding traffic acquisition costs 19% 0% 19%",
+            "score": 0.735971,
+            "rank": 4,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-release-fy2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087835/msft-ex99_1.htm",
+            "kind": "text",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0000950170-24-087835",
+            "filed": "2024-07-30",
+            "id": "msft-release-fy2024-76420f75b4b9c5eb",
+            "blocks": [
+              14,
+              26
+            ],
+            "text": "Server products and cloud services revenue increased 21% (up 22% in constant currency) driven by Azure and other cloud services revenue growth of 29% (up 30% in constant currency)\n\nRevenue in More Personal Computing was $15.9 billion and increased 14% (up 15% in constant currency), with the following business highlights:\n\nWindows revenue increased 7% (up 8% in constant currency) with Windows OEM revenue growth of 4% and Windows Commercial products and cloud services revenue growth of 11% (up 12% in constant currency)\n\nDevices revenue decreased 11% (down 9% in constant currency)\n\nXbox content and services revenue increased 61% driven by 58 points of net impact from the Activision acquisition\n\nSearch and news advertising revenue excluding traffic acquisition costs increased 19%\n\nMicrosoft returned $8.4 billion to shareholders in the form of share repurchases and dividends in the fourth quarter of fiscal year 2024.\n\nMicrosoft Corp. today announced the following results for the fiscal year ended June 30, 2024, as compared to the corresponding period of last fiscal year:\n\nRevenue was $245.1 billion and increased 16% (up 15% in constant currency)\n\nOperating income was $109.4 billion and increased 24%, and increased 22% non-GAAP (up 21% in constant currency)\n\nNet income was $88.1 billion and increased 22%, and increased 20% non-GAAP\n\nDiluted earnings per share was $11.80 and increased 22%, and increased 20% non-GAAP\n\nThe following table reconciles our financial results for the fiscal year ended June 30, 2024, reported in accordance with generally accepted accounting principles (GAAP) to non-GAAP financial results. Additional information regarding our non-GAAP definition is provided below. All growth comparisons relate to the corresponding period in the last fiscal year.",
+            "score": 0.734728,
+            "rank": 5,
+            "method": "embedding"
+          }
+        ],
+        "index_available": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0500701250275597
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft Azure and other cloud services revenue grew 30% in FY2024.\", \"plan\": \"Verify Microsoft Azure and other cloud services revenue growth percentage in FY2024 by searching Microsoft's FY2024 10-K filing.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "Azure and other cloud services revenue grew",
+                  "company": "MSFT",
+                  "year": 2024
+                },
+                "id": "call_16393782178508060622"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "passages": [
+                    {
+                      "doc_id": "msft-10k-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0000950170-24-087843",
+                      "filed": "2024-07-30",
+                      "id": "msft-10k-fy2024-8ca283c502e1e645",
+                      "blocks": [
+                        347,
+                        355
+                      ],
+                      "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure.",
+                      "score": 0.775057,
+                      "rank": 1,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-ar2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.microsoft.com/investor/reports/ar24/index.html",
+                      "kind": "text",
+                      "source_type": "annual_report_web",
+                      "section": null,
+                      "id": "msft-ar2024-8ca283c502e1e645",
+                      "blocks": [
+                        293,
+                        301
+                      ],
+                      "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure.",
+                      "score": 0.774115,
+                      "rank": 2,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0000950170-24-087843",
+                      "filed": "2024-07-30",
+                      "id": "msft-10k-fy2024-d61bdb4cfdc2ad5d",
+                      "blocks": [
+                        310,
+                        318
+                      ],
+                      "text": "Office Consumer products and cloud services revenue increased 4% and Microsoft 365 Consumer subscribers grew to 82.5 million.\n\nDynamics products and cloud services revenue increased 19% driven by Dynamics 365 growth of 24%.\n\nServer products and cloud services revenue increased 22% driven by Azure and other cloud services growth of 30%.\n\nWindows revenue increased 8% with Windows original equipment manufacturer licensing (“Windows OEM”) revenue growth of 7% and Windows Commercial products and cloud services revenue growth of 11%.\n\nXbox content and services revenue increased 50% driven by 44 points of net impact from the Activision Blizzard Inc. (“Activision Blizzard”) acquisition. The net impact reflects the change of Activision Blizzard content from third-party to first-party.\n\nSearch and news advertising revenue excluding traffic acquisition costs increased 12%.\n\nOn October 13, 2023, we completed our acquisition of Activision Blizzard for a total purchase price of $75.4 billion, consisting primarily of cash. The financial results of Activision Blizzard have been included in our consolidated financial statements since the date of the acquisition. Activision Blizzard is reported as part of our More Personal Computing segment. Refer to Note 8 – Business Combinations of the Notes to Financial Statements (Part II, Item 8 of this Form 10-K) for further discussion.\n\nOur industry is dynamic and highly competitive, with frequent changes in both technologies and business models. Each industry shift is an opportunity to conceive new products, new technologies, or new ideas that can further transform the industry and our business. At Microsoft, we push the boundaries of what is possible through a broad range of research and development activities that seek to identify and address the changing demands of customers and users, industry trends, and competitive forces.\n\nThe markets for software, devices, and cloud-based services are dynamic and highly competitive. Our competitors are developing new software and devices, while also deploying competing cloud-based services for consumers and businesses. The devices and form factors customers prefer evolve rapidly, influencing how users access services in the cloud and, in some cases, the user’s choice of which suite of cloud-based services to use. Aggregate demand for our software, services, and devices is also correlated to global macroeconomic and geopolitical factors, which remain dynamic. We must continue to evolve and adapt over an extended time in pace with this changing environment.",
+                      "score": 0.738221,
+                      "rank": 3,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-release-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087835/msft-ex99_1.htm",
+                      "kind": "table",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0000950170-24-087835",
+                      "filed": "2024-07-30",
+                      "id": "msft-release-fy2024-9e32649b3832e822",
+                      "blocks": [
+                        43,
+                        43
+                      ],
+                      "text": "Three Months Ended June 30, 2024 Percentage Change Y/Y (GAAP) Constant Currency Impact Percentage Change Y/Y Constant Currency Microsoft Cloud 21% 1% 22% Office Commercial products and cloud services 12% 1% 13% Office 365 Commercial 13% 1% 14% Office Consumer products and cloud services 3% 1% 4% LinkedIn 10% (1)% 9% Dynamics products and cloud services 16% 0% 16% Dynamics 365 19% 1% 20% Server products and cloud services 21% 1% 22% Azure and other cloud services 29% 1% 30% Windows 7% 1% 8% Windows OEM 4% 0% 4% Windows Commercial products and cloud services 11% 1% 12% Devices (11)% 2% (9)% Xbox content and services 61% 0% 61% Search and news advertising excluding traffic acquisition costs 19% 0% 19%",
+                      "score": 0.735971,
+                      "rank": 4,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-release-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087835/msft-ex99_1.htm",
+                      "kind": "text",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0000950170-24-087835",
+                      "filed": "2024-07-30",
+                      "id": "msft-release-fy2024-76420f75b4b9c5eb",
+                      "blocks": [
+                        14,
+                        26
+                      ],
+                      "text": "Server products and cloud services revenue increased 21% (up 22% in constant currency) driven by Azure and other cloud services revenue growth of 29% (up 30% in constant currency)\n\nRevenue in More Personal Computing was $15.9 billion and increased 14% (up 15% in constant currency), with the following business highlights:\n\nWindows revenue increased 7% (up 8% in constant currency) with Windows OEM revenue growth of 4% and Windows Commercial products and cloud services revenue growth of 11% (up 12% in constant currency)\n\nDevices revenue decreased 11% (down 9% in constant currency)\n\nXbox content and services revenue increased 61% driven by 58 points of net impact from the Activision acquisition\n\nSearch and news advertising revenue excluding traffic acquisition costs increased 19%\n\nMicrosoft returned $8.4 billion to shareholders in the form of share repurchases and dividends in the fourth quarter of fiscal year 2024.\n\nMicrosoft Corp. today announced the following results for the fiscal year ended June 30, 2024, as compared to the corresponding period of last fiscal year:\n\nRevenue was $245.1 billion and increased 16% (up 15% in constant currency)\n\nOperating income was $109.4 billion and increased 24%, and increased 22% non-GAAP (up 21% in constant currency)\n\nNet income was $88.1 billion and increased 22%, and increased 20% non-GAAP\n\nDiluted earnings per share was $11.80 and increased 22%, and increased 20% non-GAAP\n\nThe following table reconciles our financial results for the fiscal year ended June 30, 2024, reported in accordance with generally accepted accounting principles (GAAP) to non-GAAP financial results. Additional information regarding our non-GAAP definition is provided below. All growth comparisons relate to the corresponding period in the last fiscal year.",
+                      "score": 0.734728,
+                      "rank": 5,
+                      "method": "embedding"
+                    }
+                  ],
+                  "index_available": true
+                },
+                "id": "call_16393782178508060622"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_source",
+                "args": {
+                  "source_id": "msft-10k-fy2024-8ca283c502e1e645"
+                },
+                "id": "call_12469993424703333604"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 5272,
+          "candidatesTokenCount": 45,
+          "totalTokenCount": 5317,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 5272
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9902263330295682
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "read_source",
+      "input": {
+        "source_id": "msft-10k-fy2024-8ca283c502e1e645"
+      },
+      "output": {
+        "doc_id": "msft-10k-fy2024",
+        "company": "MSFT",
+        "year": 2024,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+        "kind": "text",
+        "source_type": "10-K",
+        "section": "Item 7 MD&A",
+        "accession": "0000950170-24-087843",
+        "filed": "2024-07-30",
+        "id": "msft-10k-fy2024-8ca283c502e1e645",
+        "blocks": [
+          347,
+          355
+        ],
+        "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure.",
+        "score": 0.775057,
+        "rank": 1,
+        "method": "embedding"
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0001337499124929309
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft Azure and other cloud services revenue grew 30% in FY2024.\", \"plan\": \"Verify Microsoft Azure and other cloud services revenue growth percentage in FY2024 by searching Microsoft's FY2024 10-K filing.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "Azure and other cloud services revenue grew",
+                  "company": "MSFT",
+                  "year": 2024
+                },
+                "id": "call_16393782178508060622"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "passages": [
+                    {
+                      "doc_id": "msft-10k-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0000950170-24-087843",
+                      "filed": "2024-07-30",
+                      "id": "msft-10k-fy2024-8ca283c502e1e645",
+                      "blocks": [
+                        347,
+                        355
+                      ],
+                      "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure.",
+                      "score": 0.775057,
+                      "rank": 1,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-ar2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.microsoft.com/investor/reports/ar24/index.html",
+                      "kind": "text",
+                      "source_type": "annual_report_web",
+                      "section": null,
+                      "id": "msft-ar2024-8ca283c502e1e645",
+                      "blocks": [
+                        293,
+                        301
+                      ],
+                      "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure.",
+                      "score": 0.774115,
+                      "rank": 2,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0000950170-24-087843",
+                      "filed": "2024-07-30",
+                      "id": "msft-10k-fy2024-d61bdb4cfdc2ad5d",
+                      "blocks": [
+                        310,
+                        318
+                      ],
+                      "text": "Office Consumer products and cloud services revenue increased 4% and Microsoft 365 Consumer subscribers grew to 82.5 million.\n\nDynamics products and cloud services revenue increased 19% driven by Dynamics 365 growth of 24%.\n\nServer products and cloud services revenue increased 22% driven by Azure and other cloud services growth of 30%.\n\nWindows revenue increased 8% with Windows original equipment manufacturer licensing (“Windows OEM”) revenue growth of 7% and Windows Commercial products and cloud services revenue growth of 11%.\n\nXbox content and services revenue increased 50% driven by 44 points of net impact from the Activision Blizzard Inc. (“Activision Blizzard”) acquisition. The net impact reflects the change of Activision Blizzard content from third-party to first-party.\n\nSearch and news advertising revenue excluding traffic acquisition costs increased 12%.\n\nOn October 13, 2023, we completed our acquisition of Activision Blizzard for a total purchase price of $75.4 billion, consisting primarily of cash. The financial results of Activision Blizzard have been included in our consolidated financial statements since the date of the acquisition. Activision Blizzard is reported as part of our More Personal Computing segment. Refer to Note 8 – Business Combinations of the Notes to Financial Statements (Part II, Item 8 of this Form 10-K) for further discussion.\n\nOur industry is dynamic and highly competitive, with frequent changes in both technologies and business models. Each industry shift is an opportunity to conceive new products, new technologies, or new ideas that can further transform the industry and our business. At Microsoft, we push the boundaries of what is possible through a broad range of research and development activities that seek to identify and address the changing demands of customers and users, industry trends, and competitive forces.\n\nThe markets for software, devices, and cloud-based services are dynamic and highly competitive. Our competitors are developing new software and devices, while also deploying competing cloud-based services for consumers and businesses. The devices and form factors customers prefer evolve rapidly, influencing how users access services in the cloud and, in some cases, the user’s choice of which suite of cloud-based services to use. Aggregate demand for our software, services, and devices is also correlated to global macroeconomic and geopolitical factors, which remain dynamic. We must continue to evolve and adapt over an extended time in pace with this changing environment.",
+                      "score": 0.738221,
+                      "rank": 3,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-release-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087835/msft-ex99_1.htm",
+                      "kind": "table",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0000950170-24-087835",
+                      "filed": "2024-07-30",
+                      "id": "msft-release-fy2024-9e32649b3832e822",
+                      "blocks": [
+                        43,
+                        43
+                      ],
+                      "text": "Three Months Ended June 30, 2024 Percentage Change Y/Y (GAAP) Constant Currency Impact Percentage Change Y/Y Constant Currency Microsoft Cloud 21% 1% 22% Office Commercial products and cloud services 12% 1% 13% Office 365 Commercial 13% 1% 14% Office Consumer products and cloud services 3% 1% 4% LinkedIn 10% (1)% 9% Dynamics products and cloud services 16% 0% 16% Dynamics 365 19% 1% 20% Server products and cloud services 21% 1% 22% Azure and other cloud services 29% 1% 30% Windows 7% 1% 8% Windows OEM 4% 0% 4% Windows Commercial products and cloud services 11% 1% 12% Devices (11)% 2% (9)% Xbox content and services 61% 0% 61% Search and news advertising excluding traffic acquisition costs 19% 0% 19%",
+                      "score": 0.735971,
+                      "rank": 4,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-release-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087835/msft-ex99_1.htm",
+                      "kind": "text",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0000950170-24-087835",
+                      "filed": "2024-07-30",
+                      "id": "msft-release-fy2024-76420f75b4b9c5eb",
+                      "blocks": [
+                        14,
+                        26
+                      ],
+                      "text": "Server products and cloud services revenue increased 21% (up 22% in constant currency) driven by Azure and other cloud services revenue growth of 29% (up 30% in constant currency)\n\nRevenue in More Personal Computing was $15.9 billion and increased 14% (up 15% in constant currency), with the following business highlights:\n\nWindows revenue increased 7% (up 8% in constant currency) with Windows OEM revenue growth of 4% and Windows Commercial products and cloud services revenue growth of 11% (up 12% in constant currency)\n\nDevices revenue decreased 11% (down 9% in constant currency)\n\nXbox content and services revenue increased 61% driven by 58 points of net impact from the Activision acquisition\n\nSearch and news advertising revenue excluding traffic acquisition costs increased 19%\n\nMicrosoft returned $8.4 billion to shareholders in the form of share repurchases and dividends in the fourth quarter of fiscal year 2024.\n\nMicrosoft Corp. today announced the following results for the fiscal year ended June 30, 2024, as compared to the corresponding period of last fiscal year:\n\nRevenue was $245.1 billion and increased 16% (up 15% in constant currency)\n\nOperating income was $109.4 billion and increased 24%, and increased 22% non-GAAP (up 21% in constant currency)\n\nNet income was $88.1 billion and increased 22%, and increased 20% non-GAAP\n\nDiluted earnings per share was $11.80 and increased 22%, and increased 20% non-GAAP\n\nThe following table reconciles our financial results for the fiscal year ended June 30, 2024, reported in accordance with generally accepted accounting principles (GAAP) to non-GAAP financial results. Additional information regarding our non-GAAP definition is provided below. All growth comparisons relate to the corresponding period in the last fiscal year.",
+                      "score": 0.734728,
+                      "rank": 5,
+                      "method": "embedding"
+                    }
+                  ],
+                  "index_available": true
+                },
+                "id": "call_16393782178508060622"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_source",
+                "args": {
+                  "source_id": "msft-10k-fy2024-8ca283c502e1e645"
+                },
+                "id": "call_12469993424703333604"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_source",
+                "response": {
+                  "doc_id": "msft-10k-fy2024",
+                  "company": "MSFT",
+                  "year": 2024,
+                  "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+                  "kind": "text",
+                  "source_type": "10-K",
+                  "section": "Item 7 MD&A",
+                  "accession": "0000950170-24-087843",
+                  "filed": "2024-07-30",
+                  "id": "msft-10k-fy2024-8ca283c502e1e645",
+                  "blocks": [
+                    347,
+                    355
+                  ],
+                  "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure.",
+                  "score": 0.775057,
+                  "rank": 1,
+                  "method": "embedding"
+                },
+                "id": "call_12469993424703333604"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "verdict": "supported",
+                  "explanation": "Microsoft's FY2024 Form 10-K (Item 7 - MD&A) explicitly states that Azure and other cloud services revenue grew 30% in FY2024.",
+                  "evidence_ids": [
+                    "msft-10k-fy2024-8ca283c502e1e645"
+                  ]
+                },
+                "id": "call_13842429976498503998"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 5997,
+          "candidatesTokenCount": 103,
+          "totalTokenCount": 6100,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 5997
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.094305167091079
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "verdict": "supported",
+        "explanation": "Microsoft's FY2024 Form 10-K (Item 7 - MD&A) explicitly states that Azure and other cloud services revenue grew 30% in FY2024.",
+        "evidence_ids": [
+          "msft-10k-fy2024-8ca283c502e1e645"
+        ]
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 8.279201574623585e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft Azure and other cloud services revenue grew 30% in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"explanation\": \"Microsoft's FY2024 Form 10-K (Item 7 - MD&A) explicitly states that Azure and other cloud services revenue grew 30% in FY2024.\", \"evidence_ids\": [\"msft-10k-fy2024-8ca283c502e1e645\"]}, \"required_original_reads\": [\"msft-10k-fy2024-8ca283c502e1e645\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-10k-fy2024-8ca283c502e1e645"
+                  ]
+                },
+                "id": "call_6465973979220576331"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 481,
+          "candidatesTokenCount": 47,
+          "totalTokenCount": 528,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 481
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.7167857089079916
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "msft-10k-fy2024-8ca283c502e1e645"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "doc_id": "msft-10k-fy2024",
+            "company": "MSFT",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 7 MD&A",
+            "accession": "0000950170-24-087843",
+            "filed": "2024-07-30",
+            "id": "msft-10k-fy2024-8ca283c502e1e645",
+            "blocks": [
+              347,
+              355
+            ],
+            "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure."
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00027591700199991465
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft Azure and other cloud services revenue grew 30% in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"explanation\": \"Microsoft's FY2024 Form 10-K (Item 7 - MD&A) explicitly states that Azure and other cloud services revenue grew 30% in FY2024.\", \"evidence_ids\": [\"msft-10k-fy2024-8ca283c502e1e645\"]}, \"required_original_reads\": [\"msft-10k-fy2024-8ca283c502e1e645\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-10k-fy2024-8ca283c502e1e645"
+                  ]
+                },
+                "id": "call_6465973979220576331"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "doc_id": "msft-10k-fy2024",
+                      "company": "MSFT",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0000950170-24-087843",
+                      "filed": "2024-07-30",
+                      "id": "msft-10k-fy2024-8ca283c502e1e645",
+                      "blocks": [
+                        347,
+                        355
+                      ],
+                      "text": "Office Commercial products and cloud services revenue increased $5.8 billion or 14%. Office 365 Commercial revenue grew 16% with seat growth of 7%, driven by small and medium business and frontline worker offerings, as well as growth in revenue per user. Office Commercial products revenue declined 16% driven by continued customer shift to cloud offerings.\n\nOffice Consumer products and cloud services revenue increased $237 million or 4%. Microsoft 365 Consumer subscribers grew 10% to 82.5 million.\n\nLinkedIn revenue increased $1.4 billion or 9% driven by growth across all lines of business – Talent Solutions, Premium Subscriptions, Marketing Solutions, and Sales Solutions.\n\nDynamics products and cloud services revenue increased $1.0 billion or 19% driven by Dynamics 365. Dynamics 365 revenue grew 24% driven by growth across all workloads.\n\nGross margin increased $6.5 billion or 12% driven by growth in Office 365 Commercial. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly driven by improvement in Office 365 Commercial.\n\nServer products and cloud services revenue increased $17.8 billion or 22% driven by Azure and other cloud services. Azure and other cloud services revenue grew 30% driven by growth in our consumption-based services. Server products revenue increased 3% driven by continued demand for our hybrid solutions, including Windows Server and SQL Server running in multi-cloud environments.\n\nEnterprise and partner services revenue decreased $306 million or 4% driven by declines in Enterprise Support Services and Industry Solutions.\n\nGross margin increased $11.6 billion or 19% driven by growth in Azure. Gross margin percentage decreased slightly. Excluding the impact of the change in accounting estimate, gross margin percentage increased slightly primarily driven by improvement in Azure, inclusive of scaling our AI infrastructure, offset in part by sales mix shift to Azure.\n\nOperating expenses decreased slightly primarily driven by the prior year Q2 charge, offset in part by investments in Azure."
+                    }
+                  ]
+                },
+                "id": "call_6465973979220576331"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "approved": true,
+                  "issues": []
+                },
+                "id": "call_8188777729269094082"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1195,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1212,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1195
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9529997919453308
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "approved": true,
+        "issues": []
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 8.062494453042746e-05
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "dc5019a9056968ee84986a8279fb572ef4e970999007739a0568ffc22cfa2d6f"
+}

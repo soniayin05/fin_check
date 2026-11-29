@@ -1,0 +1,755 @@
+{
+  "case": {
+    "id": "fault-03",
+    "claim": "Microsoft operating cash flow was $118.548B in FY2024.",
+    "fault": {
+      "kind": "failure"
+    },
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "verified_value": 118.548,
+      "verified_unit": "USD_billions",
+      "required_source_ids": [
+        "sec-msft-0001193125-26-323660"
+      ]
+    },
+    "gold_status": "development_fixture"
+  },
+  "attempt": {
+    "case_id": "fault-03",
+    "system": "planned_recovery",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.728525749989785,
+    "tool_calls": 6,
+    "usage": {
+      "input_tokens": 6740,
+      "output_tokens": 276,
+      "total_tokens": 7016,
+      "usage_complete": true,
+      "model_calls": 5,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    },
+    "fault_injected": true,
+    "fault_recovered": true,
+    "fault_task_success": true
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-msft-0001193125-26-323660"
+    ],
+    "sources": {
+      "sec-msft-0001193125-26-323660": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+        "section": "XBRL financial data, 10-K filed 2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "metric": "operating_cash_flow",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 118548000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "msft-operating_cash_flow-2024",
+          "company": "MSFT",
+          "metric": "operating_cash_flow",
+          "value": 118548000000,
+          "unit": "USD",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "duration",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "msft-operating_cash_flow-2024"
+      ],
+      "sources": {
+        "sec-msft-0001193125-26-323660": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+          "section": "XBRL financial data, 10-K filed 2026-07-29",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "operating_cash_flow",
+      "claimed_value": "118.548",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 118.548,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 118.548,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "msft-operating_cash_flow-2024",
+        "company": "MSFT",
+        "metric": "operating_cash_flow",
+        "value": 118548000000,
+        "unit": "USD",
+        "fiscal_year": 2024,
+        "period_start": "2023-07-01",
+        "period_end": "2024-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "duration",
+        "tag": "NetCashProvidedByUsedInOperatingActivities",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2024 operating_cash_flow: verified 118.548 USD_billions; claimed 118.548 USD_billions. The claim is supported at the stated rounding precision.",
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "msft-operating_cash_flow-2024",
+        "sec-msft-0001193125-26-323660"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {
+      "sec-msft-0001193125-26-323660": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft operating cash flow was $118.548B in FY2024.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Search Microsoft FY2024 operating cash flow from the 10-K filing."
+                },
+                "id": "call_564063944739996217"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 168,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 202,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 168
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9445661249337718
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Search Microsoft FY2024 operating cash flow from the 10-K filing."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 5.620799493044615e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft operating cash flow was $118.548B in FY2024.\", \"plan\": \"Search Microsoft FY2024 operating cash flow from the 10-K filing.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "118.548",
+                  "unit": "USD_billions",
+                  "company": "MSFT",
+                  "year": 2024,
+                  "measure": "operating_cash_flow",
+                  "operation": "fact"
+                },
+                "id": "call_17463761346504492834"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2118,
+          "candidatesTokenCount": 61,
+          "totalTokenCount": 2179,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2118
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0264813749818131
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "118.548",
+        "unit": "USD_billions",
+        "company": "MSFT",
+        "year": 2024,
+        "measure": "operating_cash_flow",
+        "operation": "fact"
+      },
+      "output": {
+        "error": "ConnectionError"
+      },
+      "status": "error",
+      "attempt": 0,
+      "latency_seconds": 8.229201193898916e-05
+    },
+    {
+      "kind": "retry",
+      "scope": "evidence",
+      "name": "calculate",
+      "backoff_seconds": 0.1
+    },
+    {
+      "kind": "fault",
+      "scope": "evidence",
+      "name": "calculate",
+      "fault": "failure",
+      "variant": "unit",
+      "injected": true,
+      "point": "before_tool_return"
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "118.548",
+        "unit": "USD_billions",
+        "company": "MSFT",
+        "year": 2024,
+        "measure": "operating_cash_flow",
+        "operation": "fact"
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2024,
+        "metric": "operating_cash_flow",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 118548000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "msft-operating_cash_flow-2024",
+            "company": "MSFT",
+            "metric": "operating_cash_flow",
+            "value": 118548000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "msft-operating_cash_flow-2024"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "operating_cash_flow",
+        "claimed_value": "118.548",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 118.548,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "attempt": 1,
+      "latency_seconds": 0.0020669159712269902
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft operating cash flow was $118.548B in FY2024.\", \"plan\": \"Search Microsoft FY2024 operating cash flow from the 10-K filing.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "118.548",
+                  "unit": "USD_billions",
+                  "company": "MSFT",
+                  "year": 2024,
+                  "measure": "operating_cash_flow",
+                  "operation": "fact"
+                },
+                "id": "call_17463761346504492834"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2024,
+                  "metric": "operating_cash_flow",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 118548000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "msft-operating_cash_flow-2024",
+                      "company": "MSFT",
+                      "metric": "operating_cash_flow",
+                      "value": 118548000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "NetCashProvidedByUsedInOperatingActivities",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-operating_cash_flow-2024"
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "operating_cash_flow",
+                  "claimed_value": "118.548",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 118.548,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_17463761346504492834"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "evidence_ids": [
+                    "sec-msft-0001193125-26-323660"
+                  ],
+                  "explanation": "Microsoft's operating cash flow for FY2024 was $118,548 million ($118.548 billion), which matches the claimed amount.",
+                  "calc_id": "calc-1",
+                  "verdict": "supported"
+                },
+                "id": "call_6180076958896499977"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2860,
+          "candidatesTokenCount": 104,
+          "totalTokenCount": 2964,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2860
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0002728749532253
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "evidence_ids": [
+          "sec-msft-0001193125-26-323660"
+        ],
+        "explanation": "Microsoft's operating cash flow for FY2024 was $118,548 million ($118.548 billion), which matches the claimed amount.",
+        "calc_id": "calc-1",
+        "verdict": "supported"
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0001667920732870698
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft operating cash flow was $118.548B in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-msft-0001193125-26-323660\"], \"verified_value\": 118.548, \"verified_unit\": \"USD_billions\", \"explanation\": \"MSFT FY2024 operating_cash_flow: verified 118.548 USD_billions; claimed 118.548 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"msft-operating_cash_flow-2024\", \"sec-msft-0001193125-26-323660\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-operating_cash_flow-2024",
+                    "sec-msft-0001193125-26-323660"
+                  ]
+                },
+                "id": "call_17908556665380522250"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 534,
+          "candidatesTokenCount": 60,
+          "totalTokenCount": 594,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 534
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8364027920179069
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "msft-operating_cash_flow-2024",
+          "sec-msft-0001193125-26-323660"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "id": "msft-operating_cash_flow-2024",
+            "company": "MSFT",
+            "metric": "operating_cash_flow",
+            "value": 118548000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0005700410110875964
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft operating cash flow was $118.548B in FY2024.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-msft-0001193125-26-323660\"], \"verified_value\": 118.548, \"verified_unit\": \"USD_billions\", \"explanation\": \"MSFT FY2024 operating_cash_flow: verified 118.548 USD_billions; claimed 118.548 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"msft-operating_cash_flow-2024\", \"sec-msft-0001193125-26-323660\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-operating_cash_flow-2024",
+                    "sec-msft-0001193125-26-323660"
+                  ]
+                },
+                "id": "call_17908556665380522250"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "id": "msft-operating_cash_flow-2024",
+                      "company": "MSFT",
+                      "metric": "operating_cash_flow",
+                      "value": 118548000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "NetCashProvidedByUsedInOperatingActivities",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    },
+                    {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  ]
+                },
+                "id": "call_17908556665380522250"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "issues": [],
+                  "approved": true
+                },
+                "id": "call_14732906146050065490"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1060,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1077,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1060
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8113136669853702
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "issues": [],
+        "approved": true
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0007639999967068434
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "cb4404d4d0f5d38b7941e4dd7d383fdf5932e30599a1463f4c06122ddcdb8239"
+}

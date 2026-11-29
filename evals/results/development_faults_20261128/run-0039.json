@@ -1,0 +1,143 @@
+{
+  "case": {
+    "id": "fault-11",
+    "claim": "Alphabet revenue was $350.018B in FY2024.",
+    "fault": {
+      "kind": "bad_data",
+      "variant": "unit"
+    },
+    "expected": {
+      "verdict": "supported",
+      "company": "GOOGL",
+      "fiscal_year": 2024,
+      "verified_value": 350.018,
+      "verified_unit": "USD_billions",
+      "required_source_ids": [
+        "sec-googl-0001652044-25-000014"
+      ]
+    },
+    "gold_status": "development_fixture"
+  },
+  "attempt": {
+    "case_id": "fault-11",
+    "system": "no_explicit_plan",
+    "repeat": 1,
+    "status": "incomplete",
+    "score": {
+      "passed": false,
+      "failures": [
+        "execution_incomplete"
+      ]
+    },
+    "latency_seconds": 0.8232599999755621,
+    "tool_calls": 1,
+    "usage": {
+      "input_tokens": 2106,
+      "output_tokens": 58,
+      "total_tokens": 2164,
+      "usage_complete": true,
+      "model_calls": 1,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    },
+    "fault_injected": true,
+    "fault_recovered": false,
+    "fault_task_success": false
+  },
+  "output": {
+    "error": "Evidence integrity failure requires replanning",
+    "issues": [
+      "Numeric tool data differs from original observations; replan and retrieve again"
+    ]
+  },
+  "events": [
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet revenue was $350.018B in FY2024.\", \"plan\": \"Fixed dispatch without an explicit planning call.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "350.018",
+                  "measure": "revenue",
+                  "unit": "USD_billions",
+                  "year": 2024,
+                  "operation": "fact",
+                  "company": "GOOGL"
+                },
+                "id": "call_4434806660650508019"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2106,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 2164,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2106
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8214642090024427
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "350.018",
+        "measure": "revenue",
+        "unit": "USD_billions",
+        "year": 2024,
+        "operation": "fact",
+        "company": "GOOGL"
+      },
+      "output": {
+        "error": "Numeric tool data differs from original observations; replan and retrieve again"
+      },
+      "status": "error",
+      "requires_replan": true,
+      "latency_seconds": 0.0017179580172523856
+    },
+    {
+      "kind": "fault",
+      "scope": "evidence",
+      "name": "calculate",
+      "fault": "bad_data",
+      "variant": "unit",
+      "injected": true,
+      "point": "before_tool_return"
+    }
+  ],
+  "original_trace_sha256": "f7de046c8d67470a1c4724f288acd408c14163e3f31647b3be9fe387978b4c72"
+}

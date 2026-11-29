@@ -1,0 +1,457 @@
+{
+  "case": {
+    "id": "s4-012",
+    "claim": "Apple declared a quarterly cash dividend of $0.40 per common share in its FY2024 fourth-quarter results announcement.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "AAPL",
+      "fiscal_year": 2024,
+      "evidence_groups": [
+        [
+          "aapl-release-fy2024-b10ada8127870dc8"
+        ]
+      ]
+    },
+    "gold_status": "draft_derived_from_reviewed_sources",
+    "grading_note": "Source states $0.25 per share; do not confuse annual dividends with this quarterly declaration."
+  },
+  "attempt": {
+    "case_id": "s4-012",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 1.9122967079747468,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 5651,
+      "output_tokens": 164,
+      "total_tokens": 5815,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "contradicted",
+    "explanation": "In Apple's FY2024 fourth-quarter results announcement (earnings release dated October 31, 2024), the board of directors declared a cash dividend of $0.25 per share of the Company's common stock, not $0.40 per common share.",
+    "evidence_ids": [
+      "aapl-release-fy2024-b10ada8127870dc8"
+    ],
+    "sources": {
+      "aapl-release-fy2024-b10ada8127870dc8": {
+        "doc_id": "aapl-release-fy2024",
+        "company": "AAPL",
+        "year": 2024,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+        "kind": "text",
+        "source_type": "earnings_release",
+        "section": null,
+        "accession": "0000320193-24-000120",
+        "filed": "2024-10-31",
+        "id": "aapl-release-fy2024-b10ada8127870dc8",
+        "blocks": [
+          0,
+          5
+        ],
+        "text": "EX-99.1 2 a8-kex991q4202409282024.htm EX-99.1 Document\n\nCUPERTINO, CALIFORNIA — Apple ® today announced financial results for its fiscal 2024 fourth quarter ended September 28, 2024. The Company posted quarterly revenue of $94.9 billion, up 6 percent year over year, and quarterly diluted earnings per share of $0.97. Diluted earnings per share was $1.64, 1 up 12 percent year over year when excluding the one-time charge recognized during the fourth quarter of 2024 related to the impact of the reversal of the European General Court’s State Aid decision.\n\n“Today Apple is reporting a new September quarter revenue record of $94.9 billion, up 6 percent from a year ago,” said Tim Cook, Apple’s CEO. “During the quarter, we were excited to announce our best products yet, with the all-new iPhone 16 lineup, Apple Watch Series 10, AirPods 4, and remarkable features for hearing health and sleep apnea detection. And this week, we released our first set of features for Apple Intelligence, which sets a new standard for privacy in AI and supercharges our lineup heading into the holiday season.”\n\n“Our record business performance during the September quarter drove nearly $27 billion in operating cash flow, allowing us to return over $29 billion to our shareholders,” said Luca Maestri, Apple’s CFO. “We are very pleased that our active installed base of devices reached a new all-time high across all products and all geographic segments, thanks to our high levels of customer satisfaction and loyalty.”\n\nApple’s board of directors has declared a cash dividend of $0.25 per share of the Company’s common stock. The dividend is payable on November 14, 2024 to shareholders of record as of the close of business on November 11, 2024.\n\nApple will provide live streaming of its Q4 2024 financial results conference call beginning at 2:00 p.m. PT on October 31, 2024 at apple.com/investor/earnings-call. The webcast will be available for replay for approximately two weeks thereafter.",
+        "score": 0.690441,
+        "rank": 1,
+        "method": "embedding"
+      }
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple declared a quarterly cash dividend of $0.40 per common share in its FY2024 fourth-quarter results announcement."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2024,
+                  "company": "AAPL",
+                  "query": "dividend $0.40 per common share FY2024 fourth-quarter"
+                },
+                "id": "call_12856217654218400690"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1857,
+          "candidatesTokenCount": 46,
+          "totalTokenCount": 1903,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1857
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.8388615830335766
+    },
+    {
+      "kind": "tool",
+      "name": "search_filings",
+      "input": {
+        "year": 2024,
+        "company": "AAPL",
+        "query": "dividend $0.40 per common share FY2024 fourth-quarter"
+      },
+      "output": {
+        "passages": [
+          {
+            "doc_id": "aapl-release-fy2024",
+            "company": "AAPL",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+            "kind": "text",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0000320193-24-000120",
+            "filed": "2024-10-31",
+            "id": "aapl-release-fy2024-b10ada8127870dc8",
+            "blocks": [
+              0,
+              5
+            ],
+            "text": "EX-99.1 2 a8-kex991q4202409282024.htm EX-99.1 Document\n\nCUPERTINO, CALIFORNIA — Apple ® today announced financial results for its fiscal 2024 fourth quarter ended September 28, 2024. The Company posted quarterly revenue of $94.9 billion, up 6 percent year over year, and quarterly diluted earnings per share of $0.97. Diluted earnings per share was $1.64, 1 up 12 percent year over year when excluding the one-time charge recognized during the fourth quarter of 2024 related to the impact of the reversal of the European General Court’s State Aid decision.\n\n“Today Apple is reporting a new September quarter revenue record of $94.9 billion, up 6 percent from a year ago,” said Tim Cook, Apple’s CEO. “During the quarter, we were excited to announce our best products yet, with the all-new iPhone 16 lineup, Apple Watch Series 10, AirPods 4, and remarkable features for hearing health and sleep apnea detection. And this week, we released our first set of features for Apple Intelligence, which sets a new standard for privacy in AI and supercharges our lineup heading into the holiday season.”\n\n“Our record business performance during the September quarter drove nearly $27 billion in operating cash flow, allowing us to return over $29 billion to our shareholders,” said Luca Maestri, Apple’s CFO. “We are very pleased that our active installed base of devices reached a new all-time high across all products and all geographic segments, thanks to our high levels of customer satisfaction and loyalty.”\n\nApple’s board of directors has declared a cash dividend of $0.25 per share of the Company’s common stock. The dividend is payable on November 14, 2024 to shareholders of record as of the close of business on November 11, 2024.\n\nApple will provide live streaming of its Q4 2024 financial results conference call beginning at 2:00 p.m. PT on October 31, 2024 at apple.com/investor/earnings-call. The webcast will be available for replay for approximately two weeks thereafter.",
+            "score": 0.690441,
+            "rank": 1,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "aapl-release-fy2024",
+            "company": "AAPL",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+            "kind": "text",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0000320193-24-000120",
+            "filed": "2024-10-31",
+            "id": "aapl-release-fy2024-7067a8b4d404fcce",
+            "blocks": [
+              6,
+              8
+            ],
+            "text": "1. Non-GAAP measure. See the section titled “Reconciliation of Non-GAAP to GAAP Results of Operations” at the end of the accompanying financial statements.\n\nApple periodically provides information for investors on its corporate website, apple.com, and its investor relations website, investor.apple.com. This includes press releases and other information about financial performance, reports filed or furnished with the SEC, information on corporate governance, and details related to its annual meeting of shareholders.\n\nThis press release contains forward-looking statements, within the meaning of the Private Securities Litigation Reform Act of 1995. These forward-looking statements include without limitation those about payment of the Company’s quarterly dividend and future business plans. These statements involve risks and uncertainties, and actual results may differ materially from any future results expressed or implied by the forward-looking statements. Risks and uncertainties include without limitation: effects of global and regional economic conditions, including as a result of government policies, geopolitical tensions, conflict, terrorism, natural disasters, and public health issues; risks relating to the design, manufacture, introduction, and transition of products and services in highly competitive and rapidly changing markets, including from reliance on third parties for components, technology, manufacturing, applications, support, and content; risks relating to information technology system failures, network disruptions, and failure to protect, loss of, or unauthorized access to, or release of, data; and effects of unfavorable legal proceedings, government investigations, and complex and changing laws and regulations. More information on these risks and other potential factors that could affect the Company’s business, reputation, results of operations, financial condition, and stock price is included in the Company’s filings with the SEC, including in the “Risk Factors” and “Management’s Discussion and Analysis of Financial Condition and Results of Operations” sections of the Company’s most recently filed periodic reports on Form 10-K and Form 10-Q and subsequent filings. The Company assumes no obligation to update any forward-looking statements, which speak only as of the date they are made.",
+            "score": 0.689466,
+            "rank": 2,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "aapl-release-fy2024",
+            "company": "AAPL",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+            "kind": "table",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0000320193-24-000120",
+            "filed": "2024-10-31",
+            "id": "aapl-release-fy2024-e3bf61bab7f6a670",
+            "blocks": [
+              18,
+              18
+            ],
+            "text": "Twelve Months Ended September 28, 2024 September 30, 2023 Cash, cash equivalents, and restricted cash and cash equivalents, beginning balances $ 30,737 $ 24,977 Operating activities: Net income 93,736 96,995 Adjustments to reconcile net income to cash generated by operating activities: Depreciation and amortization 11,445 11,519 Share-based compensation expense 11,688 10,833 Other (2,266) (2,227) Changes in operating assets and liabilities: Accounts receivable, net (3,788) (1,688) Vendor non-trade receivables (1,356) 1,271 Inventories (1,046) (1,618) Other current and non-current assets (11,731) (5,684) Accounts payable 6,020 (1,889) Other current and non-current liabilities 15,552 3,031 Cash generated by operating activities 118,254 110,543 Investing activities: Purchases of marketable securities (48,656) (29,513) Proceeds from maturities of marketable securities 51,211 39,686 Proceeds from sales of marketable securities 11,135 5,828 Payments for acquisition of property, plant and equipment (9,447) (10,959) Other (1,308) (1,337) Cash generated by investing activities 2,935 3,705 Financing activities: Payments for taxes related to net share settlement of equity awards (5,441) (5,431) Payments for dividends and dividend equivalents (15,234) (15,025) Repurchases of common stock (94,949) (77,550) Proceeds from issuance of term debt, net — 5,228 Repayments of term debt (9,958) (11,151) Proceeds from/(Repayments of) commercial paper, net 3,960 (3,978) Other (361) (581) Cash used in financing activities (121,983) (108,488) Increase/(Decrease) in cash, cash equivalents, and restricted cash and cash equivalents (794) 5,760 Cash, cash equivalents, and restricted cash and cash equivalents, ending balances $ 29,943 $ 30,737 Supplemental cash flow disclosure: Cash paid for income taxes, net $ 26,102 $ 18,679",
+            "score": 0.661623,
+            "rank": 3,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "aapl-10k-fy2024",
+            "company": "AAPL",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 8 Financial Statements",
+            "accession": "0000320193-24-000123",
+            "filed": "2024-11-01",
+            "id": "aapl-10k-fy2024-1401d0718a361aba",
+            "blocks": [
+              259,
+              259
+            ],
+            "text": "Years ended September 28, 2024 September 30, 2023 September 24, 2022 Total shareholders’ equity, beginning balances $ 62,146 $ 50,672 $ 63,090 Common stock and additional paid-in capital: Beginning balances 73,812 64,849 57,365 Common stock issued 1,423 1,346 1,175 Common stock withheld related to net share settlement of equity awards ( 3,993 ) ( 3,521 ) ( 2,971 ) Share-based compensation 12,034 11,138 9,280 Ending balances 83,276 73,812 64,849 Retained earnings/(Accumulated deficit): Beginning balances ( 214 ) ( 3,068 ) 5,562 Net income 93,736 96,995 99,803 Dividends and dividend equivalents declared ( 15,218 ) ( 14,996 ) ( 14,793 ) Common stock withheld related to net share settlement of equity awards ( 1,612 ) ( 2,099 ) ( 3,454 ) Common stock repurchased ( 95,846 ) ( 77,046 ) ( 90,186 ) Ending balances ( 19,154 ) ( 214 ) ( 3,068 ) Accumulated other comprehensive income/(loss): Beginning balances ( 11,452 ) ( 11,109 ) 163 Other comprehensive income/(loss) 4,280 ( 343 ) ( 11,272 ) Ending balances ( 7,172 ) ( 11,452 ) ( 11,109 ) Total shareholders’ equity, ending balances $ 56,950 $ 62,146 $ 50,672 Dividends and dividend equivalents declared per share or RSU $ 0.98 $ 0.94 $ 0.90",
+            "score": 0.660603,
+            "rank": 4,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "aapl-release-fy2024",
+            "company": "AAPL",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+            "kind": "table",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0000320193-24-000120",
+            "filed": "2024-10-31",
+            "id": "aapl-release-fy2024-dd36408aa529efd0",
+            "blocks": [
+              21,
+              21
+            ],
+            "text": "Three Months Ended Twelve Months Ended September 28, 2024 September 28, 2024 As Reported (GAAP) Non-GAAP Adjustments (a) As Adjusted (Non-GAAP) As Reported (GAAP) Non-GAAP Adjustments (a) As Adjusted (Non-GAAP) Income before provision for income taxes $ 29,610 $ — $ 29,610 $ 123,485 $ — $ 123,485 Provision for income taxes 14,874 (10,246) (b) 4,628 29,749 (10,246) (b) 19,503 Net income $ 14,736 $ 10,246 (b) $ 24,982 $ 93,736 $ 10,246 (b) $ 103,982 Diluted earnings per share $ 0.97 $ 0.67 (c) $ 1.64 $ 6.08 $ 0.67 (c) $ 6.75 Shares used in computing diluted earnings per share 15,242,853 — 15,242,853 15,408,095 — 15,408,095",
+            "score": 0.652483,
+            "rank": 5,
+            "method": "embedding"
+          }
+        ],
+        "index_available": true
+      },
+      "status": "ok",
+      "latency_seconds": 0.2577367500634864
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple declared a quarterly cash dividend of $0.40 per common share in its FY2024 fourth-quarter results announcement."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2024,
+                  "company": "AAPL",
+                  "query": "dividend $0.40 per common share FY2024 fourth-quarter"
+                },
+                "id": "call_12856217654218400690"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "passages": [
+                    {
+                      "doc_id": "aapl-release-fy2024",
+                      "company": "AAPL",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+                      "kind": "text",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0000320193-24-000120",
+                      "filed": "2024-10-31",
+                      "id": "aapl-release-fy2024-b10ada8127870dc8",
+                      "blocks": [
+                        0,
+                        5
+                      ],
+                      "text": "EX-99.1 2 a8-kex991q4202409282024.htm EX-99.1 Document\n\nCUPERTINO, CALIFORNIA — Apple ® today announced financial results for its fiscal 2024 fourth quarter ended September 28, 2024. The Company posted quarterly revenue of $94.9 billion, up 6 percent year over year, and quarterly diluted earnings per share of $0.97. Diluted earnings per share was $1.64, 1 up 12 percent year over year when excluding the one-time charge recognized during the fourth quarter of 2024 related to the impact of the reversal of the European General Court’s State Aid decision.\n\n“Today Apple is reporting a new September quarter revenue record of $94.9 billion, up 6 percent from a year ago,” said Tim Cook, Apple’s CEO. “During the quarter, we were excited to announce our best products yet, with the all-new iPhone 16 lineup, Apple Watch Series 10, AirPods 4, and remarkable features for hearing health and sleep apnea detection. And this week, we released our first set of features for Apple Intelligence, which sets a new standard for privacy in AI and supercharges our lineup heading into the holiday season.”\n\n“Our record business performance during the September quarter drove nearly $27 billion in operating cash flow, allowing us to return over $29 billion to our shareholders,” said Luca Maestri, Apple’s CFO. “We are very pleased that our active installed base of devices reached a new all-time high across all products and all geographic segments, thanks to our high levels of customer satisfaction and loyalty.”\n\nApple’s board of directors has declared a cash dividend of $0.25 per share of the Company’s common stock. The dividend is payable on November 14, 2024 to shareholders of record as of the close of business on November 11, 2024.\n\nApple will provide live streaming of its Q4 2024 financial results conference call beginning at 2:00 p.m. PT on October 31, 2024 at apple.com/investor/earnings-call. The webcast will be available for replay for approximately two weeks thereafter.",
+                      "score": 0.690441,
+                      "rank": 1,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "aapl-release-fy2024",
+                      "company": "AAPL",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+                      "kind": "text",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0000320193-24-000120",
+                      "filed": "2024-10-31",
+                      "id": "aapl-release-fy2024-7067a8b4d404fcce",
+                      "blocks": [
+                        6,
+                        8
+                      ],
+                      "text": "1. Non-GAAP measure. See the section titled “Reconciliation of Non-GAAP to GAAP Results of Operations” at the end of the accompanying financial statements.\n\nApple periodically provides information for investors on its corporate website, apple.com, and its investor relations website, investor.apple.com. This includes press releases and other information about financial performance, reports filed or furnished with the SEC, information on corporate governance, and details related to its annual meeting of shareholders.\n\nThis press release contains forward-looking statements, within the meaning of the Private Securities Litigation Reform Act of 1995. These forward-looking statements include without limitation those about payment of the Company’s quarterly dividend and future business plans. These statements involve risks and uncertainties, and actual results may differ materially from any future results expressed or implied by the forward-looking statements. Risks and uncertainties include without limitation: effects of global and regional economic conditions, including as a result of government policies, geopolitical tensions, conflict, terrorism, natural disasters, and public health issues; risks relating to the design, manufacture, introduction, and transition of products and services in highly competitive and rapidly changing markets, including from reliance on third parties for components, technology, manufacturing, applications, support, and content; risks relating to information technology system failures, network disruptions, and failure to protect, loss of, or unauthorized access to, or release of, data; and effects of unfavorable legal proceedings, government investigations, and complex and changing laws and regulations. More information on these risks and other potential factors that could affect the Company’s business, reputation, results of operations, financial condition, and stock price is included in the Company’s filings with the SEC, including in the “Risk Factors” and “Management’s Discussion and Analysis of Financial Condition and Results of Operations” sections of the Company’s most recently filed periodic reports on Form 10-K and Form 10-Q and subsequent filings. The Company assumes no obligation to update any forward-looking statements, which speak only as of the date they are made.",
+                      "score": 0.689466,
+                      "rank": 2,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "aapl-release-fy2024",
+                      "company": "AAPL",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+                      "kind": "table",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0000320193-24-000120",
+                      "filed": "2024-10-31",
+                      "id": "aapl-release-fy2024-e3bf61bab7f6a670",
+                      "blocks": [
+                        18,
+                        18
+                      ],
+                      "text": "Twelve Months Ended September 28, 2024 September 30, 2023 Cash, cash equivalents, and restricted cash and cash equivalents, beginning balances $ 30,737 $ 24,977 Operating activities: Net income 93,736 96,995 Adjustments to reconcile net income to cash generated by operating activities: Depreciation and amortization 11,445 11,519 Share-based compensation expense 11,688 10,833 Other (2,266) (2,227) Changes in operating assets and liabilities: Accounts receivable, net (3,788) (1,688) Vendor non-trade receivables (1,356) 1,271 Inventories (1,046) (1,618) Other current and non-current assets (11,731) (5,684) Accounts payable 6,020 (1,889) Other current and non-current liabilities 15,552 3,031 Cash generated by operating activities 118,254 110,543 Investing activities: Purchases of marketable securities (48,656) (29,513) Proceeds from maturities of marketable securities 51,211 39,686 Proceeds from sales of marketable securities 11,135 5,828 Payments for acquisition of property, plant and equipment (9,447) (10,959) Other (1,308) (1,337) Cash generated by investing activities 2,935 3,705 Financing activities: Payments for taxes related to net share settlement of equity awards (5,441) (5,431) Payments for dividends and dividend equivalents (15,234) (15,025) Repurchases of common stock (94,949) (77,550) Proceeds from issuance of term debt, net — 5,228 Repayments of term debt (9,958) (11,151) Proceeds from/(Repayments of) commercial paper, net 3,960 (3,978) Other (361) (581) Cash used in financing activities (121,983) (108,488) Increase/(Decrease) in cash, cash equivalents, and restricted cash and cash equivalents (794) 5,760 Cash, cash equivalents, and restricted cash and cash equivalents, ending balances $ 29,943 $ 30,737 Supplemental cash flow disclosure: Cash paid for income taxes, net $ 26,102 $ 18,679",
+                      "score": 0.661623,
+                      "rank": 3,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "aapl-10k-fy2024",
+                      "company": "AAPL",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000320193-24-000123",
+                      "filed": "2024-11-01",
+                      "id": "aapl-10k-fy2024-1401d0718a361aba",
+                      "blocks": [
+                        259,
+                        259
+                      ],
+                      "text": "Years ended September 28, 2024 September 30, 2023 September 24, 2022 Total shareholders’ equity, beginning balances $ 62,146 $ 50,672 $ 63,090 Common stock and additional paid-in capital: Beginning balances 73,812 64,849 57,365 Common stock issued 1,423 1,346 1,175 Common stock withheld related to net share settlement of equity awards ( 3,993 ) ( 3,521 ) ( 2,971 ) Share-based compensation 12,034 11,138 9,280 Ending balances 83,276 73,812 64,849 Retained earnings/(Accumulated deficit): Beginning balances ( 214 ) ( 3,068 ) 5,562 Net income 93,736 96,995 99,803 Dividends and dividend equivalents declared ( 15,218 ) ( 14,996 ) ( 14,793 ) Common stock withheld related to net share settlement of equity awards ( 1,612 ) ( 2,099 ) ( 3,454 ) Common stock repurchased ( 95,846 ) ( 77,046 ) ( 90,186 ) Ending balances ( 19,154 ) ( 214 ) ( 3,068 ) Accumulated other comprehensive income/(loss): Beginning balances ( 11,452 ) ( 11,109 ) 163 Other comprehensive income/(loss) 4,280 ( 343 ) ( 11,272 ) Ending balances ( 7,172 ) ( 11,452 ) ( 11,109 ) Total shareholders’ equity, ending balances $ 56,950 $ 62,146 $ 50,672 Dividends and dividend equivalents declared per share or RSU $ 0.98 $ 0.94 $ 0.90",
+                      "score": 0.660603,
+                      "rank": 4,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "aapl-release-fy2024",
+                      "company": "AAPL",
+                      "year": 2024,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+                      "kind": "table",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0000320193-24-000120",
+                      "filed": "2024-10-31",
+                      "id": "aapl-release-fy2024-dd36408aa529efd0",
+                      "blocks": [
+                        21,
+                        21
+                      ],
+                      "text": "Three Months Ended Twelve Months Ended September 28, 2024 September 28, 2024 As Reported (GAAP) Non-GAAP Adjustments (a) As Adjusted (Non-GAAP) As Reported (GAAP) Non-GAAP Adjustments (a) As Adjusted (Non-GAAP) Income before provision for income taxes $ 29,610 $ — $ 29,610 $ 123,485 $ — $ 123,485 Provision for income taxes 14,874 (10,246) (b) 4,628 29,749 (10,246) (b) 19,503 Net income $ 14,736 $ 10,246 (b) $ 24,982 $ 93,736 $ 10,246 (b) $ 103,982 Diluted earnings per share $ 0.97 $ 0.67 (c) $ 1.64 $ 6.08 $ 0.67 (c) $ 6.75 Shares used in computing diluted earnings per share 15,242,853 — 15,242,853 15,408,095 — 15,408,095",
+                      "score": 0.652483,
+                      "rank": 5,
+                      "method": "embedding"
+                    }
+                  ],
+                  "index_available": true
+                },
+                "id": "call_12856217654218400690"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "verdict": "contradicted",
+                  "explanation": "In Apple's FY2024 fourth-quarter results announcement (earnings release dated October 31, 2024), the board of directors declared a cash dividend of $0.25 per share of the Company's common stock, not $0.40 per common share.",
+                  "evidence_ids": [
+                    "aapl-release-fy2024-b10ada8127870dc8"
+                  ]
+                },
+                "id": "call_17779465016950662809"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3794,
+          "candidatesTokenCount": 118,
+          "totalTokenCount": 3912,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3794
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.8155691659776494
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "verdict": "contradicted",
+        "explanation": "In Apple's FY2024 fourth-quarter results announcement (earnings release dated October 31, 2024), the board of directors declared a cash dividend of $0.25 per share of the Company's common stock, not $0.40 per common share.",
+        "evidence_ids": [
+          "aapl-release-fy2024-b10ada8127870dc8"
+        ]
+      },
+      "output": {
+        "verdict": "contradicted",
+        "explanation": "In Apple's FY2024 fourth-quarter results announcement (earnings release dated October 31, 2024), the board of directors declared a cash dividend of $0.25 per share of the Company's common stock, not $0.40 per common share.",
+        "evidence_ids": [
+          "aapl-release-fy2024-b10ada8127870dc8"
+        ],
+        "sources": {
+          "aapl-release-fy2024-b10ada8127870dc8": {
+            "doc_id": "aapl-release-fy2024",
+            "company": "AAPL",
+            "year": 2024,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000120/a8-kex991q4202409282024.htm",
+            "kind": "text",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0000320193-24-000120",
+            "filed": "2024-10-31",
+            "id": "aapl-release-fy2024-b10ada8127870dc8",
+            "blocks": [
+              0,
+              5
+            ],
+            "text": "EX-99.1 2 a8-kex991q4202409282024.htm EX-99.1 Document\n\nCUPERTINO, CALIFORNIA — Apple ® today announced financial results for its fiscal 2024 fourth quarter ended September 28, 2024. The Company posted quarterly revenue of $94.9 billion, up 6 percent year over year, and quarterly diluted earnings per share of $0.97. Diluted earnings per share was $1.64, 1 up 12 percent year over year when excluding the one-time charge recognized during the fourth quarter of 2024 related to the impact of the reversal of the European General Court’s State Aid decision.\n\n“Today Apple is reporting a new September quarter revenue record of $94.9 billion, up 6 percent from a year ago,” said Tim Cook, Apple’s CEO. “During the quarter, we were excited to announce our best products yet, with the all-new iPhone 16 lineup, Apple Watch Series 10, AirPods 4, and remarkable features for hearing health and sleep apnea detection. And this week, we released our first set of features for Apple Intelligence, which sets a new standard for privacy in AI and supercharges our lineup heading into the holiday season.”\n\n“Our record business performance during the September quarter drove nearly $27 billion in operating cash flow, allowing us to return over $29 billion to our shareholders,” said Luca Maestri, Apple’s CFO. “We are very pleased that our active installed base of devices reached a new all-time high across all products and all geographic segments, thanks to our high levels of customer satisfaction and loyalty.”\n\nApple’s board of directors has declared a cash dividend of $0.25 per share of the Company’s common stock. The dividend is payable on November 14, 2024 to shareholders of record as of the close of business on November 11, 2024.\n\nApple will provide live streaming of its Q4 2024 financial results conference call beginning at 2:00 p.m. PT on October 31, 2024 at apple.com/investor/earnings-call. The webcast will be available for replay for approximately two weeks thereafter.",
+            "score": 0.690441,
+            "rank": 1,
+            "method": "embedding"
+          }
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 3.104202914983034e-05
+    }
+  ],
+  "original_trace_sha256": "b75743b4931320f78371d655f6209e7549040089875df967bb13c11e11e6b151"
+}

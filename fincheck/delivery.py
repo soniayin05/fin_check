@@ -26,6 +26,32 @@ def safe_result(value):
     return value
 
 
+def review_page(output,rows):
+    """Local editable score fields; original answers stay read-only. No network."""
+    payload=json.dumps(rows,ensure_ascii=False).replace('<','\\u003c')
+    template='''<!doctype html><meta charset="utf-8"><title>FinCheck manual review</title>
+<style>body{font:16px system-ui;max-width:1000px;margin:30px auto;padding:16px}article{border:1px solid #bbb;padding:20px;margin:20px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}textarea{width:95%;min-height:70px}header{position:sticky;top:0;background:white;padding:12px;border-bottom:1px solid #bbb}</style>
+<header><b>Author manual review</b> · <span id="progress"></span> <button id="save">Download CSV</button></header>
+<p>Read the question, reference and evidence. Grade 1 for a substantively correct supported answer with the right scope, period and units; otherwise grade 0. Accept equivalent wording and omission of optional details. Reject material unsupported additions. Give a reason. These fields are blank: no AI scores have been imported. Save the downloaded CSV as manual-review.csv in this review folder before running grade-review.</p><main></main>
+<script>
+const rows=PAYLOAD;
+const fields=['answer_id','claim','reference','answer','grade','reason'];
+const key='fincheck-review-'+rows.map(r=>r.answer_id).join('-');
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+function update(){document.querySelector('#progress').textContent=rows.filter(r=>(r.grade==='0'||r.grade==='1')&&r.reason.trim()).length+'/'+rows.length+' reviewed';try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(rows.map(r=>[r.answer_id,{grade:r.grade,reason:r.reason}]))))}catch(e){}}
+for(const row of rows){
+ Object.assign(row,saved[row.answer_id]||{});
+ const section=document.createElement('article');
+ for(const [name,value] of [['Question',row.claim],['Generated answer',row.answer]]){const title=document.createElement('b');title.textContent=name;const pre=document.createElement('pre');pre.textContent=value;section.append(title,pre)}
+ const details=document.createElement('details');const title=document.createElement('summary');title.textContent='Reference and original evidence';const pre=document.createElement('pre');try{pre.textContent=JSON.stringify(JSON.parse(row.reference),null,2)}catch(e){pre.textContent=row.reference}details.append(title,pre);section.append(details);
+ for(const [value,label] of [['1','1 — correct and supported'],['0','0 — wrong, missing or unsupported']]){const wrapper=document.createElement('label');const radio=document.createElement('input');radio.type='radio';radio.name=row.answer_id;radio.value=value;radio.checked=row.grade===value;radio.onchange=()=>{row.grade=value;update()};wrapper.append(radio,document.createTextNode(label+' '));section.append(wrapper)}
+ const reason=document.createElement('textarea');reason.placeholder='Your reason after reading the answer and evidence';reason.value=row.reason;reason.oninput=()=>{row.reason=reason.value;update()};section.append(document.createElement('br'),reason);document.querySelector('main').append(section)
+}
+document.querySelector('#save').onclick=()=>{const quote=v=>'"'+String(v??'').replaceAll('"','""')+'"';const csv=[fields,...rows.map(r=>fields.map(f=>r[f]))].map(row=>row.map(quote).join(',')).join('\\r\\n')+'\\r\\n';const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='manual-review.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};update();
+</script>'''
+    (Path(output)/'manual-review.html').write_text(template.replace('PAYLOAD',payload))
+
+
 def export_evaluation(directory, cases_path, output):
     directory, output = Path(directory), Path(output)
     meta = json.loads((directory/'metadata.json').read_text())
@@ -57,10 +83,11 @@ def export_evaluation(directory, cases_path, output):
                                        original_trace_sha256=sha(trace))))
         for event in run.get('events', []):
             # Model and tool spans are separate observations; never sum both as wall time.
-            key=(row['system'], event.get('scope','single'), event.get('kind','other'))
-            bucket=breakdown.setdefault(key,dict(calls=0,seconds=0,prompt_tokens=0,output_tokens=0,usage_missing=0))
+            key=(row['system'], event.get('scope','single'), event.get('kind','other'), 'primary' if row['repeat']==0 else 'repeat')
+            bucket=breakdown.setdefault(key,dict(calls=0,seconds=0,latency_missing=0,prompt_tokens=0,output_tokens=0,usage_missing=0))
             bucket['calls']+=1
             bucket['seconds']+=event.get('latency_seconds',0)
+            bucket['latency_missing']+=event.get('latency_seconds') is None
             if event.get('kind')=='model':
                 usage=(event.get('output') or {}).get('usage')
                 if not usage:bucket['usage_missing']+=1
@@ -80,13 +107,14 @@ def export_evaluation(directory, cases_path, output):
     save(output/'metadata.json',meta)
     save(output/'summary.json',summary)
     save(output/'step-breakdown.json',dict(
-        groups=[dict(system=k[0],scope=k[1],kind=k[2],**v) for k,v in sorted(breakdown.items())],
-        note='Span totals, not end-to-end wall time. Includes primary and repeat runs; see per-attempt files. Actual billing is unavailable.'))
+        groups=[dict(system=k[0],scope=k[1],kind=k[2],cohort=k[3],**v) for k,v in sorted(breakdown.items())],
+        note='Span totals, not end-to-end wall time. Primary/repeat groups separated; untimed events counted as latency_missing. Actual billing is unavailable.'))
     random.Random(0).shuffle(review_rows)
     with (output/'manual-review.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=['answer_id','claim','reference','answer','grade','reason'])
         writer.writeheader();writer.writerows(review_rows)
     save(output/'review-key.json',dict(rows=mapping,grading_method='Manual scoring by the named project author; no model judge.'))
+    review_page(output,review_rows)
     (output/'REVIEW.md').write_text('''# Manual review
 
 Read each claim, reference and original evidence in the answer. Do not copy AI
@@ -128,8 +156,49 @@ def grade_review(path, reviewer):
         if row['grade'].strip()=='0':failures.append('manual_content_or_support')
         attempt['score']=dict(passed=not failures,failures=failures)
         combined.append(attempt)
-    result=dict(grading_method='Programmatic constraints AND author manual content/evidence grading; no model judge',
+    result=dict(grading_method=key.get('grading_method','Author manual content/evidence grading; no model judge'),
                 reviewer=reviewer.strip(),reviewed_at=datetime.now(timezone.utc).isoformat(),
                 review_sha256=sha(path),summary=summarize(combined),decisions=rows)
     save(path.parent/'manually-reviewed-results.json',result)
     return dict(reviewer=result['reviewer'],summary=result['summary'],output=str(path.parent/'manually-reviewed-results.json'))
+
+
+def export_answer_review(path, output):
+    """Leave historical AI-assisted grades intact; create a fresh blank review."""
+    path,output=Path(path),Path(output)
+    state=json.loads(path.with_suffix('.run.json').read_text())
+    if state.get('status')!='complete':raise ValueError('Finish answer generation before manual review')
+    with path.open(newline='') as f:source=list(csv.DictReader(f))
+    if [r['id'] for r in source]!=state['config']['order']:
+        raise ValueError('Answer rows differ from completed run')
+    rows=[];mapping=[]
+    for row in source:
+        for arm in ('no_retrieval','with_retrieval'):
+            text=row['answer_'+arm]
+            if text!=state['answers'][row['id']][arm]['text']:
+                raise ValueError('Answer text was edited')
+            answer_id=hashlib.sha256((sha(path)+row['id']+arm).encode()).hexdigest()[:20]
+            reference=json.dumps(dict(expected_answer=row['expected_answer'],
+                                       passages=state['pairs'][row['id']]['passages']),ensure_ascii=False,sort_keys=True)
+            review=dict(answer_id=answer_id,claim=row['question'],reference=reference,answer=text,grade='',reason='')
+            rows.append(review)
+            answer_record=state['answers'][row['id']][arm]
+            attempt=dict(case_id=row['id'],system=arm,repeat=0,status='complete',score=dict(passed=True,failures=[]),
+                         latency_seconds=answer_record['seconds'],
+                         tool_calls=0,usage=dict(estimated_cost_usd=None,model_calls=1,
+                             reported_usage=answer_record.get('usage'),retries=answer_record.get('retries')))
+            mapping.append(dict(answer_id=answer_id,case_id=row['id'],system=arm,repeat=0,
+                                claim=row['question'],reference=reference,answer=text,attempt=attempt))
+    output.mkdir(parents=True,exist_ok=False)
+    random.Random(0).shuffle(rows)
+    with (output/'manual-review.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=['answer_id','claim','reference','answer','grade','reason'])
+        writer.writeheader();writer.writerows(rows)
+    save(output/'review-key.json',dict(rows=mapping,source_sha256=sha(path),
+        grading_method='Author manual answer correctness and evidence grading; no model judge. Historical AI-assisted grades were not imported.'))
+    save(output/'metadata.json',dict(source_sheet_sha256=sha(path),checkpoint_sha256=sha(path.with_suffix('.run.json')),
+         grading='Fresh manual content/evidence judgments; all grades deliberately blank',
+         limitation='Single development generation per condition; repeat variability is not established. Latency is saved answer-generation wall time, excluding retrieval preparation.',
+         unavailable_metrics=['actual_bill','list_price_estimate']))
+    review_page(output,rows)
+    return dict(output=str(output),manual_answers=len(rows),model_calls=0)

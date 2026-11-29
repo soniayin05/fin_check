@@ -11,3 +11,7 @@ Commit separately reviewed final evidence here after the frozen held-out run.
 November 28 F1 development retrieval and answer results are in `retrieval_answers_20261128.json`. Answer grades were AI-assisted and user-confirmed, including the explicit rq-25 correction. They are not independent human judgments. Raw answers/checkpoints stay local; input hashes identify the evaluated versions.
 
 `comparison_20261128.json` records all 36 attempts of the embedding-based baseline/agent/multi development comparison (10/12 each), including failure categories, timings and original trace hashes. This is a development rerun, not a held-out result.
+
+`development_scope_20261128/` includes all 48 per-attempt outputs and event traces from the company/year-guard and batched-review development comparison. These public-filing development artifacts are not held-out performance. A separate blank manual review sheet is kept locally; no author judgments have been fabricated.
+
+`development_faults_20261128/` records all 50 attempts of the 15-fault comparison plus preselected repeats. Planned recovery passed 14/15 primary cases, disabled policy 0/15; both reached every primary injection. Fault-06 failed all three planned runs and fault-11 passed two of three; repeats remain outside primary denominators.

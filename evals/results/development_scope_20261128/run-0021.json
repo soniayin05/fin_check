@@ -1,0 +1,795 @@
+{
+  "case": {
+    "id": "s4-006",
+    "claim": "Microsoft revenue grew 15.7% in FY2024 compared with FY2023.",
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "verified_value": 15.6699615,
+      "verified_unit": "%",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-msft-0001193125-26-323660"
+      ]
+    },
+    "gold_status": "draft_derived_from_reviewed_sources",
+    "grading_note": "Compute (245122-211915)/211915*100 independently; both source years must be returned."
+  },
+  "attempt": {
+    "case_id": "s4-006",
+    "system": "agent",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 3.1035236249445006,
+    "tool_calls": 3,
+    "usage": {
+      "input_tokens": 9309,
+      "output_tokens": 257,
+      "total_tokens": 9566,
+      "usage_complete": true,
+      "model_calls": 3,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-msft-0000950170-25-100235",
+      "sec-msft-0001193125-26-323660"
+    ],
+    "sources": {
+      "sec-msft-0000950170-25-100235": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+        "section": "XBRL financial data, 10-K filed 2025-07-30",
+        "accession": "0000950170-25-100235",
+        "form": "10-K",
+        "filed": "2025-07-30",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      },
+      "sec-msft-0001193125-26-323660": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+        "section": "XBRL financial data, 10-K filed 2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "ratio": "revenue_growth",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "unit": "%",
+      "formula": "revenue FY2024 / revenue FY2023 - 1",
+      "status": "ok",
+      "value": 15.66996201307127,
+      "observation_ids": [
+        "msft-revenue-2023",
+        "msft-revenue-2024"
+      ],
+      "observations": [
+        {
+          "id": "msft-revenue-2023",
+          "company": "MSFT",
+          "metric": "revenue",
+          "value": 211915000000,
+          "unit": "USD",
+          "fiscal_year": 2023,
+          "period_start": "2022-07-01",
+          "period_end": "2023-06-30",
+          "source_id": "sec-msft-0000950170-25-100235",
+          "period_type": "duration",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0000950170-25-100235",
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "restated": false
+        },
+        {
+          "id": "msft-revenue-2024",
+          "company": "MSFT",
+          "metric": "revenue",
+          "value": 245122000000,
+          "unit": "USD",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "duration",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        }
+      ],
+      "sources": {
+        "sec-msft-0000950170-25-100235": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+          "section": "XBRL financial data, 10-K filed 2025-07-30",
+          "accession": "0000950170-25-100235",
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        },
+        "sec-msft-0001193125-26-323660": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+          "section": "XBRL financial data, 10-K filed 2026-07-29",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "growth",
+      "measure": "revenue",
+      "claimed_value": "15.7",
+      "claimed_unit": "%",
+      "verdict": "supported",
+      "verified_value": 15.66996201307127,
+      "verified_unit": "%",
+      "tolerance": 0.05,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 15.66996201307127,
+    "verified_unit": "%",
+    "observations": [
+      {
+        "id": "msft-revenue-2023",
+        "company": "MSFT",
+        "metric": "revenue",
+        "value": 211915000000,
+        "unit": "USD",
+        "fiscal_year": 2023,
+        "period_start": "2022-07-01",
+        "period_end": "2023-06-30",
+        "source_id": "sec-msft-0000950170-25-100235",
+        "period_type": "duration",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "accession": "0000950170-25-100235",
+        "form": "10-K",
+        "filed": "2025-07-30",
+        "restated": false
+      },
+      {
+        "id": "msft-revenue-2024",
+        "company": "MSFT",
+        "metric": "revenue",
+        "value": 245122000000,
+        "unit": "USD",
+        "fiscal_year": 2024,
+        "period_start": "2023-07-01",
+        "period_end": "2024-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "duration",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2024 revenue: verified 15.67 %; claimed 15.7 %. The claim is supported at the stated rounding precision.",
+    "evidence_provenance": {
+      "sec-msft-0000950170-25-100235": "sec_company_facts",
+      "sec-msft-0001193125-26-323660": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft revenue grew 15.7% in FY2024 compared with FY2023."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Microsoft revenue growth in FY2024 compared with FY2023 using the calculate tool with operation='growth'."
+                },
+                "id": "call_2321170090996531021"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2645,
+          "candidatesTokenCount": 41,
+          "totalTokenCount": 2686,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2645
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9800956250401214
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Check Microsoft revenue growth in FY2024 compared with FY2023 using the calculate tool with operation='growth'."
+      },
+      "output": {
+        "plan": "Check Microsoft revenue growth in FY2024 compared with FY2023 using the calculate tool with operation='growth'.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 2.8665992431342602e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft revenue grew 15.7% in FY2024 compared with FY2023."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Microsoft revenue growth in FY2024 compared with FY2023 using the calculate tool with operation='growth'."
+                },
+                "id": "call_2321170090996531021"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Microsoft revenue growth in FY2024 compared with FY2023 using the calculate tool with operation='growth'.",
+                  "recorded": true
+                },
+                "id": "call_2321170090996531021"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "growth",
+                  "company": "MSFT",
+                  "year": 2024,
+                  "unit": "%",
+                  "measure": "revenue",
+                  "claimed_value": "15.7"
+                },
+                "id": "call_4838000470941919972"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2729,
+          "candidatesTokenCount": 51,
+          "totalTokenCount": 2780,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2729
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9136182500515133
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "operation": "growth",
+        "company": "MSFT",
+        "year": 2024,
+        "unit": "%",
+        "measure": "revenue",
+        "claimed_value": "15.7"
+      },
+      "output": {
+        "ratio": "revenue_growth",
+        "company": "MSFT",
+        "fiscal_year": 2024,
+        "unit": "%",
+        "formula": "revenue FY2024 / revenue FY2023 - 1",
+        "status": "ok",
+        "value": 15.66996201307127,
+        "observation_ids": [
+          "msft-revenue-2023",
+          "msft-revenue-2024"
+        ],
+        "observations": [
+          {
+            "id": "msft-revenue-2023",
+            "company": "MSFT",
+            "metric": "revenue",
+            "value": 211915000000,
+            "unit": "USD",
+            "fiscal_year": 2023,
+            "period_start": "2022-07-01",
+            "period_end": "2023-06-30",
+            "source_id": "sec-msft-0000950170-25-100235",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "restated": false
+          },
+          {
+            "id": "msft-revenue-2024",
+            "company": "MSFT",
+            "metric": "revenue",
+            "value": 245122000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "sources": {
+          "sec-msft-0000950170-25-100235": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+            "section": "XBRL financial data, 10-K filed 2025-07-30",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          },
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "growth",
+        "measure": "revenue",
+        "claimed_value": "15.7",
+        "claimed_unit": "%",
+        "verdict": "supported",
+        "verified_value": 15.66996201307127,
+        "verified_unit": "%",
+        "tolerance": 0.05,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0012809160398319364
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft revenue grew 15.7% in FY2024 compared with FY2023."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Microsoft revenue growth in FY2024 compared with FY2023 using the calculate tool with operation='growth'."
+                },
+                "id": "call_2321170090996531021"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Microsoft revenue growth in FY2024 compared with FY2023 using the calculate tool with operation='growth'.",
+                  "recorded": true
+                },
+                "id": "call_2321170090996531021"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "growth",
+                  "company": "MSFT",
+                  "year": 2024,
+                  "unit": "%",
+                  "measure": "revenue",
+                  "claimed_value": "15.7"
+                },
+                "id": "call_4838000470941919972"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "ratio": "revenue_growth",
+                  "company": "MSFT",
+                  "fiscal_year": 2024,
+                  "unit": "%",
+                  "formula": "revenue FY2024 / revenue FY2023 - 1",
+                  "status": "ok",
+                  "value": 15.66996201307127,
+                  "observation_ids": [
+                    "msft-revenue-2023",
+                    "msft-revenue-2024"
+                  ],
+                  "observations": [
+                    {
+                      "id": "msft-revenue-2023",
+                      "company": "MSFT",
+                      "metric": "revenue",
+                      "value": 211915000000,
+                      "unit": "USD",
+                      "fiscal_year": 2023,
+                      "period_start": "2022-07-01",
+                      "period_end": "2023-06-30",
+                      "source_id": "sec-msft-0000950170-25-100235",
+                      "period_type": "duration",
+                      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "accession": "0000950170-25-100235",
+                      "form": "10-K",
+                      "filed": "2025-07-30",
+                      "restated": false
+                    },
+                    {
+                      "id": "msft-revenue-2024",
+                      "company": "MSFT",
+                      "metric": "revenue",
+                      "value": 245122000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "sources": {
+                    "sec-msft-0000950170-25-100235": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+                      "section": "XBRL financial data, 10-K filed 2025-07-30",
+                      "accession": "0000950170-25-100235",
+                      "form": "10-K",
+                      "filed": "2025-07-30",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    },
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "growth",
+                  "measure": "revenue",
+                  "claimed_value": "15.7",
+                  "claimed_unit": "%",
+                  "verdict": "supported",
+                  "verified_value": 15.66996201307127,
+                  "verified_unit": "%",
+                  "tolerance": 0.05,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_4838000470941919972"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "evidence_ids": [
+                    "sec-msft-0000950170-25-100235",
+                    "sec-msft-0001193125-26-323660"
+                  ],
+                  "explanation": "Microsoft revenue in FY2023 was $211,915,000,000 and in FY2024 was $245,122,000,000. The growth rate is approximately 15.67%, which supports the claimed 15.7%.",
+                  "verdict": "supported",
+                  "calc_id": "calc-1"
+                },
+                "id": "call_7495675225984374626"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3935,
+          "candidatesTokenCount": 165,
+          "totalTokenCount": 4100,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3935
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.2083672500448301
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "evidence_ids": [
+          "sec-msft-0000950170-25-100235",
+          "sec-msft-0001193125-26-323660"
+        ],
+        "explanation": "Microsoft revenue in FY2023 was $211,915,000,000 and in FY2024 was $245,122,000,000. The growth rate is approximately 15.67%, which supports the claimed 15.7%.",
+        "verdict": "supported",
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-msft-0000950170-25-100235",
+          "sec-msft-0001193125-26-323660"
+        ],
+        "sources": {
+          "sec-msft-0000950170-25-100235": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+            "section": "XBRL financial data, 10-K filed 2025-07-30",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          },
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "ratio": "revenue_growth",
+          "company": "MSFT",
+          "fiscal_year": 2024,
+          "unit": "%",
+          "formula": "revenue FY2024 / revenue FY2023 - 1",
+          "status": "ok",
+          "value": 15.66996201307127,
+          "observation_ids": [
+            "msft-revenue-2023",
+            "msft-revenue-2024"
+          ],
+          "observations": [
+            {
+              "id": "msft-revenue-2023",
+              "company": "MSFT",
+              "metric": "revenue",
+              "value": 211915000000,
+              "unit": "USD",
+              "fiscal_year": 2023,
+              "period_start": "2022-07-01",
+              "period_end": "2023-06-30",
+              "source_id": "sec-msft-0000950170-25-100235",
+              "period_type": "duration",
+              "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "accession": "0000950170-25-100235",
+              "form": "10-K",
+              "filed": "2025-07-30",
+              "restated": false
+            },
+            {
+              "id": "msft-revenue-2024",
+              "company": "MSFT",
+              "metric": "revenue",
+              "value": 245122000000,
+              "unit": "USD",
+              "fiscal_year": 2024,
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "source_id": "sec-msft-0001193125-26-323660",
+              "period_type": "duration",
+              "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "restated": false
+            }
+          ],
+          "sources": {
+            "sec-msft-0000950170-25-100235": {
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+              "section": "XBRL financial data, 10-K filed 2025-07-30",
+              "accession": "0000950170-25-100235",
+              "form": "10-K",
+              "filed": "2025-07-30",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+              "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            },
+            "sec-msft-0001193125-26-323660": {
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+              "section": "XBRL financial data, 10-K filed 2026-07-29",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+              "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "growth",
+          "measure": "revenue",
+          "claimed_value": "15.7",
+          "claimed_unit": "%",
+          "verdict": "supported",
+          "verified_value": 15.66996201307127,
+          "verified_unit": "%",
+          "tolerance": 0.05,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 15.66996201307127,
+        "verified_unit": "%",
+        "observations": [
+          {
+            "id": "msft-revenue-2023",
+            "company": "MSFT",
+            "metric": "revenue",
+            "value": 211915000000,
+            "unit": "USD",
+            "fiscal_year": 2023,
+            "period_start": "2022-07-01",
+            "period_end": "2023-06-30",
+            "source_id": "sec-msft-0000950170-25-100235",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "restated": false
+          },
+          {
+            "id": "msft-revenue-2024",
+            "company": "MSFT",
+            "metric": "revenue",
+            "value": 245122000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "explanation": "MSFT FY2024 revenue: verified 15.67 %; claimed 15.7 %. The claim is supported at the stated rounding precision.",
+        "evidence_provenance": {
+          "sec-msft-0000950170-25-100235": "sec_company_facts",
+          "sec-msft-0001193125-26-323660": "sec_company_facts"
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 8.745898958295584e-05
+    }
+  ],
+  "original_trace_sha256": "fe545bf9021922c1d4d75bf02b710e9c553d0b94e042585b83ad8b2f1e0bd176"
+}

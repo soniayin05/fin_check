@@ -76,3 +76,7 @@ coverage on independently annotated memos. The final frozen held-out comparison 
 model/tool inputs; original sample development cases stay separate.
 Budget exhaustion yields `incomplete`; completed missing-evidence checks can
 yield `insufficient_evidence`.
+
+## Rubric execution update
+
+Explicit company/FY guards now apply to baseline, single agent and the scoped workflow. The reviewer can batch required original-evidence reads without gaining search/write/finalize permissions. The 12-case development comparison recorded baseline/agent/batched multi 11/12 each and serial multi 10/12. Mean batched/serial time was 5.17/6.19 seconds; paired accuracy difference remained inconclusive. Full per-attempt evidence is in evals/results/development_scope_20261128. Author-manual scoring/export, frozen held-out preflight and guarded submission packaging are implemented; final independent test outcomes and actual author review are still pending.

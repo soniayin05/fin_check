@@ -41,7 +41,7 @@ def main() -> int:
                                             "facts-report", "ratio", "build-index", "label-retrieval",
                                             "eval-retrieval", "answer-sheet", "score-answers", "verify-number", "compare-systems",
                                             "demo-memo", "ingest-memo", "extract-memo", "check-memo",
-                                            "check-workflow", "eval-faults", "traces", "export-traces", "serve", "freeze-eval", "eval-memo", "export-eval", "grade-review"])
+                                            "check-workflow", "eval-faults", "traces", "export-traces", "serve", "freeze-eval", "eval-memo", "export-eval", "export-answer-review", "grade-review", "package-submission"])
     parser.add_argument("text", nargs="?", help="Claim for check, keywords for search, or an answer sheet path")
     parser.add_argument("--include-sec", action="store_true",
                         help="Also archive SEC Company Facts, 10-K filings and earnings releases")
@@ -53,7 +53,7 @@ def main() -> int:
     parser.add_argument("--methods", help="Comma-separated methods for eval-retrieval / label-retrieval")
     parser.add_argument("-k", type=int, default=5, help="Passages returned or scored (search, eval-retrieval)")
     parser.add_argument("--questions", type=Path, default=ROOT / "evals/retrieval/questions.jsonl")
-    parser.add_argument("--only", help="Limit label-retrieval or answer-sheet to one question ID")
+    parser.add_argument("--only", help="One label-retrieval question ID, or comma-separated answer-sheet IDs")
     parser.add_argument("--labeler", default="", help="label-retrieval: your name, stored with each label")
     parser.add_argument("--review-new", action="store_true", help="Review additions to existing retrieval labels")
     parser.add_argument("--cached-embeddings", action="store_true", help="Require cached vectors without making embedding API calls")
@@ -84,7 +84,7 @@ def main() -> int:
     parser.add_argument("--memo-model-budget",type=int,default=20,help="Logical model-call budget per extraction or checking stage")
     parser.add_argument("--memo-tool-budget",type=int,default=36,help="Shared tool budget across memo claims")
     parser.add_argument("--approve-extracted",action="store_true",help="Confirm that you reviewed the extracted quotes and scope before checking")
-    parser.add_argument('--systems',default='baseline,agent',help='Comparison systems: baseline,agent,multi,multi_prefetch')
+    parser.add_argument('--systems',default='baseline,agent',help='Comparison systems: baseline,agent,multi,multi_serial,multi_prefetch')
     parser.add_argument('--system',choices=['agent','multi'],default='multi',help='Memo verifier capability mode')
     parser.add_argument('--no-plan',action='store_true',help='Workflow ablation: disable explicit planning and automatic recovery')
     parser.add_argument('--trace-scope',help='Filter traces by capability scope')
@@ -100,13 +100,21 @@ def main() -> int:
                             'evals/dev/claims_stage4.jsonl' if args.command in {'compare-systems','export-eval'} else 'evals/dev/claims.jsonl')
     args.facts = facts_path(ROOT, args.command, args.facts)
     load_env(ROOT)
-    if args.command in {'export-eval','grade-review'}:
-        from .delivery import export_evaluation,grade_review
+    if args.command=='package-submission':
+        from .submission import package
+        if not args.text or not args.report or not args.output:
+            parser.error('Supply exported evaluation directory, --report author-writeup.pdf and --output submission.zip')
+        try:print(json.dumps(package(ROOT,Path(args.text),args.report,args.output,args.dry_run),indent=2))
+        except (ValueError,OSError,KeyError,subprocess.CalledProcessError) as error:parser.error(str(error))
+        return 0
+    if args.command in {'export-eval','export-answer-review','grade-review'}:
+        from .delivery import export_evaluation,export_answer_review,grade_review
         try:
             if not args.text:raise ValueError('Supply a comparison directory or manual-review.csv')
-            if args.command=='export-eval':
+            if args.command in {'export-eval','export-answer-review'}:
                 if args.output is None:raise ValueError('Supply a new --output directory')
-                result=export_evaluation(Path(args.text),args.cases,args.output)
+                result=(export_evaluation(Path(args.text),args.cases,args.output) if args.command=='export-eval'
+                        else export_answer_review(Path(args.text),args.output))
             else:result=grade_review(Path(args.text),args.reviewer)
             print(json.dumps(result,indent=2))
         except (ValueError,OSError,KeyError,TypeError) as error:parser.error(str(error))

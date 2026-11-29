@@ -1,0 +1,755 @@
+{
+  "case": {
+    "id": "fault-09",
+    "claim": "Apple total assets were $364.980B at FY2024 year-end.",
+    "fault": {
+      "kind": "timeout"
+    },
+    "expected": {
+      "verdict": "supported",
+      "company": "AAPL",
+      "fiscal_year": 2024,
+      "verified_value": 364.98,
+      "verified_unit": "USD_billions",
+      "required_source_ids": [
+        "sec-aapl-0000320193-25-000079"
+      ]
+    },
+    "gold_status": "development_fixture"
+  },
+  "attempt": {
+    "case_id": "fault-09",
+    "system": "planned_recovery",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.8392024169443175,
+    "tool_calls": 6,
+    "usage": {
+      "input_tokens": 6729,
+      "output_tokens": 303,
+      "total_tokens": 7032,
+      "usage_complete": true,
+      "model_calls": 5,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    },
+    "fault_injected": true,
+    "fault_recovered": true,
+    "fault_task_success": true
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-aapl-0000320193-25-000079"
+    ],
+    "sources": {
+      "sec-aapl-0000320193-25-000079": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+        "section": "XBRL financial data, 10-K filed 2025-10-31",
+        "accession": "0000320193-25-000079",
+        "form": "10-K",
+        "filed": "2025-10-31",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "AAPL",
+      "fiscal_year": 2024,
+      "metric": "total_assets",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 364980000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "aapl-total_assets-2024",
+          "company": "AAPL",
+          "metric": "total_assets",
+          "value": 364980000000,
+          "unit": "USD",
+          "fiscal_year": 2024,
+          "period_start": "2024-09-28",
+          "period_end": "2024-09-28",
+          "source_id": "sec-aapl-0000320193-25-000079",
+          "period_type": "instant",
+          "tag": "Assets",
+          "accession": "0000320193-25-000079",
+          "form": "10-K",
+          "filed": "2025-10-31",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "aapl-total_assets-2024"
+      ],
+      "sources": {
+        "sec-aapl-0000320193-25-000079": {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+          "section": "XBRL financial data, 10-K filed 2025-10-31",
+          "accession": "0000320193-25-000079",
+          "form": "10-K",
+          "filed": "2025-10-31",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "total_assets",
+      "claimed_value": "364.980",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 364.98,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 364.98,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "aapl-total_assets-2024",
+        "company": "AAPL",
+        "metric": "total_assets",
+        "value": 364980000000,
+        "unit": "USD",
+        "fiscal_year": 2024,
+        "period_start": "2024-09-28",
+        "period_end": "2024-09-28",
+        "source_id": "sec-aapl-0000320193-25-000079",
+        "period_type": "instant",
+        "tag": "Assets",
+        "accession": "0000320193-25-000079",
+        "form": "10-K",
+        "filed": "2025-10-31",
+        "restated": false
+      }
+    ],
+    "explanation": "AAPL FY2024 total_assets: verified 364.98 USD_billions; claimed 364.980 USD_billions. The claim is supported at the stated rounding precision.",
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "aapl-total_assets-2024",
+        "sec-aapl-0000320193-25-000079"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {
+      "sec-aapl-0000320193-25-000079": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Apple total assets were $364.980B at FY2024 year-end.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Search Apple FY2024 10-K for Total Assets at FY2024 year-end and verify the claim of $364.980B."
+                },
+                "id": "call_3656247638595089451"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 170,
+          "candidatesTokenCount": 54,
+          "totalTokenCount": 224,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 170
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9123997079441324
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Search Apple FY2024 10-K for Total Assets at FY2024 year-end and verify the claim of $364.980B."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 6.375007797032595e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Apple total assets were $364.980B at FY2024 year-end.\", \"plan\": \"Search Apple FY2024 10-K for Total Assets at FY2024 year-end and verify the claim of $364.980B.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "364.980",
+                  "measure": "total_assets",
+                  "year": 2024,
+                  "unit": "USD_billions",
+                  "company": "AAPL",
+                  "operation": "fact"
+                },
+                "id": "call_17035537949188180390"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2140,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 2198,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2140
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0475162499351427
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "364.980",
+        "measure": "total_assets",
+        "year": 2024,
+        "unit": "USD_billions",
+        "company": "AAPL",
+        "operation": "fact"
+      },
+      "output": {
+        "error": "TimeoutError"
+      },
+      "status": "error",
+      "attempt": 0,
+      "latency_seconds": 0.00010358309373259544
+    },
+    {
+      "kind": "retry",
+      "scope": "evidence",
+      "name": "calculate",
+      "backoff_seconds": 0.1
+    },
+    {
+      "kind": "fault",
+      "scope": "evidence",
+      "name": "calculate",
+      "fault": "timeout",
+      "variant": "unit",
+      "injected": true,
+      "point": "before_tool_return"
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "364.980",
+        "measure": "total_assets",
+        "year": 2024,
+        "unit": "USD_billions",
+        "company": "AAPL",
+        "operation": "fact"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2024,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 364980000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "aapl-total_assets-2024",
+            "company": "AAPL",
+            "metric": "total_assets",
+            "value": 364980000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2024-09-28",
+            "period_end": "2024-09-28",
+            "source_id": "sec-aapl-0000320193-25-000079",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0000320193-25-000079",
+            "form": "10-K",
+            "filed": "2025-10-31",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-total_assets-2024"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-25-000079": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+            "section": "XBRL financial data, 10-K filed 2025-10-31",
+            "accession": "0000320193-25-000079",
+            "form": "10-K",
+            "filed": "2025-10-31",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "total_assets",
+        "claimed_value": "364.980",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 364.98,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "attempt": 1,
+      "latency_seconds": 0.010264459066092968
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Apple total assets were $364.980B at FY2024 year-end.\", \"plan\": \"Search Apple FY2024 10-K for Total Assets at FY2024 year-end and verify the claim of $364.980B.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "364.980",
+                  "measure": "total_assets",
+                  "year": 2024,
+                  "unit": "USD_billions",
+                  "company": "AAPL",
+                  "operation": "fact"
+                },
+                "id": "call_17035537949188180390"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2024,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 364980000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-total_assets-2024",
+                      "company": "AAPL",
+                      "metric": "total_assets",
+                      "value": 364980000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2024-09-28",
+                      "period_end": "2024-09-28",
+                      "source_id": "sec-aapl-0000320193-25-000079",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0000320193-25-000079",
+                      "form": "10-K",
+                      "filed": "2025-10-31",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-total_assets-2024"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-25-000079": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+                      "section": "XBRL financial data, 10-K filed 2025-10-31",
+                      "accession": "0000320193-25-000079",
+                      "form": "10-K",
+                      "filed": "2025-10-31",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "total_assets",
+                  "claimed_value": "364.980",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 364.98,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_17035537949188180390"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "calc_id": "calc-1",
+                  "evidence_ids": [
+                    "sec-aapl-0000320193-25-000079"
+                  ],
+                  "verdict": "supported",
+                  "explanation": "Apple's total assets at FY2024 year-end were $364,980 million ($364.980 billion), which matches the claimed value of $364.980B."
+                },
+                "id": "call_10508497954643746761"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2854,
+          "candidatesTokenCount": 116,
+          "totalTokenCount": 2970,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2854
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9782777910586447
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-aapl-0000320193-25-000079"
+        ],
+        "verdict": "supported",
+        "explanation": "Apple's total assets at FY2024 year-end were $364,980 million ($364.980 billion), which matches the claimed value of $364.980B."
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 9.949994273483753e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Apple total assets were $364.980B at FY2024 year-end.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-aapl-0000320193-25-000079\"], \"verified_value\": 364.98, \"verified_unit\": \"USD_billions\", \"explanation\": \"AAPL FY2024 total_assets: verified 364.98 USD_billions; claimed 364.980 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"aapl-total_assets-2024\", \"sec-aapl-0000320193-25-000079\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "aapl-total_assets-2024",
+                    "sec-aapl-0000320193-25-000079"
+                  ]
+                },
+                "id": "call_8642868354720162709"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 529,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 587,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 529
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8730131660122424
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "aapl-total_assets-2024",
+          "sec-aapl-0000320193-25-000079"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "id": "aapl-total_assets-2024",
+            "company": "AAPL",
+            "metric": "total_assets",
+            "value": 364980000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2024-09-28",
+            "period_end": "2024-09-28",
+            "source_id": "sec-aapl-0000320193-25-000079",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0000320193-25-000079",
+            "form": "10-K",
+            "filed": "2025-10-31",
+            "restated": false
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+            "section": "XBRL financial data, 10-K filed 2025-10-31",
+            "accession": "0000320193-25-000079",
+            "form": "10-K",
+            "filed": "2025-10-31",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0008781669894233346
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Apple total assets were $364.980B at FY2024 year-end.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-aapl-0000320193-25-000079\"], \"verified_value\": 364.98, \"verified_unit\": \"USD_billions\", \"explanation\": \"AAPL FY2024 total_assets: verified 364.98 USD_billions; claimed 364.980 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"aapl-total_assets-2024\", \"sec-aapl-0000320193-25-000079\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "aapl-total_assets-2024",
+                    "sec-aapl-0000320193-25-000079"
+                  ]
+                },
+                "id": "call_8642868354720162709"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "id": "aapl-total_assets-2024",
+                      "company": "AAPL",
+                      "metric": "total_assets",
+                      "value": 364980000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2024-09-28",
+                      "period_end": "2024-09-28",
+                      "source_id": "sec-aapl-0000320193-25-000079",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0000320193-25-000079",
+                      "form": "10-K",
+                      "filed": "2025-10-31",
+                      "restated": false
+                    },
+                    {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+                      "section": "XBRL financial data, 10-K filed 2025-10-31",
+                      "accession": "0000320193-25-000079",
+                      "form": "10-K",
+                      "filed": "2025-10-31",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  ]
+                },
+                "id": "call_8642868354720162709"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "approved": true,
+                  "issues": []
+                },
+                "id": "call_1457657532634806931"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1036,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1053,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1036
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9093619999475777
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "approved": true,
+        "issues": []
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0007783339824527502
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "d62462b08ff614b8ea6727beb9de2de2f51188d69c2840d4143e759b7945ed4b"
+}

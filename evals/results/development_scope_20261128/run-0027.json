@@ -1,0 +1,617 @@
+{
+  "case": {
+    "id": "s4-007",
+    "claim": "Microsoft operating profit margin was 44.6% in FY2024.",
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "verified_value": 44.64429957,
+      "verified_unit": "%",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-msft-0001193125-26-323660"
+      ]
+    },
+    "gold_status": "draft_derived_from_reviewed_sources",
+    "grading_note": "Compute 109433/245122*100 independently."
+  },
+  "attempt": {
+    "case_id": "s4-007",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 1.8275023330934346,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 3014,
+      "output_tokens": 208,
+      "total_tokens": 3222,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "msft-operating_income-2024",
+      "msft-revenue-2024"
+    ],
+    "sources": {
+      "sec-msft-0001193125-26-323660": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+        "section": "XBRL financial data, 10-K filed 2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "ratio": "operating_profit_margin",
+      "cfa_number": 16,
+      "label": "Operating profit margin",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "unit": "%",
+      "formula": "operating profit / total revenue",
+      "status": "ok",
+      "value": 44.64429957327371,
+      "observation_ids": [
+        "msft-operating_income-2024",
+        "msft-revenue-2024"
+      ],
+      "observations": [
+        {
+          "id": "msft-operating_income-2024",
+          "company": "MSFT",
+          "metric": "operating_income",
+          "value": 109433000000,
+          "unit": "USD",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "duration",
+          "tag": "OperatingIncomeLoss",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        },
+        {
+          "id": "msft-revenue-2024",
+          "company": "MSFT",
+          "metric": "revenue",
+          "value": 245122000000,
+          "unit": "USD",
+          "fiscal_year": 2024,
+          "period_start": "2023-07-01",
+          "period_end": "2024-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "duration",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        }
+      ],
+      "sources": {
+        "sec-msft-0001193125-26-323660": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+          "section": "XBRL financial data, 10-K filed 2026-07-29",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "ratio",
+      "measure": "operating_profit_margin",
+      "claimed_value": "44.6",
+      "claimed_unit": "%",
+      "verdict": "supported",
+      "verified_value": 44.64429957327371,
+      "verified_unit": "%",
+      "tolerance": 0.05,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 44.64429957327371,
+    "verified_unit": "%",
+    "observations": [
+      {
+        "id": "msft-operating_income-2024",
+        "company": "MSFT",
+        "metric": "operating_income",
+        "value": 109433000000,
+        "unit": "USD",
+        "fiscal_year": 2024,
+        "period_start": "2023-07-01",
+        "period_end": "2024-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "duration",
+        "tag": "OperatingIncomeLoss",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      },
+      {
+        "id": "msft-revenue-2024",
+        "company": "MSFT",
+        "metric": "revenue",
+        "value": 245122000000,
+        "unit": "USD",
+        "fiscal_year": 2024,
+        "period_start": "2023-07-01",
+        "period_end": "2024-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "duration",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2024 operating_profit_margin: verified 44.6443 %; claimed 44.6 %. The claim is supported at the stated rounding precision."
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft operating profit margin was 44.6% in FY2024."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "%",
+                  "claimed_value": "44.6",
+                  "year": 2024,
+                  "company": "MSFT",
+                  "measure": "operating_profit_margin",
+                  "operation": "ratio"
+                },
+                "id": "call_2410602741940674536"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1847,
+          "candidatesTokenCount": 55,
+          "totalTokenCount": 1902,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1847
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.63700895907823
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "unit": "%",
+        "claimed_value": "44.6",
+        "year": 2024,
+        "company": "MSFT",
+        "measure": "operating_profit_margin",
+        "operation": "ratio"
+      },
+      "output": {
+        "ratio": "operating_profit_margin",
+        "cfa_number": 16,
+        "label": "Operating profit margin",
+        "company": "MSFT",
+        "fiscal_year": 2024,
+        "unit": "%",
+        "formula": "operating profit / total revenue",
+        "status": "ok",
+        "value": 44.64429957327371,
+        "observation_ids": [
+          "msft-operating_income-2024",
+          "msft-revenue-2024"
+        ],
+        "observations": [
+          {
+            "id": "msft-operating_income-2024",
+            "company": "MSFT",
+            "metric": "operating_income",
+            "value": 109433000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "OperatingIncomeLoss",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          },
+          {
+            "id": "msft-revenue-2024",
+            "company": "MSFT",
+            "metric": "revenue",
+            "value": 245122000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "ratio",
+        "measure": "operating_profit_margin",
+        "claimed_value": "44.6",
+        "claimed_unit": "%",
+        "verdict": "supported",
+        "verified_value": 44.64429957327371,
+        "verified_unit": "%",
+        "tolerance": 0.05,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0010856660082936287
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft operating profit margin was 44.6% in FY2024."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "%",
+                  "claimed_value": "44.6",
+                  "year": 2024,
+                  "company": "MSFT",
+                  "measure": "operating_profit_margin",
+                  "operation": "ratio"
+                },
+                "id": "call_2410602741940674536"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "ratio": "operating_profit_margin",
+                  "cfa_number": 16,
+                  "label": "Operating profit margin",
+                  "company": "MSFT",
+                  "fiscal_year": 2024,
+                  "unit": "%",
+                  "formula": "operating profit / total revenue",
+                  "status": "ok",
+                  "value": 44.64429957327371,
+                  "observation_ids": [
+                    "msft-operating_income-2024",
+                    "msft-revenue-2024"
+                  ],
+                  "observations": [
+                    {
+                      "id": "msft-operating_income-2024",
+                      "company": "MSFT",
+                      "metric": "operating_income",
+                      "value": 109433000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "OperatingIncomeLoss",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    },
+                    {
+                      "id": "msft-revenue-2024",
+                      "company": "MSFT",
+                      "metric": "revenue",
+                      "value": 245122000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2023-07-01",
+                      "period_end": "2024-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "ratio",
+                  "measure": "operating_profit_margin",
+                  "claimed_value": "44.6",
+                  "claimed_unit": "%",
+                  "verdict": "supported",
+                  "verified_value": 44.64429957327371,
+                  "verified_unit": "%",
+                  "tolerance": 0.05,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_2410602741940674536"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "Microsoft's operating income for FY2024 was $109,433,000,000 and total revenue was $245,122,000,000, resulting in an operating profit margin of approximately 44.6% ($109,433M / $245,122M = 44.64%).",
+                  "calc_id": "calc-1",
+                  "evidence_ids": [
+                    "msft-operating_income-2024",
+                    "msft-revenue-2024"
+                  ],
+                  "verdict": "supported"
+                },
+                "id": "call_6431256789377899556"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1167,
+          "candidatesTokenCount": 153,
+          "totalTokenCount": 1320,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1167
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1891958341002464
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "explanation": "Microsoft's operating income for FY2024 was $109,433,000,000 and total revenue was $245,122,000,000, resulting in an operating profit margin of approximately 44.6% ($109,433M / $245,122M = 44.64%).",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "msft-operating_income-2024",
+          "msft-revenue-2024"
+        ],
+        "verdict": "supported"
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "msft-operating_income-2024",
+          "msft-revenue-2024"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "ratio": "operating_profit_margin",
+          "cfa_number": 16,
+          "label": "Operating profit margin",
+          "company": "MSFT",
+          "fiscal_year": 2024,
+          "unit": "%",
+          "formula": "operating profit / total revenue",
+          "status": "ok",
+          "value": 44.64429957327371,
+          "observation_ids": [
+            "msft-operating_income-2024",
+            "msft-revenue-2024"
+          ],
+          "observations": [
+            {
+              "id": "msft-operating_income-2024",
+              "company": "MSFT",
+              "metric": "operating_income",
+              "value": 109433000000,
+              "unit": "USD",
+              "fiscal_year": 2024,
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "source_id": "sec-msft-0001193125-26-323660",
+              "period_type": "duration",
+              "tag": "OperatingIncomeLoss",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "restated": false
+            },
+            {
+              "id": "msft-revenue-2024",
+              "company": "MSFT",
+              "metric": "revenue",
+              "value": 245122000000,
+              "unit": "USD",
+              "fiscal_year": 2024,
+              "period_start": "2023-07-01",
+              "period_end": "2024-06-30",
+              "source_id": "sec-msft-0001193125-26-323660",
+              "period_type": "duration",
+              "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "restated": false
+            }
+          ],
+          "sources": {
+            "sec-msft-0001193125-26-323660": {
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+              "section": "XBRL financial data, 10-K filed 2026-07-29",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+              "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "ratio",
+          "measure": "operating_profit_margin",
+          "claimed_value": "44.6",
+          "claimed_unit": "%",
+          "verdict": "supported",
+          "verified_value": 44.64429957327371,
+          "verified_unit": "%",
+          "tolerance": 0.05,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 44.64429957327371,
+        "verified_unit": "%",
+        "observations": [
+          {
+            "id": "msft-operating_income-2024",
+            "company": "MSFT",
+            "metric": "operating_income",
+            "value": 109433000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "OperatingIncomeLoss",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          },
+          {
+            "id": "msft-revenue-2024",
+            "company": "MSFT",
+            "metric": "revenue",
+            "value": 245122000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2023-07-01",
+            "period_end": "2024-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "explanation": "MSFT FY2024 operating_profit_margin: verified 44.6443 %; claimed 44.6 %. The claim is supported at the stated rounding precision."
+      },
+      "status": "ok",
+      "latency_seconds": 8.54589743539691e-05
+    }
+  ],
+  "original_trace_sha256": "45203fec5f9e59f56559afbe2168c9a0f4ffe58e215d120aefc07cff3ac38fcd"
+}

@@ -283,9 +283,10 @@ SHEET_COLUMNS = ["id", "qtype", "company", "year", "question", "expected_answer"
 
 
 def answer_cases(store: PassageStore, questions: list[dict], only: str | None = None) -> list[dict]:
-    if only and not any(q["id"] == only for q in questions):
+    wanted=set(only.split(',')) if only else set()
+    if wanted-{q['id'] for q in questions}:
         raise ValueError(f"Unknown question: {only}")
-    selected = [q for q in questions if (not only or q["id"] == only)
+    selected = [q for q in questions if (not wanted or q["id"] in wanted)
                 and q.get("expected_answer", "").strip() and q.get("status") != "no_relevant_passage"]
     labeled, problems = check_labels(store, selected)
     if problems:

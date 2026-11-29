@@ -1,0 +1,866 @@
+{
+  "case": {
+    "id": "fault-14",
+    "claim": "Alphabet total assets were $450.256B at FY2024 year-end.",
+    "fault": {
+      "kind": "bad_data",
+      "variant": "value"
+    },
+    "expected": {
+      "verdict": "supported",
+      "company": "GOOGL",
+      "fiscal_year": 2024,
+      "verified_value": 450.256,
+      "verified_unit": "USD_billions",
+      "required_source_ids": [
+        "sec-googl-0001652044-26-000018"
+      ]
+    },
+    "gold_status": "development_fixture"
+  },
+  "attempt": {
+    "case_id": "fault-14",
+    "system": "planned_recovery",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 6.820339666912332,
+    "tool_calls": 7,
+    "usage": {
+      "input_tokens": 9164,
+      "output_tokens": 436,
+      "total_tokens": 9600,
+      "usage_complete": true,
+      "model_calls": 7,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    },
+    "fault_injected": true,
+    "fault_recovered": true,
+    "fault_task_success": true
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-googl-0001652044-26-000018"
+    ],
+    "sources": {
+      "sec-googl-0001652044-26-000018": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+        "section": "XBRL financial data, 10-K filed 2026-02-05",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+        "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "GOOGL",
+      "fiscal_year": 2024,
+      "metric": "total_assets",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 450256000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "googl-total_assets-2024",
+          "company": "GOOGL",
+          "metric": "total_assets",
+          "value": 450256000000,
+          "unit": "USD",
+          "fiscal_year": 2024,
+          "period_start": "2024-12-31",
+          "period_end": "2024-12-31",
+          "source_id": "sec-googl-0001652044-26-000018",
+          "period_type": "instant",
+          "tag": "Assets",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "googl-total_assets-2024"
+      ],
+      "sources": {
+        "sec-googl-0001652044-26-000018": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+          "section": "XBRL financial data, 10-K filed 2026-02-05",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+          "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "total_assets",
+      "claimed_value": "450.256",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 450.256,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 450.256,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "googl-total_assets-2024",
+        "company": "GOOGL",
+        "metric": "total_assets",
+        "value": 450256000000,
+        "unit": "USD",
+        "fiscal_year": 2024,
+        "period_start": "2024-12-31",
+        "period_end": "2024-12-31",
+        "source_id": "sec-googl-0001652044-26-000018",
+        "period_type": "instant",
+        "tag": "Assets",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "restated": false
+      }
+    ],
+    "explanation": "GOOGL FY2024 total_assets: verified 450.256 USD_billions; claimed 450.256 USD_billions. The claim is supported at the stated rounding precision.",
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "googl-total_assets-2024",
+        "sec-googl-0001652044-26-000018"
+      ],
+      "repairs": 1
+    },
+    "evidence_provenance": {
+      "sec-googl-0001652044-26-000018": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet total assets were $450.256B at FY2024 year-end.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Fetch Alphabet's FY2024 total assets from the 10-K filing to verify the claim of $450.256B."
+                },
+                "id": "call_10317664245404337215"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 170,
+          "candidatesTokenCount": 49,
+          "totalTokenCount": 219,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 170
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8294577919878066
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Fetch Alphabet's FY2024 total assets from the 10-K filing to verify the claim of $450.256B."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 6.39590434730053e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet total assets were $450.256B at FY2024 year-end.\", \"plan\": \"Fetch Alphabet's FY2024 total assets from the 10-K filing to verify the claim of $450.256B.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "450.256",
+                  "unit": "USD_billions",
+                  "year": 2024,
+                  "operation": "fact",
+                  "company": "GOOGL",
+                  "measure": "total_assets"
+                },
+                "id": "call_5306841937550740488"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2135,
+          "candidatesTokenCount": 60,
+          "totalTokenCount": 2195,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2135
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.1996984999859706
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "450.256",
+        "unit": "USD_billions",
+        "year": 2024,
+        "operation": "fact",
+        "company": "GOOGL",
+        "measure": "total_assets"
+      },
+      "output": {
+        "error": "Numeric tool data differs from original observations; replan and retrieve again"
+      },
+      "status": "error",
+      "requires_replan": true,
+      "latency_seconds": 0.0015886249020695686
+    },
+    {
+      "kind": "fault",
+      "scope": "evidence",
+      "name": "calculate",
+      "fault": "bad_data",
+      "variant": "value",
+      "injected": true,
+      "point": "before_tool_return"
+    },
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet total assets were $450.256B at FY2024 year-end.\", \"previous_plan\": \"Fetch Alphabet's FY2024 total assets from the 10-K filing to verify the claim of $450.256B.\", \"review_issues\": [\"Numeric tool data differs from original observations; replan and retrieve again\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Search Alphabet's FY2024 10-K filing for the exact Total Assets balance sheet figure as of December 31, 2024, to verify whether it is $450.256 billion."
+                },
+                "id": "call_13857910218793767470"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 216,
+          "candidatesTokenCount": 66,
+          "totalTokenCount": 282,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 216
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.7883575420128182
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Search Alphabet's FY2024 10-K filing for the exact Total Assets balance sheet figure as of December 31, 2024, to verify whether it is $450.256 billion."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 5.549995694309473e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 1
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet total assets were $450.256B at FY2024 year-end.\", \"plan\": \"Search Alphabet's FY2024 10-K filing for the exact Total Assets balance sheet figure as of December 31, 2024, to verify whether it is $450.256 billion.\", \"review_issues\": [\"Numeric tool data differs from original observations; replan and retrieve again\"], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "450.256",
+                  "measure": "total_assets",
+                  "year": 2024,
+                  "company": "GOOGL",
+                  "unit": "USD_billions",
+                  "operation": "fact"
+                },
+                "id": "call_9411272150965482913"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2165,
+          "candidatesTokenCount": 60,
+          "totalTokenCount": 2225,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2165
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0302592909429222
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "450.256",
+        "measure": "total_assets",
+        "year": 2024,
+        "company": "GOOGL",
+        "unit": "USD_billions",
+        "operation": "fact"
+      },
+      "output": {
+        "company": "GOOGL",
+        "fiscal_year": 2024,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 450256000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "googl-total_assets-2024",
+            "company": "GOOGL",
+            "metric": "total_assets",
+            "value": 450256000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2024-12-31",
+            "period_end": "2024-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "googl-total_assets-2024"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "total_assets",
+        "claimed_value": "450.256",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 450.256,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0013139171060174704
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet total assets were $450.256B at FY2024 year-end.\", \"plan\": \"Search Alphabet's FY2024 10-K filing for the exact Total Assets balance sheet figure as of December 31, 2024, to verify whether it is $450.256 billion.\", \"review_issues\": [\"Numeric tool data differs from original observations; replan and retrieve again\"], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "450.256",
+                  "measure": "total_assets",
+                  "year": 2024,
+                  "company": "GOOGL",
+                  "unit": "USD_billions",
+                  "operation": "fact"
+                },
+                "id": "call_9411272150965482913"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "GOOGL",
+                  "fiscal_year": 2024,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 450256000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "googl-total_assets-2024",
+                      "company": "GOOGL",
+                      "metric": "total_assets",
+                      "value": 450256000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2024-12-31",
+                      "period_end": "2024-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "googl-total_assets-2024"
+                  ],
+                  "sources": {
+                    "sec-googl-0001652044-26-000018": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "total_assets",
+                  "claimed_value": "450.256",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 450.256,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_9411272150965482913"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "explanation": "Alphabet's FY2024 total assets were $450,256,000,000 ($450.256 billion) as of December 31, 2024, verified directly from the company's financial data.",
+                  "calc_id": "calc-1",
+                  "evidence_ids": [
+                    "sec-googl-0001652044-26-000018"
+                  ],
+                  "verdict": "supported"
+                },
+                "id": "call_8377744414791871180"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2895,
+          "candidatesTokenCount": 126,
+          "totalTokenCount": 3021,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2895
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.226649250020273
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "explanation": "Alphabet's FY2024 total assets were $450,256,000,000 ($450.256 billion) as of December 31, 2024, verified directly from the company's financial data.",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-googl-0001652044-26-000018"
+        ],
+        "verdict": "supported"
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00015954102855175734
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 1
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet total assets were $450.256B at FY2024 year-end.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-googl-0001652044-26-000018\"], \"verified_value\": 450.256, \"verified_unit\": \"USD_billions\", \"explanation\": \"GOOGL FY2024 total_assets: verified 450.256 USD_billions; claimed 450.256 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"googl-total_assets-2024\", \"sec-googl-0001652044-26-000018\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "googl-total_assets-2024",
+                    "sec-googl-0001652044-26-000018"
+                  ]
+                },
+                "id": "call_12603662821947272209"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 533,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 591,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 533
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.7448979580076411
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "googl-total_assets-2024",
+          "sec-googl-0001652044-26-000018"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "id": "googl-total_assets-2024",
+            "company": "GOOGL",
+            "metric": "total_assets",
+            "value": 450256000000,
+            "unit": "USD",
+            "fiscal_year": 2024,
+            "period_start": "2024-12-31",
+            "period_end": "2024-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0008241250179708004
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet total assets were $450.256B at FY2024 year-end.\", \"draft\": {\"verdict\": \"supported\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-googl-0001652044-26-000018\"], \"verified_value\": 450.256, \"verified_unit\": \"USD_billions\", \"explanation\": \"GOOGL FY2024 total_assets: verified 450.256 USD_billions; claimed 450.256 USD_billions. The claim is supported at the stated rounding precision.\"}, \"required_original_reads\": [\"googl-total_assets-2024\", \"sec-googl-0001652044-26-000018\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "googl-total_assets-2024",
+                    "sec-googl-0001652044-26-000018"
+                  ]
+                },
+                "id": "call_12603662821947272209"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "id": "googl-total_assets-2024",
+                      "company": "GOOGL",
+                      "metric": "total_assets",
+                      "value": 450256000000,
+                      "unit": "USD",
+                      "fiscal_year": 2024,
+                      "period_start": "2024-12-31",
+                      "period_end": "2024-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    },
+                    {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  ]
+                },
+                "id": "call_12603662821947272209"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "issues": [],
+                  "approved": true
+                },
+                "id": "call_17752201584793770593"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1050,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1067,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1050
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9951082499464974
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "issues": [],
+        "approved": true
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.000845208065584302
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 1
+    }
+  ],
+  "original_trace_sha256": "903d6252798a33a38fc5bf54d43e3f3bcd633f8ac1eea920323ec9172870fc61"
+}

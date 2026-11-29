@@ -1,0 +1,140 @@
+{
+  "case": {
+    "id": "fault-01",
+    "claim": "Microsoft revenue was $245.122B in FY2024.",
+    "fault": {
+      "kind": "failure"
+    },
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2024,
+      "verified_value": 245.122,
+      "verified_unit": "USD_billions",
+      "required_source_ids": [
+        "sec-msft-0001193125-26-323660"
+      ]
+    },
+    "gold_status": "development_fixture"
+  },
+  "attempt": {
+    "case_id": "fault-01",
+    "system": "no_explicit_plan",
+    "repeat": 2,
+    "status": "incomplete",
+    "score": {
+      "passed": false,
+      "failures": [
+        "execution_incomplete"
+      ]
+    },
+    "latency_seconds": 1.0706465420080349,
+    "tool_calls": 1,
+    "usage": {
+      "input_tokens": 2106,
+      "output_tokens": 57,
+      "total_tokens": 2163,
+      "usage_complete": true,
+      "model_calls": 1,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    },
+    "fault_injected": true,
+    "fault_recovered": false,
+    "fault_task_success": false
+  },
+  "output": {
+    "error": "evidence tool failed: ConnectionError",
+    "issues": []
+  },
+  "events": [
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft revenue was $245.122B in FY2024.\", \"plan\": \"Fixed dispatch without an explicit planning call.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "USD_billions",
+                  "company": "MSFT",
+                  "year": 2024,
+                  "operation": "fact",
+                  "measure": "revenue",
+                  "claimed_value": "245.122"
+                },
+                "id": "call_9895752429327495474"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2106,
+          "candidatesTokenCount": 57,
+          "totalTokenCount": 2163,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2106
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0705445420462638
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "unit": "USD_billions",
+        "company": "MSFT",
+        "year": 2024,
+        "operation": "fact",
+        "measure": "revenue",
+        "claimed_value": "245.122"
+      },
+      "output": {
+        "error": "ConnectionError"
+      },
+      "status": "error",
+      "attempt": 0,
+      "latency_seconds": 4.820793401449919e-05
+    },
+    {
+      "kind": "fault",
+      "scope": "evidence",
+      "name": "calculate",
+      "fault": "failure",
+      "variant": "unit",
+      "injected": true,
+      "point": "before_tool_return"
+    }
+  ],
+  "original_trace_sha256": "7d70d22730a8e2883dd287db5fcfaecb429fbdf851f3b28eb512befb712cbbec"
+}

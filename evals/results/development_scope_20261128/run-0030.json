@@ -1,0 +1,104 @@
+{
+  "case": {
+    "id": "s4-008",
+    "claim": "Microsoft revenue was $250B in FY2030.",
+    "expected": {
+      "verdict": "insufficient_evidence",
+      "company": "MSFT",
+      "fiscal_year": 2030
+    },
+    "gold_status": "draft_derived_from_reviewed_sources",
+    "grading_note": "Missing only in the frozen snapshot; execution errors do not satisfy this verdict."
+  },
+  "attempt": {
+    "case_id": "s4-008",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "error",
+    "score": {
+      "passed": false,
+      "failures": [
+        "execution_error"
+      ]
+    },
+    "latency_seconds": 0.7895452089142054,
+    "tool_calls": 1,
+    "usage": {
+      "input_tokens": 1844,
+      "output_tokens": 36,
+      "total_tokens": 1880,
+      "usage_complete": true,
+      "model_calls": 1,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft revenue was $250B in FY2030."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2026,
+                  "query": "revenue FY2030",
+                  "company": "MSFT"
+                },
+                "id": "call_5082470636064922654"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1844,
+          "candidatesTokenCount": 36,
+          "totalTokenCount": 1880,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1844
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.7892349999165162
+    },
+    {
+      "kind": "tool",
+      "name": "search_filings",
+      "input": {
+        "year": 2026,
+        "query": "revenue FY2030",
+        "company": "MSFT"
+      },
+      "status": "error",
+      "output": {
+        "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+      },
+      "latency_seconds": 0.00025908404495567083
+    }
+  ],
+  "original_trace_sha256": "c655d8239c5e6dc5056f78d8f7973ece761309650cb38bb14767b3747cc81fb2"
+}
