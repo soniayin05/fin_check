@@ -21,7 +21,7 @@ four systems plus 40 preselected additional runs. It includes full inputs,
 outputs, events, scores, configuration, timing/usage, paired statistics, failure
 analysis, postprocessed price estimates and an attributed user billing snapshot.
 These are programmatic task scores, not human ratings of all generated prose.
-F1's new 66-answer manual grades remain pending separately.
+F1's 66 actual author binary grades are archived separately: primary 10/23 without retrieval and 21/23 with retrieval. Written rationales were omitted and remain blank.
 
 Recompute secondary cost/latency diagnostics offline with
 `python3 scripts/analyze_export.py evals/results/heldout_20261128`.

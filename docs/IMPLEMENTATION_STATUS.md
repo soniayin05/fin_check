@@ -89,5 +89,4 @@ preselected additional runs. Frozen programmatic pass counts were baseline
 28/30, single agent 23/30, batched scoped workflow 25/30 and serial workflow
 25/30. Full evidence and interpretation are in FINAL_EVALUATION_2026-11-28.md
 and evals/results/heldout_20261128. No code/prompt/gold changes or replacement
-primary runs followed outcome inspection. F1's 66 new generated answers remain
-ungraded pending actual author judgments; own-word write-up and live demo remain.
+primary runs followed outcome inspection. F1's 66 new generated answers now have actual author binary grades: primary 10/23 without retrieval and 21/23 with retrieval. Written reasons were blank; own-word write-up and live demo remain.

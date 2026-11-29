@@ -173,7 +173,7 @@ The frozen 30-case comparison (160 attempts including repeats) and complete
 per-case evidence are in [final evaluation notes](docs/FINAL_EVALUATION_2026-11-28.md)
 and [evals/results/heldout_20261128](evals/results/heldout_20261128).
 See [architecture](docs/ARCHITECTURE.md) for the PDF/claim/tool/reviewer flow.
-These notes distinguish programmatic scores from pending manual F1 grades.
+These notes distinguish programmatic core scores from actual author F1 grades (10/23 without retrieval; 21/23 with retrieval).
 
 One command to run a live development evaluation with the same four modes:
 

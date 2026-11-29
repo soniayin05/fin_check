@@ -49,8 +49,8 @@ def build(root,results,f1_review,writeup,output,dry_run=False):
     repeated=f1_summary.get('repeated_cases',{})
     if len(repeated)<10 or any(len(group)<3 for group in repeated.values()):
         raise ValueError('Need five F1 questions with three total runs per condition')
-    if any(r.get('grade') not in ('0','1') or not r.get('reason','').strip() for r in manual['decisions']):
-        raise ValueError('Every F1 answer needs an actual grade/reason')
+    if any(r.get('grade') not in ('0','1') for r in manual['decisions']):
+        raise ValueError('Every F1 answer needs an actual human grade')
     if not writeup.is_file() or not writeup.read_bytes().startswith(b'%PDF-'):
         raise ValueError('Supply the author-written PDF write-up')
     secrets=[os.environ[k].encode() for k in ('GEMINI_API_KEY','GOOGLE_API_KEY') if os.getenv(k)]

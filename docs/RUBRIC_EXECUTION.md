@@ -193,8 +193,10 @@ The 30-case/160-attempt frozen batch has now completed; see
 FINAL_EVALUATION_2026-11-28.md. Runtime/scoring files remain unchanged.
 Core numerical outcomes use the frozen programmatic grader and author-confirmed
 references. They do not require redundant manual scores for all 160 attempts.
-The remaining required manual answer judgments are F1's open-ended answers.
-After those judgments and the author's PDF exist, use:
+F1's 66 open-ended answers now have actual author binary judgments: primary
+10/23 without retrieval versus 21/23 with retrieval. All written reasons were
+omitted and remain blank; this single-author limitation is reported explicitly.
+No source tagging or answer grading needs repeating. After the author's PDF exists, use:
 
 ```bash
 python3 scripts/build_submission.py --f1-review evals/results/f1_preselected_20261128/manually-reviewed-results.json --writeup /absolute/path/author-writeup.pdf --output /absolute/path/fincheck-submission.zip --dry-run

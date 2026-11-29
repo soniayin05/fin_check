@@ -159,13 +159,27 @@ query/document embedding within a search, but excludes initial data loading
 and trace serialization. Cache warmth can differ by system/order; orders rotate.
 p95 is a near-tail sample estimate on 30 primary tasks, not a production guarantee.
 
-## Remaining author work
+## F1 actual author answer grades
 
-F1's new 66-answer primary/repeat set still needs actual author manual grades;
-prior AI-assisted correctness scores have not been imported. The write-up must
-be written in the author's own words, and the private demo requires personal
-understanding and a real live task. Raw source/reference review is confirmed;
-free-form generated answers have not been falsely marked human-reviewed.
+Sonia Yin returned all 66 binary grades. Exact CSV and validated joined results
+are under evals/results/f1_preselected_20261128. No historical AI grades were
+imported. The 23 primary questions scored **10/23 (43.5%) without retrieval**
+and **21/23 (91.3%) with retrieval**. Wilson 95% intervals are [25.6, 63.2]%
+and [73.2, 97.6]%. Paired improvement is **47.8 percentage points**, bootstrap
+95% CI [26.1, 69.6], 1,000 resamples, seed 0. Both conditions correct: 9;
+retrieval-only correct: 12; no-retrieval-only correct: 1; neither: 1.
+
+Five preselected questions, three runs each, give 12/15 retrieval and 6/15
+no-retrieval passes. Every question/condition had a stable binary grade across
+three runs; other questions were not repeated. The repeat cohort is excluded
+from primary denominators. All 66 written rationale fields were blank and
+remain blank; this is a single author's judgment, with no inter-rater check.
+The exporter/import utility validates immutable texts without grading them.
+F1 remains a development feature experiment, not a second independent held-out
+claim set. Small sample size, pooled labels and author grading limit inference.
+
+The own-word write-up and live private demo remain. Source labels and F1
+binary grading are complete; neither needs to be repeated.
 
 
 ## Reproducing secondary analysis and packaging
