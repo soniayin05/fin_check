@@ -1,5 +1,11 @@
 # FinCheck
 
+Optional image support is now available through `python3 -m fincheck_visual serve`.
+Open `http://127.0.0.1:8766/visual` to read PNG/JPEG images or scanned PDF pages,
+review labeled numbers, and check approved annual figures against cached facts.
+See [visual-input instructions](docs/VISUAL_INPUT.md). This new extension has
+development tests; the frozen core results below do not measure visual accuracy.
+
 CIS 1990 final project: check financial claims against filing evidence.
 
 **November 27 implementation:** capability-scoped planning, evidence work and read-only review now verify financial claims with a shared budget and bounded repairs. A local upload interface connects PDF extraction, claim review and JSON/HTML/annotated-PDF results. Single-agent and fixed-baseline references remain available. See `docs/WORKFLOW.md` and `docs/IMPLEMENTATION_STATUS.md`.

@@ -6,6 +6,12 @@ Run ID: `comparison-20261129T002453900673Z` (UTC; November 28 in America/Cancun)
 Evaluation source commit: `5cc3bbc`; design freeze: `07d1815` runtime/data/config.
 Results-only commits follow without changing the evaluated runtime.
 
+After these evaluations, an optional `fincheck_visual` package was developed
+for reviewed image/scanned-page inputs. Its evidence and limits are separate in
+VISUAL_INPUT.md. Original `fincheck/*.py`, numerical snapshots, final case grades
+and F1 author judgments remain unchanged. None of the accuracy figures below
+measure that new visual front end.
+
 ## Protocol and scope
 
 Thirty new claims were drafted after the design freeze from the frozen

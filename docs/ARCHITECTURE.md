@@ -69,7 +69,11 @@ external data sources. The memo is the object to check, not independent evidence
 for its own assertions. Uploaded supplementary evidence is labeled user-supplied.
 
 Permissions and source-integrity checks limit actions, but are not a completed
-F6 adversarial-security experiment. OCR/chart understanding is not implemented.
+F6 adversarial-security experiment. The evaluated core has no visual reader.
+The optional `fincheck_visual` extension now reads labeled image/scanned-page
+values, requires pixel review and delegates approved annual numeric fields to
+the unchanged calculator. See VISUAL_INPUT.md; its development evidence does
+not change or extend the frozen core accuracy measurements.
 Human review is required for coverage, decomposition and ambiguous qualifiers.
 Accuracy, runtime and resource estimates are empirical sample measurements,
 not guarantees of production correctness, security or p95 latency.
