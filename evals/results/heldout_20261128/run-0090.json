@@ -1,0 +1,703 @@
+{
+  "case": {
+    "id": "final-023",
+    "claim": "Microsoft had approximately 278,000 full-time people at the end of FY2025.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "MSFT",
+      "fiscal_year": 2025,
+      "evidence_groups": [
+        [
+          "msft-10k-fy2025-c68bf286ea297a01"
+        ]
+      ]
+    },
+    "category": "filing_disclosure",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-023",
+    "system": "multi_serial",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 5.132860499899834,
+    "tool_calls": 5,
+    "usage": {
+      "input_tokens": 8629,
+      "output_tokens": 271,
+      "total_tokens": 8900,
+      "usage_complete": true,
+      "model_calls": 5,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "contradicted",
+    "explanation": "According to Microsoft's FY2025 Form 10-K (Item 1), as of June 30, 2025, Microsoft employed approximately 228,000 people on a full-time basis, not 278,000. Therefore, the claim is contradicted.",
+    "evidence_ids": [
+      "msft-10k-fy2025-c68bf286ea297a01"
+    ],
+    "sources": {
+      "msft-10k-fy2025-c68bf286ea297a01": {
+        "doc_id": "msft-10k-fy2025",
+        "company": "MSFT",
+        "year": 2025,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+        "kind": "text",
+        "source_type": "10-K",
+        "section": "Item 1 Business",
+        "accession": "0000950170-25-100235",
+        "filed": "2025-07-30",
+        "id": "msft-10k-fy2025-c68bf286ea297a01",
+        "blocks": [
+          94,
+          97
+        ],
+        "text": "Xbox and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. We also compete with other providers of entertainment services such as video streaming platforms. Our gaming platform competes with other console platforms. We believe our gaming platform is effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises as well as other digital content offerings.\n\nOur Search and news advertising business competes with search engines, and a wide array of websites, social platforms, and portals that provide content and online offerings to end users.\n\nAs of June 30, 2025, we employed approximately 228,000 people on a full-time basis, 125,000 in the U.S. and 103,000 internationally. Of the total employees, 89,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 80,000 were in product research and development; 44,000 were in sales and marketing; and 15,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent while fostering continuous employee development and reinforcing our organizational culture and values. Our total compensation offering is both highly differentiated and competitive within the market, and we also monitor pay equity across multiple dimensions. We have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. We also provide access to continuous learning through a wide range of internal and external content, supporting professional growth across roles and disciplines. Through our employee listening systems, we gather direct feedback from our workforce, enabling us to adapt our programs and address employee needs globally with real-time insights. Additionally, our culture prioritizes the security of both our customers and Microsoft, embedding this responsibility across all teams and functions.",
+        "score": 0.592682,
+        "rank": 1,
+        "method": "embedding"
+      }
+    },
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "msft-10k-fy2025-c68bf286ea297a01"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {
+      "msft-10k-fy2025-c68bf286ea297a01": "10-K"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft had approximately 278,000 full-time people at the end of FY2025.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Search Microsoft FY2025 10-K (or FY2025 filings/reports) for full-time employee headcount."
+                },
+                "id": "call_2671927517795192823"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 172,
+          "candidatesTokenCount": 45,
+          "totalTokenCount": 217,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 172
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.099681374966167
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Search Microsoft FY2025 10-K (or FY2025 filings/reports) for full-time employee headcount."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 6.620795466005802e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft had approximately 278,000 full-time people at the end of FY2025.\", \"plan\": \"Search Microsoft FY2025 10-K (or FY2025 filings/reports) for full-time employee headcount.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2025,
+                  "company": "MSFT",
+                  "query": "full-time employees OR headcount"
+                },
+                "id": "call_9459693805537257606"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2133,
+          "candidatesTokenCount": 36,
+          "totalTokenCount": 2169,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2133
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0233687909785658
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "search_filings",
+      "input": {
+        "year": 2025,
+        "company": "MSFT",
+        "query": "full-time employees OR headcount"
+      },
+      "output": {
+        "passages": [
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 1 Business",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-c68bf286ea297a01",
+            "blocks": [
+              94,
+              97
+            ],
+            "text": "Xbox and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. We also compete with other providers of entertainment services such as video streaming platforms. Our gaming platform competes with other console platforms. We believe our gaming platform is effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises as well as other digital content offerings.\n\nOur Search and news advertising business competes with search engines, and a wide array of websites, social platforms, and portals that provide content and online offerings to end users.\n\nAs of June 30, 2025, we employed approximately 228,000 people on a full-time basis, 125,000 in the U.S. and 103,000 internationally. Of the total employees, 89,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 80,000 were in product research and development; 44,000 were in sales and marketing; and 15,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent while fostering continuous employee development and reinforcing our organizational culture and values. Our total compensation offering is both highly differentiated and competitive within the market, and we also monitor pay equity across multiple dimensions. We have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. We also provide access to continuous learning through a wide range of internal and external content, supporting professional growth across roles and disciplines. Through our employee listening systems, we gather direct feedback from our workforce, enabling us to adapt our programs and address employee needs globally with real-time insights. Additionally, our culture prioritizes the security of both our customers and Microsoft, embedding this responsibility across all teams and functions.",
+            "score": 0.592682,
+            "rank": 1,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 7 MD&A",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-5a5acdbe1e59d873",
+            "blocks": [
+              291,
+              291
+            ],
+            "text": "Microsoft 365 Commercial cloud revenue growth Revenue from Microsoft 365 Commercial subscriptions, comprising Microsoft 365 Commercial, Enterprise Mobility + Security, the cloud portion of Windows Commercial, the per-user portion of Power BI, Exchange, SharePoint, Microsoft Teams, Microsoft 365 Security and Compliance, and Microsoft 365 Copilot Microsoft 365 Commercial seat growth The number of Microsoft 365 Commercial seats at end of period where seats are paid users covered by a Microsoft 365 Commercial subscription Microsoft 365 Consumer cloud revenue growth Revenue from Microsoft 365 Consumer subscriptions and other consumer services Microsoft 365 Consumer subscribers The number of Microsoft 365 Consumer subscribers at end of period LinkedIn revenue growth Revenue from LinkedIn, including Talent Solutions, Marketing Solutions, Premium Subscriptions, and Sales Solutions Dynamics 365 revenue growth Revenue from Dynamics 365, including a set of intelligent, cloud-based applications across ERP, CRM, Power Apps, and Power Automate Azure and other cloud services revenue growth Revenue from Azure and other cloud services, including cloud and AI consumption-based services, GitHub cloud services, Nuance Healthcare cloud services, virtual desktop offerings, and other cloud services",
+            "score": 0.553024,
+            "rank": 2,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 8 Financial Statements",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-72b6f394c61b5a2e",
+            "blocks": [
+              600,
+              616
+            ],
+            "text": "As of June 30, 2025, 62 million shares of our common stock were reserved for future issuance through the ESPP.\n\nWe have savings plans in the U.S. that qualify under Section 401(k) of the Internal Revenue Code, and a number of savings plans in international locations. Eligible U.S. employees may contribute a portion of their salary into the savings plans, subject to certain limitations. We match a portion of each dollar a participant contributes into the plans. Employer-funded retirement benefits for all plans were $ 1.8 billion, $ 1.7 billion, and $ 1.6 billion in fiscal years 2025, 2024, and 2023, respectively, and were expensed as contributed.\n\nIn its operation of the business, management, including our chief operating decision maker (“CODM”), who is also our Chief Executive Officer , reviews certain financial information, including segmented internal profit and loss statements. The primary profitability measure used by the CODM to review segment operating results is operating income. The CODM uses operating income to allocate resources during our annual planning process and throughout the year, as well as to assess the performance of our segments, primarily by monitoring actual results compared to prior periods and expected results. During the periods presented, we reported our financial performance based on the following segments: Productivity and Business Processes, Intelligent Cloud, and More Personal Computing.\n\nRevenue and costs are generally directly attributed to our segments. However, due to the integrated structure of our business, certain revenue recognized and costs incurred by one segment may benefit other segments. Revenue from certain contracts is allocated among the segments based on the relative value of the underlying products and services, which can include allocation based on actual prices charged, prices when sold separately, or estimated costs plus a profit margin. Cost of revenue is allocated in certain cases based on a relative revenue methodology. Operating expenses that are allocated primarily include those relating to marketing of products and services from which multiple segments benefit and are generally allocated based on relative gross margin.",
+            "score": 0.550812,
+            "rank": 3,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 1 Business",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-8d77258eb0ca0cb4",
+            "blocks": [
+              129,
+              129
+            ],
+            "text": "Name Age Position with the Company Satya Nadella 57 Chairman and Chief Executive Officer Judson B. Althoff 52 Executive Vice President and Chief Commercial Officer Amy L. Coleman 53 Executive Vice President and Chief Human Resources Officer Kathleen T. Hogan 59 Executive Vice President, Office of Strategy and Transformation Amy E. Hood 53 Executive Vice President and Chief Financial Officer Takeshi Numoto 54 Executive Vice President and Chief Marketing Officer Bradford L. Smith 66 Vice Chair and President",
+            "score": 0.548152,
+            "rank": 4,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 16",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-092f6e5873fc791e",
+            "blocks": [
+              706,
+              706
+            ],
+            "text": "Signature Title /s/ S ATYA N ADELLA Chairman and Chief Executive Officer (Principal Executive Officer) Satya Nadella /s/ R EID G. H OFFMAN Director Reid G. Hoffman /s/ H UGH F. J OHNSTON Director Hugh F. Johnston /s/ T ERI L. L IST Director Teri L. List /s/ C ATHERINE M AC G REGOR Director Catherine MacGregor /s/ M ARK A. L. M ASON Director Mark A. L. Mason /s/ S ANDRA E. P ETERSON Lead Independent Director Sandra E. Peterson /s/ P ENNY S. P RITZKER Director Penny S. Pritzker /s/ C ARLOS A. R ODRIGUEZ Director Carlos A. Rodriguez /s/ C HARLES W. S CHARF Director Charles W. Scharf /s/ J OHN W. S TANTON Director John W. Stanton /s/ E MMA N. W ALMSLEY Director Emma N. Walmsley /s/ A MY E. H OOD Executive Vice President and Chief Financial Officer (Principal Financial Officer) Amy E. Hood /s/ A LICE L. J OLLA Corporate Vice President and Chief Accounting Officer (Principal Accounting Officer) Alice L. Jolla",
+            "score": 0.544365,
+            "rank": 5,
+            "method": "embedding"
+          }
+        ],
+        "index_available": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.3626063750125468
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft had approximately 278,000 full-time people at the end of FY2025.\", \"plan\": \"Search Microsoft FY2025 10-K (or FY2025 filings/reports) for full-time employee headcount.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2025,
+                  "company": "MSFT",
+                  "query": "full-time employees OR headcount"
+                },
+                "id": "call_9459693805537257606"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "passages": [
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 1 Business",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-c68bf286ea297a01",
+                      "blocks": [
+                        94,
+                        97
+                      ],
+                      "text": "Xbox and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. We also compete with other providers of entertainment services such as video streaming platforms. Our gaming platform competes with other console platforms. We believe our gaming platform is effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises as well as other digital content offerings.\n\nOur Search and news advertising business competes with search engines, and a wide array of websites, social platforms, and portals that provide content and online offerings to end users.\n\nAs of June 30, 2025, we employed approximately 228,000 people on a full-time basis, 125,000 in the U.S. and 103,000 internationally. Of the total employees, 89,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 80,000 were in product research and development; 44,000 were in sales and marketing; and 15,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent while fostering continuous employee development and reinforcing our organizational culture and values. Our total compensation offering is both highly differentiated and competitive within the market, and we also monitor pay equity across multiple dimensions. We have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. We also provide access to continuous learning through a wide range of internal and external content, supporting professional growth across roles and disciplines. Through our employee listening systems, we gather direct feedback from our workforce, enabling us to adapt our programs and address employee needs globally with real-time insights. Additionally, our culture prioritizes the security of both our customers and Microsoft, embedding this responsibility across all teams and functions.",
+                      "score": 0.592682,
+                      "rank": 1,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-5a5acdbe1e59d873",
+                      "blocks": [
+                        291,
+                        291
+                      ],
+                      "text": "Microsoft 365 Commercial cloud revenue growth Revenue from Microsoft 365 Commercial subscriptions, comprising Microsoft 365 Commercial, Enterprise Mobility + Security, the cloud portion of Windows Commercial, the per-user portion of Power BI, Exchange, SharePoint, Microsoft Teams, Microsoft 365 Security and Compliance, and Microsoft 365 Copilot Microsoft 365 Commercial seat growth The number of Microsoft 365 Commercial seats at end of period where seats are paid users covered by a Microsoft 365 Commercial subscription Microsoft 365 Consumer cloud revenue growth Revenue from Microsoft 365 Consumer subscriptions and other consumer services Microsoft 365 Consumer subscribers The number of Microsoft 365 Consumer subscribers at end of period LinkedIn revenue growth Revenue from LinkedIn, including Talent Solutions, Marketing Solutions, Premium Subscriptions, and Sales Solutions Dynamics 365 revenue growth Revenue from Dynamics 365, including a set of intelligent, cloud-based applications across ERP, CRM, Power Apps, and Power Automate Azure and other cloud services revenue growth Revenue from Azure and other cloud services, including cloud and AI consumption-based services, GitHub cloud services, Nuance Healthcare cloud services, virtual desktop offerings, and other cloud services",
+                      "score": 0.553024,
+                      "rank": 2,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-72b6f394c61b5a2e",
+                      "blocks": [
+                        600,
+                        616
+                      ],
+                      "text": "As of June 30, 2025, 62 million shares of our common stock were reserved for future issuance through the ESPP.\n\nWe have savings plans in the U.S. that qualify under Section 401(k) of the Internal Revenue Code, and a number of savings plans in international locations. Eligible U.S. employees may contribute a portion of their salary into the savings plans, subject to certain limitations. We match a portion of each dollar a participant contributes into the plans. Employer-funded retirement benefits for all plans were $ 1.8 billion, $ 1.7 billion, and $ 1.6 billion in fiscal years 2025, 2024, and 2023, respectively, and were expensed as contributed.\n\nIn its operation of the business, management, including our chief operating decision maker (“CODM”), who is also our Chief Executive Officer , reviews certain financial information, including segmented internal profit and loss statements. The primary profitability measure used by the CODM to review segment operating results is operating income. The CODM uses operating income to allocate resources during our annual planning process and throughout the year, as well as to assess the performance of our segments, primarily by monitoring actual results compared to prior periods and expected results. During the periods presented, we reported our financial performance based on the following segments: Productivity and Business Processes, Intelligent Cloud, and More Personal Computing.\n\nRevenue and costs are generally directly attributed to our segments. However, due to the integrated structure of our business, certain revenue recognized and costs incurred by one segment may benefit other segments. Revenue from certain contracts is allocated among the segments based on the relative value of the underlying products and services, which can include allocation based on actual prices charged, prices when sold separately, or estimated costs plus a profit margin. Cost of revenue is allocated in certain cases based on a relative revenue methodology. Operating expenses that are allocated primarily include those relating to marketing of products and services from which multiple segments benefit and are generally allocated based on relative gross margin.",
+                      "score": 0.550812,
+                      "rank": 3,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 1 Business",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-8d77258eb0ca0cb4",
+                      "blocks": [
+                        129,
+                        129
+                      ],
+                      "text": "Name Age Position with the Company Satya Nadella 57 Chairman and Chief Executive Officer Judson B. Althoff 52 Executive Vice President and Chief Commercial Officer Amy L. Coleman 53 Executive Vice President and Chief Human Resources Officer Kathleen T. Hogan 59 Executive Vice President, Office of Strategy and Transformation Amy E. Hood 53 Executive Vice President and Chief Financial Officer Takeshi Numoto 54 Executive Vice President and Chief Marketing Officer Bradford L. Smith 66 Vice Chair and President",
+                      "score": 0.548152,
+                      "rank": 4,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 16",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-092f6e5873fc791e",
+                      "blocks": [
+                        706,
+                        706
+                      ],
+                      "text": "Signature Title /s/ S ATYA N ADELLA Chairman and Chief Executive Officer (Principal Executive Officer) Satya Nadella /s/ R EID G. H OFFMAN Director Reid G. Hoffman /s/ H UGH F. J OHNSTON Director Hugh F. Johnston /s/ T ERI L. L IST Director Teri L. List /s/ C ATHERINE M AC G REGOR Director Catherine MacGregor /s/ M ARK A. L. M ASON Director Mark A. L. Mason /s/ S ANDRA E. P ETERSON Lead Independent Director Sandra E. Peterson /s/ P ENNY S. P RITZKER Director Penny S. Pritzker /s/ C ARLOS A. R ODRIGUEZ Director Carlos A. Rodriguez /s/ C HARLES W. S CHARF Director Charles W. Scharf /s/ J OHN W. S TANTON Director John W. Stanton /s/ E MMA N. W ALMSLEY Director Emma N. Walmsley /s/ A MY E. H OOD Executive Vice President and Chief Financial Officer (Principal Financial Officer) Amy E. Hood /s/ A LICE L. J OLLA Corporate Vice President and Chief Accounting Officer (Principal Accounting Officer) Alice L. Jolla",
+                      "score": 0.544365,
+                      "rank": 5,
+                      "method": "embedding"
+                    }
+                  ],
+                  "index_available": true
+                },
+                "id": "call_9459693805537257606"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "verdict": "contradicted",
+                  "explanation": "According to Microsoft's FY2025 Form 10-K (Item 1), as of June 30, 2025, Microsoft employed approximately 228,000 people on a full-time basis, not 278,000. Therefore, the claim is contradicted.",
+                  "evidence_ids": [
+                    "msft-10k-fy2025-c68bf286ea297a01"
+                  ]
+                },
+                "id": "call_2565382505754861831"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 4807,
+          "candidatesTokenCount": 129,
+          "totalTokenCount": 4936,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4807
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0112369999988005
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "verdict": "contradicted",
+        "explanation": "According to Microsoft's FY2025 Form 10-K (Item 1), as of June 30, 2025, Microsoft employed approximately 228,000 people on a full-time basis, not 278,000. Therefore, the claim is contradicted.",
+        "evidence_ids": [
+          "msft-10k-fy2025-c68bf286ea297a01"
+        ]
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 9.720795787870884e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft had approximately 278,000 full-time people at the end of FY2025.\", \"draft\": {\"verdict\": \"contradicted\", \"explanation\": \"According to Microsoft's FY2025 Form 10-K (Item 1), as of June 30, 2025, Microsoft employed approximately 228,000 people on a full-time basis, not 278,000. Therefore, the claim is contradicted.\", \"evidence_ids\": [\"msft-10k-fy2025-c68bf286ea297a01\"]}, \"required_original_reads\": [\"msft-10k-fy2025-c68bf286ea297a01\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence",
+                "args": {
+                  "source_id": "msft-10k-fy2025-c68bf286ea297a01"
+                },
+                "id": "call_703095253126350949"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 415,
+          "candidatesTokenCount": 44,
+          "totalTokenCount": 459,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 415
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.6550628750119358
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence",
+      "input": {
+        "source_id": "msft-10k-fy2025-c68bf286ea297a01"
+      },
+      "output": {
+        "doc_id": "msft-10k-fy2025",
+        "company": "MSFT",
+        "year": 2025,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+        "kind": "text",
+        "source_type": "10-K",
+        "section": "Item 1 Business",
+        "accession": "0000950170-25-100235",
+        "filed": "2025-07-30",
+        "id": "msft-10k-fy2025-c68bf286ea297a01",
+        "blocks": [
+          94,
+          97
+        ],
+        "text": "Xbox and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. We also compete with other providers of entertainment services such as video streaming platforms. Our gaming platform competes with other console platforms. We believe our gaming platform is effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises as well as other digital content offerings.\n\nOur Search and news advertising business competes with search engines, and a wide array of websites, social platforms, and portals that provide content and online offerings to end users.\n\nAs of June 30, 2025, we employed approximately 228,000 people on a full-time basis, 125,000 in the U.S. and 103,000 internationally. Of the total employees, 89,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 80,000 were in product research and development; 44,000 were in sales and marketing; and 15,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent while fostering continuous employee development and reinforcing our organizational culture and values. Our total compensation offering is both highly differentiated and competitive within the market, and we also monitor pay equity across multiple dimensions. We have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. We also provide access to continuous learning through a wide range of internal and external content, supporting professional growth across roles and disciplines. Through our employee listening systems, we gather direct feedback from our workforce, enabling us to adapt our programs and address employee needs globally with real-time insights. Additionally, our culture prioritizes the security of both our customers and Microsoft, embedding this responsibility across all teams and functions."
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00011070794425904751
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft had approximately 278,000 full-time people at the end of FY2025.\", \"draft\": {\"verdict\": \"contradicted\", \"explanation\": \"According to Microsoft's FY2025 Form 10-K (Item 1), as of June 30, 2025, Microsoft employed approximately 228,000 people on a full-time basis, not 278,000. Therefore, the claim is contradicted.\", \"evidence_ids\": [\"msft-10k-fy2025-c68bf286ea297a01\"]}, \"required_original_reads\": [\"msft-10k-fy2025-c68bf286ea297a01\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence",
+                "args": {
+                  "source_id": "msft-10k-fy2025-c68bf286ea297a01"
+                },
+                "id": "call_703095253126350949"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence",
+                "response": {
+                  "doc_id": "msft-10k-fy2025",
+                  "company": "MSFT",
+                  "year": 2025,
+                  "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                  "kind": "text",
+                  "source_type": "10-K",
+                  "section": "Item 1 Business",
+                  "accession": "0000950170-25-100235",
+                  "filed": "2025-07-30",
+                  "id": "msft-10k-fy2025-c68bf286ea297a01",
+                  "blocks": [
+                    94,
+                    97
+                  ],
+                  "text": "Xbox and our cloud gaming services face competition from various online gaming ecosystems and game streaming services. We also compete with other providers of entertainment services such as video streaming platforms. Our gaming platform competes with other console platforms. We believe our gaming platform is effectively positioned against, and uniquely differentiated from, competitive products and services based on significant innovation in hardware architecture, user interface, developer tools, online gaming and entertainment services, and continued strong content from our own first-party game franchises as well as other digital content offerings.\n\nOur Search and news advertising business competes with search engines, and a wide array of websites, social platforms, and portals that provide content and online offerings to end users.\n\nAs of June 30, 2025, we employed approximately 228,000 people on a full-time basis, 125,000 in the U.S. and 103,000 internationally. Of the total employees, 89,000 were in operations, including product support and consulting services, datacenter operations, and manufacturing and distribution; 80,000 were in product research and development; 44,000 were in sales and marketing; and 15,000 were in general and administration. Certain employees are subject to collective bargaining agreements.\n\nWe design our programs to attract, reward, and retain top talent while fostering continuous employee development and reinforcing our organizational culture and values. Our total compensation offering is both highly differentiated and competitive within the market, and we also monitor pay equity across multiple dimensions. We have invested significantly in employee wellbeing and offer a differentiated benefits package which includes many physical, emotional, and financial wellness programs. We also provide access to continuous learning through a wide range of internal and external content, supporting professional growth across roles and disciplines. Through our employee listening systems, we gather direct feedback from our workforce, enabling us to adapt our programs and address employee needs globally with real-time insights. Additionally, our culture prioritizes the security of both our customers and Microsoft, embedding this responsibility across all teams and functions."
+                },
+                "id": "call_703095253126350949"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "issues": [],
+                  "approved": true
+                },
+                "id": "call_8512434308909941249"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1102,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1119,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1102
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9801216250052676
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "issues": [],
+        "approved": true
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 4.416599404066801e-05
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "4af3464790227de01a1e94470441bd98335fb3ea80cc6ab5f164ad3ba8b8fbb5"
+}

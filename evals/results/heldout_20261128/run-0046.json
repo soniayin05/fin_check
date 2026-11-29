@@ -1,0 +1,499 @@
+{
+  "case": {
+    "id": "final-012",
+    "claim": "Alphabet's diluted EPS was $11.81 in FY2025.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "GOOGL",
+      "fiscal_year": 2025,
+      "verified_value": 10.81,
+      "verified_unit": "USD/shares",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-googl-0001652044-26-000018"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-012",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 2.158896999899298,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 2777,
+      "output_tokens": 184,
+      "total_tokens": 2961,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "contradicted",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-googl-0001652044-26-000018"
+    ],
+    "sources": {
+      "sec-googl-0001652044-26-000018": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+        "section": "XBRL financial data, 10-K filed 2026-02-05",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+        "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "GOOGL",
+      "fiscal_year": 2025,
+      "metric": "eps_diluted",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 10.81,
+      "unit": "USD/shares",
+      "observations": [
+        {
+          "id": "googl-eps_diluted-2025",
+          "company": "GOOGL",
+          "metric": "eps_diluted",
+          "value": 10.81,
+          "unit": "USD/shares",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "source_id": "sec-googl-0001652044-26-000018",
+          "period_type": "duration",
+          "tag": "EarningsPerShareDiluted",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "googl-eps_diluted-2025"
+      ],
+      "sources": {
+        "sec-googl-0001652044-26-000018": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+          "section": "XBRL financial data, 10-K filed 2026-02-05",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+          "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "eps_diluted",
+      "claimed_value": "11.81",
+      "claimed_unit": "USD/shares",
+      "verdict": "contradicted",
+      "verified_value": 10.81,
+      "verified_unit": "USD/shares",
+      "tolerance": 0.005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 10.81,
+    "verified_unit": "USD/shares",
+    "observations": [
+      {
+        "id": "googl-eps_diluted-2025",
+        "company": "GOOGL",
+        "metric": "eps_diluted",
+        "value": 10.81,
+        "unit": "USD/shares",
+        "fiscal_year": 2025,
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "source_id": "sec-googl-0001652044-26-000018",
+        "period_type": "duration",
+        "tag": "EarningsPerShareDiluted",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "restated": false
+      }
+    ],
+    "explanation": "GOOGL FY2025 eps_diluted: verified 10.81 USD/shares; claimed 11.81 USD/shares. The claim is contradicted at the stated rounding precision."
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's diluted EPS was $11.81 in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "company": "GOOGL",
+                  "year": 2025,
+                  "measure": "eps_diluted",
+                  "claimed_value": "11.81",
+                  "unit": "USD/shares"
+                },
+                "id": "call_8975472581507319466"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1848,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 1906,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1848
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9868762500118464
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "operation": "fact",
+        "company": "GOOGL",
+        "year": 2025,
+        "measure": "eps_diluted",
+        "claimed_value": "11.81",
+        "unit": "USD/shares"
+      },
+      "output": {
+        "company": "GOOGL",
+        "fiscal_year": 2025,
+        "metric": "eps_diluted",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 10.81,
+        "unit": "USD/shares",
+        "observations": [
+          {
+            "id": "googl-eps_diluted-2025",
+            "company": "GOOGL",
+            "metric": "eps_diluted",
+            "value": 10.81,
+            "unit": "USD/shares",
+            "fiscal_year": 2025,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "googl-eps_diluted-2025"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "eps_diluted",
+        "claimed_value": "11.81",
+        "claimed_unit": "USD/shares",
+        "verdict": "contradicted",
+        "verified_value": 10.81,
+        "verified_unit": "USD/shares",
+        "tolerance": 0.005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.00047637498937547207
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's diluted EPS was $11.81 in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "company": "GOOGL",
+                  "year": 2025,
+                  "measure": "eps_diluted",
+                  "claimed_value": "11.81",
+                  "unit": "USD/shares"
+                },
+                "id": "call_8975472581507319466"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "GOOGL",
+                  "fiscal_year": 2025,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 10.81,
+                  "unit": "USD/shares",
+                  "observations": [
+                    {
+                      "id": "googl-eps_diluted-2025",
+                      "company": "GOOGL",
+                      "metric": "eps_diluted",
+                      "value": 10.81,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-01-01",
+                      "period_end": "2025-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "googl-eps_diluted-2025"
+                  ],
+                  "sources": {
+                    "sec-googl-0001652044-26-000018": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "eps_diluted",
+                  "claimed_value": "11.81",
+                  "claimed_unit": "USD/shares",
+                  "verdict": "contradicted",
+                  "verified_value": 10.81,
+                  "verified_unit": "USD/shares",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_8975472581507319466"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "According to Alphabet's FY2025 10-K (filed on 2026-02-05), the diluted earnings per share (EPS) for FY2025 was $10.81, not $11.81.",
+                  "verdict": "contradicted",
+                  "evidence_ids": [
+                    "sec-googl-0001652044-26-000018"
+                  ],
+                  "calc_id": "calc-1"
+                },
+                "id": "call_1453840243267464703"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 929,
+          "candidatesTokenCount": 126,
+          "totalTokenCount": 1055,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 929
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.171359583036974
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "explanation": "According to Alphabet's FY2025 10-K (filed on 2026-02-05), the diluted earnings per share (EPS) for FY2025 was $10.81, not $11.81.",
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "sec-googl-0001652044-26-000018"
+        ],
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "verdict": "contradicted",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-googl-0001652044-26-000018"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "GOOGL",
+          "fiscal_year": 2025,
+          "metric": "eps_diluted",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 10.81,
+          "unit": "USD/shares",
+          "observations": [
+            {
+              "id": "googl-eps_diluted-2025",
+              "company": "GOOGL",
+              "metric": "eps_diluted",
+              "value": 10.81,
+              "unit": "USD/shares",
+              "fiscal_year": 2025,
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "source_id": "sec-googl-0001652044-26-000018",
+              "period_type": "duration",
+              "tag": "EarningsPerShareDiluted",
+              "accession": "0001652044-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-05",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "googl-eps_diluted-2025"
+          ],
+          "sources": {
+            "sec-googl-0001652044-26-000018": {
+              "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+              "section": "XBRL financial data, 10-K filed 2026-02-05",
+              "accession": "0001652044-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-05",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+              "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "eps_diluted",
+          "claimed_value": "11.81",
+          "claimed_unit": "USD/shares",
+          "verdict": "contradicted",
+          "verified_value": 10.81,
+          "verified_unit": "USD/shares",
+          "tolerance": 0.005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 10.81,
+        "verified_unit": "USD/shares",
+        "observations": [
+          {
+            "id": "googl-eps_diluted-2025",
+            "company": "GOOGL",
+            "metric": "eps_diluted",
+            "value": 10.81,
+            "unit": "USD/shares",
+            "fiscal_year": 2025,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "explanation": "GOOGL FY2025 eps_diluted: verified 10.81 USD/shares; claimed 11.81 USD/shares. The claim is contradicted at the stated rounding precision."
+      },
+      "status": "ok",
+      "latency_seconds": 9.695906192064285e-05
+    }
+  ],
+  "original_trace_sha256": "5fa90584c841e119a669158440fbfa5acef4062976ac78d54d77fdbc34f9c431"
+}

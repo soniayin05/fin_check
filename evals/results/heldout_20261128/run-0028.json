@@ -1,0 +1,896 @@
+{
+  "case": {
+    "id": "final-007",
+    "claim": "Apple's operating cash flow was $121.482B in FY2025.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "verified_value": 111.482,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-aapl-0000320193-26-000026"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-007",
+    "system": "agent",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 3.8024978750618175,
+    "tool_calls": 4,
+    "usage": {
+      "input_tokens": 12742,
+      "output_tokens": 250,
+      "total_tokens": 12992,
+      "usage_complete": true,
+      "model_calls": 4,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "contradicted",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-aapl-0000320193-26-000026"
+    ],
+    "sources": {
+      "sec-aapl-0000320193-26-000026": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+        "section": "XBRL financial data, 10-K filed 2026-11-03",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "metric": "operating_cash_flow",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 111482000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "aapl-operating_cash_flow-2025",
+          "company": "AAPL",
+          "metric": "operating_cash_flow",
+          "value": 111482000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2024-09-29",
+          "period_end": "2025-09-27",
+          "source_id": "sec-aapl-0000320193-26-000026",
+          "period_type": "duration",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "aapl-operating_cash_flow-2025"
+      ],
+      "sources": {
+        "sec-aapl-0000320193-26-000026": {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+          "section": "XBRL financial data, 10-K filed 2026-11-03",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "operating_cash_flow",
+      "claimed_value": "121.482",
+      "claimed_unit": "USD_billions",
+      "verdict": "contradicted",
+      "verified_value": 111.482,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 111.482,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "aapl-operating_cash_flow-2025",
+        "company": "AAPL",
+        "metric": "operating_cash_flow",
+        "value": 111482000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2024-09-29",
+        "period_end": "2025-09-27",
+        "source_id": "sec-aapl-0000320193-26-000026",
+        "period_type": "duration",
+        "tag": "NetCashProvidedByUsedInOperatingActivities",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "restated": false
+      }
+    ],
+    "explanation": "AAPL FY2025 operating_cash_flow: verified 111.482 USD_billions; claimed 121.482 USD_billions. The claim is contradicted at the stated rounding precision.",
+    "evidence_provenance": {
+      "sec-aapl-0000320193-26-000026": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's operating cash flow was $121.482B in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's operating cash flow in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_12357266782709626105"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2645,
+          "candidatesTokenCount": 37,
+          "totalTokenCount": 2682,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2645
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.6720502910902724
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Verify Apple's operating cash flow in FY2025 using get_financial_fact and calculate."
+      },
+      "output": {
+        "plan": "Verify Apple's operating cash flow in FY2025 using get_financial_fact and calculate.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 2.4916953407227993e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's operating cash flow was $121.482B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's operating cash flow in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_12357266782709626105"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's operating cash flow in FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_12357266782709626105"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "operating_cash_flow",
+                  "company": "AAPL",
+                  "year": 2025
+                },
+                "id": "call_5508276537118566109"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2721,
+          "candidatesTokenCount": 35,
+          "totalTokenCount": 2756,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2721
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1702366250101477
+    },
+    {
+      "kind": "tool",
+      "name": "get_financial_fact",
+      "input": {
+        "metric": "operating_cash_flow",
+        "company": "AAPL",
+        "year": 2025
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2025,
+        "metric": "operating_cash_flow",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 111482000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "aapl-operating_cash_flow-2025",
+            "company": "AAPL",
+            "metric": "operating_cash_flow",
+            "value": 111482000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-operating_cash_flow-2025"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": []
+      },
+      "status": "ok",
+      "latency_seconds": 0.0005589170614257455
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's operating cash flow was $121.482B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's operating cash flow in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_12357266782709626105"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's operating cash flow in FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_12357266782709626105"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "operating_cash_flow",
+                  "company": "AAPL",
+                  "year": 2025
+                },
+                "id": "call_5508276537118566109"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "metric": "operating_cash_flow",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 111482000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-operating_cash_flow-2025",
+                      "company": "AAPL",
+                      "metric": "operating_cash_flow",
+                      "value": 111482000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "NetCashProvidedByUsedInOperatingActivities",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-operating_cash_flow-2025"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_5508276537118566109"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "121.482",
+                  "operation": "fact",
+                  "measure": "operating_cash_flow",
+                  "year": 2025,
+                  "company": "AAPL",
+                  "unit": "USD_billions"
+                },
+                "id": "call_7081272856505086942"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3325,
+          "candidatesTokenCount": 60,
+          "totalTokenCount": 3385,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3325
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9477446669479832
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "121.482",
+        "operation": "fact",
+        "measure": "operating_cash_flow",
+        "year": 2025,
+        "company": "AAPL",
+        "unit": "USD_billions"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2025,
+        "metric": "operating_cash_flow",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 111482000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "aapl-operating_cash_flow-2025",
+            "company": "AAPL",
+            "metric": "operating_cash_flow",
+            "value": 111482000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-operating_cash_flow-2025"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "operating_cash_flow",
+        "claimed_value": "121.482",
+        "claimed_unit": "USD_billions",
+        "verdict": "contradicted",
+        "verified_value": 111.482,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.001073207939043641
+    },
+    {
+      "kind": "model",
+      "turn": 3,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's operating cash flow was $121.482B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's operating cash flow in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_12357266782709626105"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's operating cash flow in FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_12357266782709626105"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "operating_cash_flow",
+                  "company": "AAPL",
+                  "year": 2025
+                },
+                "id": "call_5508276537118566109"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "metric": "operating_cash_flow",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 111482000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-operating_cash_flow-2025",
+                      "company": "AAPL",
+                      "metric": "operating_cash_flow",
+                      "value": 111482000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "NetCashProvidedByUsedInOperatingActivities",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-operating_cash_flow-2025"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_5508276537118566109"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "121.482",
+                  "operation": "fact",
+                  "measure": "operating_cash_flow",
+                  "year": 2025,
+                  "company": "AAPL",
+                  "unit": "USD_billions"
+                },
+                "id": "call_7081272856505086942"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "metric": "operating_cash_flow",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 111482000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-operating_cash_flow-2025",
+                      "company": "AAPL",
+                      "metric": "operating_cash_flow",
+                      "value": 111482000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "NetCashProvidedByUsedInOperatingActivities",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-operating_cash_flow-2025"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "operating_cash_flow",
+                  "claimed_value": "121.482",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "contradicted",
+                  "verified_value": 111.482,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_7081272856505086942"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "evidence_ids": [
+                    "sec-aapl-0000320193-26-000026"
+                  ],
+                  "calc_id": "calc-1",
+                  "verdict": "contradicted",
+                  "explanation": "Apple's operating cash flow in FY2025 was $111.482B ($111,482,000,000), not $121.482B as claimed."
+                },
+                "id": "call_11730406477499730085"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 4051,
+          "candidatesTokenCount": 118,
+          "totalTokenCount": 4169,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4051
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.0106183750322089
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "calc_id": "calc-1",
+        "verdict": "contradicted",
+        "explanation": "Apple's operating cash flow in FY2025 was $111.482B ($111,482,000,000), not $121.482B as claimed."
+      },
+      "output": {
+        "verdict": "contradicted",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "AAPL",
+          "fiscal_year": 2025,
+          "metric": "operating_cash_flow",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 111482000000,
+          "unit": "USD",
+          "observations": [
+            {
+              "id": "aapl-operating_cash_flow-2025",
+              "company": "AAPL",
+              "metric": "operating_cash_flow",
+              "value": 111482000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "source_id": "sec-aapl-0000320193-26-000026",
+              "period_type": "duration",
+              "tag": "NetCashProvidedByUsedInOperatingActivities",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "aapl-operating_cash_flow-2025"
+          ],
+          "sources": {
+            "sec-aapl-0000320193-26-000026": {
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+              "section": "XBRL financial data, 10-K filed 2026-11-03",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "operating_cash_flow",
+          "claimed_value": "121.482",
+          "claimed_unit": "USD_billions",
+          "verdict": "contradicted",
+          "verified_value": 111.482,
+          "verified_unit": "USD_billions",
+          "tolerance": 0.0005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 111.482,
+        "verified_unit": "USD_billions",
+        "observations": [
+          {
+            "id": "aapl-operating_cash_flow-2025",
+            "company": "AAPL",
+            "metric": "operating_cash_flow",
+            "value": 111482000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "explanation": "AAPL FY2025 operating_cash_flow: verified 111.482 USD_billions; claimed 121.482 USD_billions. The claim is contradicted at the stated rounding precision.",
+        "evidence_provenance": {
+          "sec-aapl-0000320193-26-000026": "sec_company_facts"
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 0.00012133305426687002
+    }
+  ],
+  "original_trace_sha256": "0c14afb9d25c3b75a11a552a77b378979596ddcc10cf815acf22f4b2564e932b"
+}

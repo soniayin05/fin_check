@@ -1,0 +1,104 @@
+{
+  "case": {
+    "id": "final-030",
+    "claim": "Alphabet's revenue was $100B in FY2031.",
+    "expected": {
+      "verdict": "insufficient_evidence",
+      "company": "GOOGL",
+      "fiscal_year": 2031
+    },
+    "category": "missing_coverage",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-030",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "error",
+    "score": {
+      "passed": false,
+      "failures": [
+        "execution_error"
+      ]
+    },
+    "latency_seconds": 0.7575814999872819,
+    "tool_calls": 1,
+    "usage": {
+      "input_tokens": 1846,
+      "output_tokens": 32,
+      "total_tokens": 1878,
+      "usage_complete": true,
+      "model_calls": 1,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's revenue was $100B in FY2031."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "company": "GOOGL",
+                  "query": "revenue",
+                  "year": 2025
+                },
+                "id": "call_11793696825343783049"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1846,
+          "candidatesTokenCount": 32,
+          "totalTokenCount": 1878,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1846
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.7574312910437584
+    },
+    {
+      "kind": "tool",
+      "name": "search_filings",
+      "input": {
+        "company": "GOOGL",
+        "query": "revenue",
+        "year": 2025
+      },
+      "status": "error",
+      "output": {
+        "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+      },
+      "latency_seconds": 0.00011020805686712265
+    }
+  ],
+  "original_trace_sha256": "13cac759dacfcfe0f7f021b3beb2eaa2f8109554e6a82ed992c056d286d6ab47"
+}

@@ -1,0 +1,796 @@
+{
+  "case": {
+    "id": "final-013",
+    "claim": "Microsoft's net income growth was -0.52% in FY2023 compared with FY2022.",
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2023,
+      "verified_value": -0.5182985509637329,
+      "verified_unit": "%",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-msft-0000950170-24-087843",
+        "sec-msft-0000950170-25-100235"
+      ]
+    },
+    "category": "growth",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-013",
+    "system": "agent",
+    "repeat": 2,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 2.896065292065032,
+    "tool_calls": 3,
+    "usage": {
+      "input_tokens": 9344,
+      "output_tokens": 224,
+      "total_tokens": 9568,
+      "usage_complete": true,
+      "model_calls": 3,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "msft-net_income-2022",
+      "msft-net_income-2023"
+    ],
+    "sources": {
+      "sec-msft-0000950170-24-087843": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/",
+        "section": "XBRL financial data, 10-K filed 2024-07-30",
+        "accession": "0000950170-24-087843",
+        "form": "10-K",
+        "filed": "2024-07-30",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      },
+      "sec-msft-0000950170-25-100235": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+        "section": "XBRL financial data, 10-K filed 2025-07-30",
+        "accession": "0000950170-25-100235",
+        "form": "10-K",
+        "filed": "2025-07-30",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "ratio": "net_income_growth",
+      "company": "MSFT",
+      "fiscal_year": 2023,
+      "unit": "%",
+      "formula": "net_income FY2023 / net_income FY2022 - 1",
+      "status": "ok",
+      "value": -0.5182985509637361,
+      "observation_ids": [
+        "msft-net_income-2022",
+        "msft-net_income-2023"
+      ],
+      "observations": [
+        {
+          "id": "msft-net_income-2022",
+          "company": "MSFT",
+          "metric": "net_income",
+          "value": 72738000000,
+          "unit": "USD",
+          "fiscal_year": 2022,
+          "period_start": "2021-07-01",
+          "period_end": "2022-06-30",
+          "source_id": "sec-msft-0000950170-24-087843",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0000950170-24-087843",
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "restated": false
+        },
+        {
+          "id": "msft-net_income-2023",
+          "company": "MSFT",
+          "metric": "net_income",
+          "value": 72361000000,
+          "unit": "USD",
+          "fiscal_year": 2023,
+          "period_start": "2022-07-01",
+          "period_end": "2023-06-30",
+          "source_id": "sec-msft-0000950170-25-100235",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0000950170-25-100235",
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "restated": false
+        }
+      ],
+      "sources": {
+        "sec-msft-0000950170-24-087843": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/",
+          "section": "XBRL financial data, 10-K filed 2024-07-30",
+          "accession": "0000950170-24-087843",
+          "form": "10-K",
+          "filed": "2024-07-30",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        },
+        "sec-msft-0000950170-25-100235": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+          "section": "XBRL financial data, 10-K filed 2025-07-30",
+          "accession": "0000950170-25-100235",
+          "form": "10-K",
+          "filed": "2025-07-30",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "growth",
+      "measure": "net_income",
+      "claimed_value": "-0.52",
+      "claimed_unit": "%",
+      "verdict": "supported",
+      "verified_value": -0.5182985509637361,
+      "verified_unit": "%",
+      "tolerance": 0.005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": -0.5182985509637361,
+    "verified_unit": "%",
+    "observations": [
+      {
+        "id": "msft-net_income-2022",
+        "company": "MSFT",
+        "metric": "net_income",
+        "value": 72738000000,
+        "unit": "USD",
+        "fiscal_year": 2022,
+        "period_start": "2021-07-01",
+        "period_end": "2022-06-30",
+        "source_id": "sec-msft-0000950170-24-087843",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0000950170-24-087843",
+        "form": "10-K",
+        "filed": "2024-07-30",
+        "restated": false
+      },
+      {
+        "id": "msft-net_income-2023",
+        "company": "MSFT",
+        "metric": "net_income",
+        "value": 72361000000,
+        "unit": "USD",
+        "fiscal_year": 2023,
+        "period_start": "2022-07-01",
+        "period_end": "2023-06-30",
+        "source_id": "sec-msft-0000950170-25-100235",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0000950170-25-100235",
+        "form": "10-K",
+        "filed": "2025-07-30",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2023 net_income: verified -0.518299 %; claimed -0.52 %. The claim is supported at the stated rounding precision.",
+    "evidence_provenance": {
+      "sec-msft-0000950170-24-087843": "sec_company_facts",
+      "sec-msft-0000950170-25-100235": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's net income growth was -0.52% in FY2023 compared with FY2022."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Use calculate with operation='growth' to verify Microsoft's net income growth in FY2023 compared with FY2022."
+                },
+                "id": "call_13158813142071794452"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2649,
+          "candidatesTokenCount": 44,
+          "totalTokenCount": 2693,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2649
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.6967687079450116
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Use calculate with operation='growth' to verify Microsoft's net income growth in FY2023 compared with FY2022."
+      },
+      "output": {
+        "plan": "Use calculate with operation='growth' to verify Microsoft's net income growth in FY2023 compared with FY2022.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 2.7542002499103546e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's net income growth was -0.52% in FY2023 compared with FY2022."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Use calculate with operation='growth' to verify Microsoft's net income growth in FY2023 compared with FY2022."
+                },
+                "id": "call_13158813142071794452"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Use calculate with operation='growth' to verify Microsoft's net income growth in FY2023 compared with FY2022.",
+                  "recorded": true
+                },
+                "id": "call_13158813142071794452"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "%",
+                  "claimed_value": "-0.52",
+                  "company": "MSFT",
+                  "operation": "growth",
+                  "year": 2023,
+                  "measure": "net_income"
+                },
+                "id": "call_17267266971558290929"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2739,
+          "candidatesTokenCount": 54,
+          "totalTokenCount": 2793,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2739
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1204559589968994
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "unit": "%",
+        "claimed_value": "-0.52",
+        "company": "MSFT",
+        "operation": "growth",
+        "year": 2023,
+        "measure": "net_income"
+      },
+      "output": {
+        "ratio": "net_income_growth",
+        "company": "MSFT",
+        "fiscal_year": 2023,
+        "unit": "%",
+        "formula": "net_income FY2023 / net_income FY2022 - 1",
+        "status": "ok",
+        "value": -0.5182985509637361,
+        "observation_ids": [
+          "msft-net_income-2022",
+          "msft-net_income-2023"
+        ],
+        "observations": [
+          {
+            "id": "msft-net_income-2022",
+            "company": "MSFT",
+            "metric": "net_income",
+            "value": 72738000000,
+            "unit": "USD",
+            "fiscal_year": 2022,
+            "period_start": "2021-07-01",
+            "period_end": "2022-06-30",
+            "source_id": "sec-msft-0000950170-24-087843",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000950170-24-087843",
+            "form": "10-K",
+            "filed": "2024-07-30",
+            "restated": false
+          },
+          {
+            "id": "msft-net_income-2023",
+            "company": "MSFT",
+            "metric": "net_income",
+            "value": 72361000000,
+            "unit": "USD",
+            "fiscal_year": 2023,
+            "period_start": "2022-07-01",
+            "period_end": "2023-06-30",
+            "source_id": "sec-msft-0000950170-25-100235",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "restated": false
+          }
+        ],
+        "sources": {
+          "sec-msft-0000950170-24-087843": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/",
+            "section": "XBRL financial data, 10-K filed 2024-07-30",
+            "accession": "0000950170-24-087843",
+            "form": "10-K",
+            "filed": "2024-07-30",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          },
+          "sec-msft-0000950170-25-100235": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+            "section": "XBRL financial data, 10-K filed 2025-07-30",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "growth",
+        "measure": "net_income",
+        "claimed_value": "-0.52",
+        "claimed_unit": "%",
+        "verdict": "supported",
+        "verified_value": -0.5182985509637361,
+        "verified_unit": "%",
+        "tolerance": 0.005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0013740831054747105
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's net income growth was -0.52% in FY2023 compared with FY2022."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Use calculate with operation='growth' to verify Microsoft's net income growth in FY2023 compared with FY2022."
+                },
+                "id": "call_13158813142071794452"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Use calculate with operation='growth' to verify Microsoft's net income growth in FY2023 compared with FY2022.",
+                  "recorded": true
+                },
+                "id": "call_13158813142071794452"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "%",
+                  "claimed_value": "-0.52",
+                  "company": "MSFT",
+                  "operation": "growth",
+                  "year": 2023,
+                  "measure": "net_income"
+                },
+                "id": "call_17267266971558290929"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "ratio": "net_income_growth",
+                  "company": "MSFT",
+                  "fiscal_year": 2023,
+                  "unit": "%",
+                  "formula": "net_income FY2023 / net_income FY2022 - 1",
+                  "status": "ok",
+                  "value": -0.5182985509637361,
+                  "observation_ids": [
+                    "msft-net_income-2022",
+                    "msft-net_income-2023"
+                  ],
+                  "observations": [
+                    {
+                      "id": "msft-net_income-2022",
+                      "company": "MSFT",
+                      "metric": "net_income",
+                      "value": 72738000000,
+                      "unit": "USD",
+                      "fiscal_year": 2022,
+                      "period_start": "2021-07-01",
+                      "period_end": "2022-06-30",
+                      "source_id": "sec-msft-0000950170-24-087843",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0000950170-24-087843",
+                      "form": "10-K",
+                      "filed": "2024-07-30",
+                      "restated": false
+                    },
+                    {
+                      "id": "msft-net_income-2023",
+                      "company": "MSFT",
+                      "metric": "net_income",
+                      "value": 72361000000,
+                      "unit": "USD",
+                      "fiscal_year": 2023,
+                      "period_start": "2022-07-01",
+                      "period_end": "2023-06-30",
+                      "source_id": "sec-msft-0000950170-25-100235",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0000950170-25-100235",
+                      "form": "10-K",
+                      "filed": "2025-07-30",
+                      "restated": false
+                    }
+                  ],
+                  "sources": {
+                    "sec-msft-0000950170-24-087843": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/",
+                      "section": "XBRL financial data, 10-K filed 2024-07-30",
+                      "accession": "0000950170-24-087843",
+                      "form": "10-K",
+                      "filed": "2024-07-30",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    },
+                    "sec-msft-0000950170-25-100235": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+                      "section": "XBRL financial data, 10-K filed 2025-07-30",
+                      "accession": "0000950170-25-100235",
+                      "form": "10-K",
+                      "filed": "2025-07-30",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "growth",
+                  "measure": "net_income",
+                  "claimed_value": "-0.52",
+                  "claimed_unit": "%",
+                  "verdict": "supported",
+                  "verified_value": -0.5182985509637361,
+                  "verified_unit": "%",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_17267266971558290929"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "evidence_ids": [
+                    "msft-net_income-2022",
+                    "msft-net_income-2023"
+                  ],
+                  "verdict": "supported",
+                  "calc_id": "calc-1",
+                  "explanation": "Microsoft's net income for FY2022 was $72,738 million and for FY2023 was $72,361 million, yielding a growth rate of approximately -0.52% (-0.518%), which supports the claim."
+                },
+                "id": "call_9575161621092779455"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3956,
+          "candidatesTokenCount": 126,
+          "totalTokenCount": 4082,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3956
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.077220166916959
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "evidence_ids": [
+          "msft-net_income-2022",
+          "msft-net_income-2023"
+        ],
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "explanation": "Microsoft's net income for FY2022 was $72,738 million and for FY2023 was $72,361 million, yielding a growth rate of approximately -0.52% (-0.518%), which supports the claim."
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "msft-net_income-2022",
+          "msft-net_income-2023"
+        ],
+        "sources": {
+          "sec-msft-0000950170-24-087843": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/",
+            "section": "XBRL financial data, 10-K filed 2024-07-30",
+            "accession": "0000950170-24-087843",
+            "form": "10-K",
+            "filed": "2024-07-30",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          },
+          "sec-msft-0000950170-25-100235": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+            "section": "XBRL financial data, 10-K filed 2025-07-30",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "ratio": "net_income_growth",
+          "company": "MSFT",
+          "fiscal_year": 2023,
+          "unit": "%",
+          "formula": "net_income FY2023 / net_income FY2022 - 1",
+          "status": "ok",
+          "value": -0.5182985509637361,
+          "observation_ids": [
+            "msft-net_income-2022",
+            "msft-net_income-2023"
+          ],
+          "observations": [
+            {
+              "id": "msft-net_income-2022",
+              "company": "MSFT",
+              "metric": "net_income",
+              "value": 72738000000,
+              "unit": "USD",
+              "fiscal_year": 2022,
+              "period_start": "2021-07-01",
+              "period_end": "2022-06-30",
+              "source_id": "sec-msft-0000950170-24-087843",
+              "period_type": "duration",
+              "tag": "NetIncomeLoss",
+              "accession": "0000950170-24-087843",
+              "form": "10-K",
+              "filed": "2024-07-30",
+              "restated": false
+            },
+            {
+              "id": "msft-net_income-2023",
+              "company": "MSFT",
+              "metric": "net_income",
+              "value": 72361000000,
+              "unit": "USD",
+              "fiscal_year": 2023,
+              "period_start": "2022-07-01",
+              "period_end": "2023-06-30",
+              "source_id": "sec-msft-0000950170-25-100235",
+              "period_type": "duration",
+              "tag": "NetIncomeLoss",
+              "accession": "0000950170-25-100235",
+              "form": "10-K",
+              "filed": "2025-07-30",
+              "restated": false
+            }
+          ],
+          "sources": {
+            "sec-msft-0000950170-24-087843": {
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/",
+              "section": "XBRL financial data, 10-K filed 2024-07-30",
+              "accession": "0000950170-24-087843",
+              "form": "10-K",
+              "filed": "2024-07-30",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+              "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            },
+            "sec-msft-0000950170-25-100235": {
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/",
+              "section": "XBRL financial data, 10-K filed 2025-07-30",
+              "accession": "0000950170-25-100235",
+              "form": "10-K",
+              "filed": "2025-07-30",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+              "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "growth",
+          "measure": "net_income",
+          "claimed_value": "-0.52",
+          "claimed_unit": "%",
+          "verdict": "supported",
+          "verified_value": -0.5182985509637361,
+          "verified_unit": "%",
+          "tolerance": 0.005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": -0.5182985509637361,
+        "verified_unit": "%",
+        "observations": [
+          {
+            "id": "msft-net_income-2022",
+            "company": "MSFT",
+            "metric": "net_income",
+            "value": 72738000000,
+            "unit": "USD",
+            "fiscal_year": 2022,
+            "period_start": "2021-07-01",
+            "period_end": "2022-06-30",
+            "source_id": "sec-msft-0000950170-24-087843",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000950170-24-087843",
+            "form": "10-K",
+            "filed": "2024-07-30",
+            "restated": false
+          },
+          {
+            "id": "msft-net_income-2023",
+            "company": "MSFT",
+            "metric": "net_income",
+            "value": 72361000000,
+            "unit": "USD",
+            "fiscal_year": 2023,
+            "period_start": "2022-07-01",
+            "period_end": "2023-06-30",
+            "source_id": "sec-msft-0000950170-25-100235",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000950170-25-100235",
+            "form": "10-K",
+            "filed": "2025-07-30",
+            "restated": false
+          }
+        ],
+        "explanation": "MSFT FY2023 net_income: verified -0.518299 %; claimed -0.52 %. The claim is supported at the stated rounding precision.",
+        "evidence_provenance": {
+          "sec-msft-0000950170-24-087843": "sec_company_facts",
+          "sec-msft-0000950170-25-100235": "sec_company_facts"
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 0.0001570410095155239
+    }
+  ],
+  "original_trace_sha256": "9fd11b802bdf6da01eeca162581bfd673557cc2237b72088ea9552e3ef1a49e6"
+}

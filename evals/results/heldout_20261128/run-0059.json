@@ -1,0 +1,670 @@
+{
+  "case": {
+    "id": "final-015",
+    "claim": "Apple's net income growth was 7.19% in FY2023 compared with FY2022.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "AAPL",
+      "fiscal_year": 2023,
+      "verified_value": -2.8135426790777833,
+      "verified_unit": "%",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-aapl-0000320193-24-000123",
+        "sec-aapl-0000320193-25-000079"
+      ]
+    },
+    "category": "growth",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-015",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 2.315743917017244,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 3282,
+      "output_tokens": 193,
+      "total_tokens": 3475,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "contradicted",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "aapl-net_income-2022",
+      "aapl-net_income-2023"
+    ],
+    "sources": {
+      "sec-aapl-0000320193-24-000123": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/",
+        "section": "XBRL financial data, 10-K filed 2024-11-01",
+        "accession": "0000320193-24-000123",
+        "form": "10-K",
+        "filed": "2024-11-01",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      },
+      "sec-aapl-0000320193-25-000079": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+        "section": "XBRL financial data, 10-K filed 2025-10-31",
+        "accession": "0000320193-25-000079",
+        "form": "10-K",
+        "filed": "2025-10-31",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "ratio": "net_income_growth",
+      "company": "AAPL",
+      "fiscal_year": 2023,
+      "unit": "%",
+      "formula": "net_income FY2023 / net_income FY2022 - 1",
+      "status": "ok",
+      "value": -2.813542679077785,
+      "observation_ids": [
+        "aapl-net_income-2022",
+        "aapl-net_income-2023"
+      ],
+      "observations": [
+        {
+          "id": "aapl-net_income-2022",
+          "company": "AAPL",
+          "metric": "net_income",
+          "value": 99803000000,
+          "unit": "USD",
+          "fiscal_year": 2022,
+          "period_start": "2021-09-26",
+          "period_end": "2022-09-24",
+          "source_id": "sec-aapl-0000320193-24-000123",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0000320193-24-000123",
+          "form": "10-K",
+          "filed": "2024-11-01",
+          "restated": false
+        },
+        {
+          "id": "aapl-net_income-2023",
+          "company": "AAPL",
+          "metric": "net_income",
+          "value": 96995000000,
+          "unit": "USD",
+          "fiscal_year": 2023,
+          "period_start": "2022-09-25",
+          "period_end": "2023-09-30",
+          "source_id": "sec-aapl-0000320193-25-000079",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0000320193-25-000079",
+          "form": "10-K",
+          "filed": "2025-10-31",
+          "restated": false
+        }
+      ],
+      "sources": {
+        "sec-aapl-0000320193-24-000123": {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/",
+          "section": "XBRL financial data, 10-K filed 2024-11-01",
+          "accession": "0000320193-24-000123",
+          "form": "10-K",
+          "filed": "2024-11-01",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        },
+        "sec-aapl-0000320193-25-000079": {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+          "section": "XBRL financial data, 10-K filed 2025-10-31",
+          "accession": "0000320193-25-000079",
+          "form": "10-K",
+          "filed": "2025-10-31",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "growth",
+      "measure": "net_income",
+      "claimed_value": "7.19",
+      "claimed_unit": "%",
+      "verdict": "contradicted",
+      "verified_value": -2.813542679077785,
+      "verified_unit": "%",
+      "tolerance": 0.005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": -2.813542679077785,
+    "verified_unit": "%",
+    "observations": [
+      {
+        "id": "aapl-net_income-2022",
+        "company": "AAPL",
+        "metric": "net_income",
+        "value": 99803000000,
+        "unit": "USD",
+        "fiscal_year": 2022,
+        "period_start": "2021-09-26",
+        "period_end": "2022-09-24",
+        "source_id": "sec-aapl-0000320193-24-000123",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0000320193-24-000123",
+        "form": "10-K",
+        "filed": "2024-11-01",
+        "restated": false
+      },
+      {
+        "id": "aapl-net_income-2023",
+        "company": "AAPL",
+        "metric": "net_income",
+        "value": 96995000000,
+        "unit": "USD",
+        "fiscal_year": 2023,
+        "period_start": "2022-09-25",
+        "period_end": "2023-09-30",
+        "source_id": "sec-aapl-0000320193-25-000079",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0000320193-25-000079",
+        "form": "10-K",
+        "filed": "2025-10-31",
+        "restated": false
+      }
+    ],
+    "explanation": "AAPL FY2023 net_income: verified -2.81354 %; claimed 7.19 %. The claim is contradicted at the stated rounding precision."
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's net income growth was 7.19% in FY2023 compared with FY2022."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "7.19",
+                  "measure": "net_income",
+                  "year": 2023,
+                  "unit": "%",
+                  "operation": "growth",
+                  "company": "AAPL"
+                },
+                "id": "call_5256993866465999341"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1856,
+          "candidatesTokenCount": 52,
+          "totalTokenCount": 1908,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1856
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.168709957972169
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "7.19",
+        "measure": "net_income",
+        "year": 2023,
+        "unit": "%",
+        "operation": "growth",
+        "company": "AAPL"
+      },
+      "output": {
+        "ratio": "net_income_growth",
+        "company": "AAPL",
+        "fiscal_year": 2023,
+        "unit": "%",
+        "formula": "net_income FY2023 / net_income FY2022 - 1",
+        "status": "ok",
+        "value": -2.813542679077785,
+        "observation_ids": [
+          "aapl-net_income-2022",
+          "aapl-net_income-2023"
+        ],
+        "observations": [
+          {
+            "id": "aapl-net_income-2022",
+            "company": "AAPL",
+            "metric": "net_income",
+            "value": 99803000000,
+            "unit": "USD",
+            "fiscal_year": 2022,
+            "period_start": "2021-09-26",
+            "period_end": "2022-09-24",
+            "source_id": "sec-aapl-0000320193-24-000123",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000320193-24-000123",
+            "form": "10-K",
+            "filed": "2024-11-01",
+            "restated": false
+          },
+          {
+            "id": "aapl-net_income-2023",
+            "company": "AAPL",
+            "metric": "net_income",
+            "value": 96995000000,
+            "unit": "USD",
+            "fiscal_year": 2023,
+            "period_start": "2022-09-25",
+            "period_end": "2023-09-30",
+            "source_id": "sec-aapl-0000320193-25-000079",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000320193-25-000079",
+            "form": "10-K",
+            "filed": "2025-10-31",
+            "restated": false
+          }
+        ],
+        "sources": {
+          "sec-aapl-0000320193-24-000123": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/",
+            "section": "XBRL financial data, 10-K filed 2024-11-01",
+            "accession": "0000320193-24-000123",
+            "form": "10-K",
+            "filed": "2024-11-01",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          },
+          "sec-aapl-0000320193-25-000079": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+            "section": "XBRL financial data, 10-K filed 2025-10-31",
+            "accession": "0000320193-25-000079",
+            "form": "10-K",
+            "filed": "2025-10-31",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "growth",
+        "measure": "net_income",
+        "claimed_value": "7.19",
+        "claimed_unit": "%",
+        "verdict": "contradicted",
+        "verified_value": -2.813542679077785,
+        "verified_unit": "%",
+        "tolerance": 0.005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0015768330777063966
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's net income growth was 7.19% in FY2023 compared with FY2022."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "7.19",
+                  "measure": "net_income",
+                  "year": 2023,
+                  "unit": "%",
+                  "operation": "growth",
+                  "company": "AAPL"
+                },
+                "id": "call_5256993866465999341"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "ratio": "net_income_growth",
+                  "company": "AAPL",
+                  "fiscal_year": 2023,
+                  "unit": "%",
+                  "formula": "net_income FY2023 / net_income FY2022 - 1",
+                  "status": "ok",
+                  "value": -2.813542679077785,
+                  "observation_ids": [
+                    "aapl-net_income-2022",
+                    "aapl-net_income-2023"
+                  ],
+                  "observations": [
+                    {
+                      "id": "aapl-net_income-2022",
+                      "company": "AAPL",
+                      "metric": "net_income",
+                      "value": 99803000000,
+                      "unit": "USD",
+                      "fiscal_year": 2022,
+                      "period_start": "2021-09-26",
+                      "period_end": "2022-09-24",
+                      "source_id": "sec-aapl-0000320193-24-000123",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0000320193-24-000123",
+                      "form": "10-K",
+                      "filed": "2024-11-01",
+                      "restated": false
+                    },
+                    {
+                      "id": "aapl-net_income-2023",
+                      "company": "AAPL",
+                      "metric": "net_income",
+                      "value": 96995000000,
+                      "unit": "USD",
+                      "fiscal_year": 2023,
+                      "period_start": "2022-09-25",
+                      "period_end": "2023-09-30",
+                      "source_id": "sec-aapl-0000320193-25-000079",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0000320193-25-000079",
+                      "form": "10-K",
+                      "filed": "2025-10-31",
+                      "restated": false
+                    }
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-24-000123": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/",
+                      "section": "XBRL financial data, 10-K filed 2024-11-01",
+                      "accession": "0000320193-24-000123",
+                      "form": "10-K",
+                      "filed": "2024-11-01",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    },
+                    "sec-aapl-0000320193-25-000079": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+                      "section": "XBRL financial data, 10-K filed 2025-10-31",
+                      "accession": "0000320193-25-000079",
+                      "form": "10-K",
+                      "filed": "2025-10-31",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "growth",
+                  "measure": "net_income",
+                  "claimed_value": "7.19",
+                  "claimed_unit": "%",
+                  "verdict": "contradicted",
+                  "verified_value": -2.813542679077785,
+                  "verified_unit": "%",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_5256993866465999341"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "Apple's net income in FY2022 was $99,803,000,000 and in FY2023 was $96,995,000,000. This represents a growth rate of approximately -2.81%, which contradicts the claim of 7.19%.",
+                  "verdict": "contradicted",
+                  "evidence_ids": [
+                    "aapl-net_income-2022",
+                    "aapl-net_income-2023"
+                  ],
+                  "calc_id": "calc-1"
+                },
+                "id": "call_13065055944555644353"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1426,
+          "candidatesTokenCount": 141,
+          "totalTokenCount": 1567,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1426
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1451660000020638
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "explanation": "Apple's net income in FY2022 was $99,803,000,000 and in FY2023 was $96,995,000,000. This represents a growth rate of approximately -2.81%, which contradicts the claim of 7.19%.",
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "aapl-net_income-2022",
+          "aapl-net_income-2023"
+        ],
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "verdict": "contradicted",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "aapl-net_income-2022",
+          "aapl-net_income-2023"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-24-000123": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/",
+            "section": "XBRL financial data, 10-K filed 2024-11-01",
+            "accession": "0000320193-24-000123",
+            "form": "10-K",
+            "filed": "2024-11-01",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          },
+          "sec-aapl-0000320193-25-000079": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+            "section": "XBRL financial data, 10-K filed 2025-10-31",
+            "accession": "0000320193-25-000079",
+            "form": "10-K",
+            "filed": "2025-10-31",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "ratio": "net_income_growth",
+          "company": "AAPL",
+          "fiscal_year": 2023,
+          "unit": "%",
+          "formula": "net_income FY2023 / net_income FY2022 - 1",
+          "status": "ok",
+          "value": -2.813542679077785,
+          "observation_ids": [
+            "aapl-net_income-2022",
+            "aapl-net_income-2023"
+          ],
+          "observations": [
+            {
+              "id": "aapl-net_income-2022",
+              "company": "AAPL",
+              "metric": "net_income",
+              "value": 99803000000,
+              "unit": "USD",
+              "fiscal_year": 2022,
+              "period_start": "2021-09-26",
+              "period_end": "2022-09-24",
+              "source_id": "sec-aapl-0000320193-24-000123",
+              "period_type": "duration",
+              "tag": "NetIncomeLoss",
+              "accession": "0000320193-24-000123",
+              "form": "10-K",
+              "filed": "2024-11-01",
+              "restated": false
+            },
+            {
+              "id": "aapl-net_income-2023",
+              "company": "AAPL",
+              "metric": "net_income",
+              "value": 96995000000,
+              "unit": "USD",
+              "fiscal_year": 2023,
+              "period_start": "2022-09-25",
+              "period_end": "2023-09-30",
+              "source_id": "sec-aapl-0000320193-25-000079",
+              "period_type": "duration",
+              "tag": "NetIncomeLoss",
+              "accession": "0000320193-25-000079",
+              "form": "10-K",
+              "filed": "2025-10-31",
+              "restated": false
+            }
+          ],
+          "sources": {
+            "sec-aapl-0000320193-24-000123": {
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/",
+              "section": "XBRL financial data, 10-K filed 2024-11-01",
+              "accession": "0000320193-24-000123",
+              "form": "10-K",
+              "filed": "2024-11-01",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            },
+            "sec-aapl-0000320193-25-000079": {
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/",
+              "section": "XBRL financial data, 10-K filed 2025-10-31",
+              "accession": "0000320193-25-000079",
+              "form": "10-K",
+              "filed": "2025-10-31",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "growth",
+          "measure": "net_income",
+          "claimed_value": "7.19",
+          "claimed_unit": "%",
+          "verdict": "contradicted",
+          "verified_value": -2.813542679077785,
+          "verified_unit": "%",
+          "tolerance": 0.005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": -2.813542679077785,
+        "verified_unit": "%",
+        "observations": [
+          {
+            "id": "aapl-net_income-2022",
+            "company": "AAPL",
+            "metric": "net_income",
+            "value": 99803000000,
+            "unit": "USD",
+            "fiscal_year": 2022,
+            "period_start": "2021-09-26",
+            "period_end": "2022-09-24",
+            "source_id": "sec-aapl-0000320193-24-000123",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000320193-24-000123",
+            "form": "10-K",
+            "filed": "2024-11-01",
+            "restated": false
+          },
+          {
+            "id": "aapl-net_income-2023",
+            "company": "AAPL",
+            "metric": "net_income",
+            "value": 96995000000,
+            "unit": "USD",
+            "fiscal_year": 2023,
+            "period_start": "2022-09-25",
+            "period_end": "2023-09-30",
+            "source_id": "sec-aapl-0000320193-25-000079",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000320193-25-000079",
+            "form": "10-K",
+            "filed": "2025-10-31",
+            "restated": false
+          }
+        ],
+        "explanation": "AAPL FY2023 net_income: verified -2.81354 %; claimed 7.19 %. The claim is contradicted at the stated rounding precision."
+      },
+      "status": "ok",
+      "latency_seconds": 8.862500544637442e-05
+    }
+  ],
+  "original_trace_sha256": "425fcea80413a4c01cf82a1aea9fbfd52221514155f3fcef432ad24e2a9017c4"
+}

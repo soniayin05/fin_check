@@ -1,0 +1,499 @@
+{
+  "case": {
+    "id": "final-009",
+    "claim": "Alphabet's total assets were $595.281B in FY2025.",
+    "expected": {
+      "verdict": "supported",
+      "company": "GOOGL",
+      "fiscal_year": 2025,
+      "verified_value": 595.281,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-googl-0001652044-26-000018"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-009",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 2.1624875409761444,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 2792,
+      "output_tokens": 191,
+      "total_tokens": 2983,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-googl-0001652044-26-000018"
+    ],
+    "sources": {
+      "sec-googl-0001652044-26-000018": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+        "section": "XBRL financial data, 10-K filed 2026-02-05",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+        "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "GOOGL",
+      "fiscal_year": 2025,
+      "metric": "total_assets",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 595281000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "googl-total_assets-2025",
+          "company": "GOOGL",
+          "metric": "total_assets",
+          "value": 595281000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2025-12-31",
+          "period_end": "2025-12-31",
+          "source_id": "sec-googl-0001652044-26-000018",
+          "period_type": "instant",
+          "tag": "Assets",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "googl-total_assets-2025"
+      ],
+      "sources": {
+        "sec-googl-0001652044-26-000018": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+          "section": "XBRL financial data, 10-K filed 2026-02-05",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+          "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "total_assets",
+      "claimed_value": "595.281",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 595.281,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 595.281,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "googl-total_assets-2025",
+        "company": "GOOGL",
+        "metric": "total_assets",
+        "value": 595281000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2025-12-31",
+        "period_end": "2025-12-31",
+        "source_id": "sec-googl-0001652044-26-000018",
+        "period_type": "instant",
+        "tag": "Assets",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "restated": false
+      }
+    ],
+    "explanation": "GOOGL FY2025 total_assets: verified 595.281 USD_billions; claimed 595.281 USD_billions. The claim is supported at the stated rounding precision."
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's total assets were $595.281B in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "595.281",
+                  "operation": "fact",
+                  "unit": "USD_billions",
+                  "company": "GOOGL",
+                  "year": 2025,
+                  "measure": "total_assets"
+                },
+                "id": "call_3960062261447302474"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1851,
+          "candidatesTokenCount": 60,
+          "totalTokenCount": 1911,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1851
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.004953125026077
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "595.281",
+        "operation": "fact",
+        "unit": "USD_billions",
+        "company": "GOOGL",
+        "year": 2025,
+        "measure": "total_assets"
+      },
+      "output": {
+        "company": "GOOGL",
+        "fiscal_year": 2025,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 595281000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "googl-total_assets-2025",
+            "company": "GOOGL",
+            "metric": "total_assets",
+            "value": 595281000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-12-31",
+            "period_end": "2025-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "googl-total_assets-2025"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "total_assets",
+        "claimed_value": "595.281",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 595.281,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0010085419053211808
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's total assets were $595.281B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "595.281",
+                  "operation": "fact",
+                  "unit": "USD_billions",
+                  "company": "GOOGL",
+                  "year": 2025,
+                  "measure": "total_assets"
+                },
+                "id": "call_3960062261447302474"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "GOOGL",
+                  "fiscal_year": 2025,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 595281000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "googl-total_assets-2025",
+                      "company": "GOOGL",
+                      "metric": "total_assets",
+                      "value": 595281000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-12-31",
+                      "period_end": "2025-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "googl-total_assets-2025"
+                  ],
+                  "sources": {
+                    "sec-googl-0001652044-26-000018": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "total_assets",
+                  "claimed_value": "595.281",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 595.281,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_3960062261447302474"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "calc_id": "calc-1",
+                  "explanation": "Alphabet's total assets in FY2025 were $595.281 billion (595,281,000,000 USD), as reported in the FY2025 Form 10-K filed on February 5, 2026.",
+                  "evidence_ids": [
+                    "sec-googl-0001652044-26-000018"
+                  ],
+                  "verdict": "supported"
+                },
+                "id": "call_5013395885479584769"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 941,
+          "candidatesTokenCount": 131,
+          "totalTokenCount": 1072,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 941
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1563179589575157
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "calc_id": "calc-1",
+        "explanation": "Alphabet's total assets in FY2025 were $595.281 billion (595,281,000,000 USD), as reported in the FY2025 Form 10-K filed on February 5, 2026.",
+        "evidence_ids": [
+          "sec-googl-0001652044-26-000018"
+        ],
+        "verdict": "supported"
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-googl-0001652044-26-000018"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "GOOGL",
+          "fiscal_year": 2025,
+          "metric": "total_assets",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 595281000000,
+          "unit": "USD",
+          "observations": [
+            {
+              "id": "googl-total_assets-2025",
+              "company": "GOOGL",
+              "metric": "total_assets",
+              "value": 595281000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2025-12-31",
+              "period_end": "2025-12-31",
+              "source_id": "sec-googl-0001652044-26-000018",
+              "period_type": "instant",
+              "tag": "Assets",
+              "accession": "0001652044-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-05",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "googl-total_assets-2025"
+          ],
+          "sources": {
+            "sec-googl-0001652044-26-000018": {
+              "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+              "section": "XBRL financial data, 10-K filed 2026-02-05",
+              "accession": "0001652044-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-05",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+              "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "total_assets",
+          "claimed_value": "595.281",
+          "claimed_unit": "USD_billions",
+          "verdict": "supported",
+          "verified_value": 595.281,
+          "verified_unit": "USD_billions",
+          "tolerance": 0.0005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 595.281,
+        "verified_unit": "USD_billions",
+        "observations": [
+          {
+            "id": "googl-total_assets-2025",
+            "company": "GOOGL",
+            "metric": "total_assets",
+            "value": 595281000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-12-31",
+            "period_end": "2025-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "explanation": "GOOGL FY2025 total_assets: verified 595.281 USD_billions; claimed 595.281 USD_billions. The claim is supported at the stated rounding precision."
+      },
+      "status": "ok",
+      "latency_seconds": 7.412501145154238e-05
+    }
+  ],
+  "original_trace_sha256": "c511ecc973934233b12bd4bf34ed57c13980dd438ebf933f080ebb3bed9267a1"
+}

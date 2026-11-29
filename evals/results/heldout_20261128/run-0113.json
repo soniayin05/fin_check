@@ -1,0 +1,281 @@
+{
+  "case": {
+    "id": "final-029",
+    "claim": "Apple's diluted EPS was $10.00 in FY2031.",
+    "expected": {
+      "verdict": "insufficient_evidence",
+      "company": "AAPL",
+      "fiscal_year": 2031
+    },
+    "category": "missing_coverage",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-029",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 1.9257099999813363,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 2265,
+      "output_tokens": 118,
+      "total_tokens": 2383,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "insufficient_evidence",
+    "calc_id": "calc-1",
+    "evidence_ids": [],
+    "sources": {},
+    "calculation": {
+      "company": "AAPL",
+      "fiscal_year": 2031,
+      "metric": "eps_diluted",
+      "formula": "reported observation",
+      "status": "insufficient_evidence",
+      "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+      "sources": {},
+      "observations": [],
+      "operation": "fact",
+      "measure": "eps_diluted",
+      "claimed_value": "10.00",
+      "claimed_unit": "USD/shares",
+      "verdict": "insufficient_evidence",
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "explanation": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+    "checked_scope": {
+      "company": "AAPL",
+      "fiscal_year": 2031
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's diluted EPS was $10.00 in FY2031."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "year": 2031,
+                  "measure": "eps_diluted",
+                  "company": "AAPL",
+                  "unit": "USD/shares",
+                  "claimed_value": "10.00",
+                  "operation": "fact"
+                },
+                "id": "call_614335659440607113"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1848,
+          "candidatesTokenCount": 56,
+          "totalTokenCount": 1904,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1848
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.6929878330556676
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "year": 2031,
+        "measure": "eps_diluted",
+        "company": "AAPL",
+        "unit": "USD/shares",
+        "claimed_value": "10.00",
+        "operation": "fact"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2031,
+        "metric": "eps_diluted",
+        "formula": "reported observation",
+        "status": "insufficient_evidence",
+        "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+        "sources": {},
+        "observations": [],
+        "operation": "fact",
+        "measure": "eps_diluted",
+        "claimed_value": "10.00",
+        "claimed_unit": "USD/shares",
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.001138709019869566
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's diluted EPS was $10.00 in FY2031."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "year": 2031,
+                  "measure": "eps_diluted",
+                  "company": "AAPL",
+                  "unit": "USD/shares",
+                  "claimed_value": "10.00",
+                  "operation": "fact"
+                },
+                "id": "call_614335659440607113"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2031,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+                  "sources": {},
+                  "observations": [],
+                  "operation": "fact",
+                  "measure": "eps_diluted",
+                  "claimed_value": "10.00",
+                  "claimed_unit": "USD/shares",
+                  "verdict": "insufficient_evidence",
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_614335659440607113"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "evidence_ids": [],
+                  "verdict": "insufficient_evidence",
+                  "calc_id": "calc-1",
+                  "explanation": "There is no evidence or financial data available for Apple's diluted EPS in FY2031."
+                },
+                "id": "call_13568988461366314111"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 417,
+          "candidatesTokenCount": 62,
+          "totalTokenCount": 479,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 417
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.2313453339738771
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "evidence_ids": [],
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1",
+        "explanation": "There is no evidence or financial data available for Apple's diluted EPS in FY2031."
+      },
+      "output": {
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1",
+        "evidence_ids": [],
+        "sources": {},
+        "calculation": {
+          "company": "AAPL",
+          "fiscal_year": 2031,
+          "metric": "eps_diluted",
+          "formula": "reported observation",
+          "status": "insufficient_evidence",
+          "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+          "sources": {},
+          "observations": [],
+          "operation": "fact",
+          "measure": "eps_diluted",
+          "claimed_value": "10.00",
+          "claimed_unit": "USD/shares",
+          "verdict": "insufficient_evidence",
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "explanation": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+        "checked_scope": {
+          "company": "AAPL",
+          "fiscal_year": 2031
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 3.4374999813735485e-05
+    }
+  ],
+  "original_trace_sha256": "bd755306632fd2556aa9e5489b4e453db2467b12137a5b818d00ddb36470d5b4"
+}

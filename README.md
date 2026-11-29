@@ -166,3 +166,26 @@ The adapter follows Google's [generateContent API](https://ai.google.dev/api/gen
 ## Final rubric evaluation
 
 See [RUBRIC_EXECUTION.md](docs/RUBRIC_EXECUTION.md) for scope guards, serial/batched review comparison, complete per-case exports, author manual grading, frozen held-out requirements and submission evidence. `export-eval` creates blank manual grading fields; no AI score is relabeled human.
+
+## Recorded final evaluation and architecture
+
+The frozen 30-case comparison (160 attempts including repeats) and complete
+per-case evidence are in [final evaluation notes](docs/FINAL_EVALUATION_2026-11-28.md)
+and [evals/results/heldout_20261128](evals/results/heldout_20261128).
+See [architecture](docs/ARCHITECTURE.md) for the PDF/claim/tool/reviewer flow.
+These notes distinguish programmatic scores from pending manual F1 grades.
+
+One command to run a live development evaluation with the same four modes:
+
+```bash
+python3 -m fincheck compare-systems --systems baseline,agent,multi,multi_serial --method embedding
+```
+
+Reproduce the original final schedule only with the committed freeze, held-out
+cases/manifest, repeat IDs and --split heldout as documented in RUBRIC_EXECUTION.md.
+Do not rerun or tune on final outcomes to replace the reported primary results.
+Offline evidence analysis needs no API calls:
+
+```bash
+python3 scripts/analyze_export.py evals/results/heldout_20261128
+```

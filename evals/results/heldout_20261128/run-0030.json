@@ -1,0 +1,499 @@
+{
+  "case": {
+    "id": "final-008",
+    "claim": "Apple's diluted EPS was $7.46 in FY2025.",
+    "expected": {
+      "verdict": "supported",
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "verified_value": 7.46,
+      "verified_unit": "USD/shares",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-aapl-0000320193-26-000026"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-008",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 2.1662480829982087,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 2755,
+      "output_tokens": 150,
+      "total_tokens": 2905,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-aapl-0000320193-26-000026"
+    ],
+    "sources": {
+      "sec-aapl-0000320193-26-000026": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+        "section": "XBRL financial data, 10-K filed 2026-11-03",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "metric": "eps_diluted",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 7.46,
+      "unit": "USD/shares",
+      "observations": [
+        {
+          "id": "aapl-eps_diluted-2025",
+          "company": "AAPL",
+          "metric": "eps_diluted",
+          "value": 7.46,
+          "unit": "USD/shares",
+          "fiscal_year": 2025,
+          "period_start": "2024-09-29",
+          "period_end": "2025-09-27",
+          "source_id": "sec-aapl-0000320193-26-000026",
+          "period_type": "duration",
+          "tag": "EarningsPerShareDiluted",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "aapl-eps_diluted-2025"
+      ],
+      "sources": {
+        "sec-aapl-0000320193-26-000026": {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+          "section": "XBRL financial data, 10-K filed 2026-11-03",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "eps_diluted",
+      "claimed_value": "7.46",
+      "claimed_unit": "USD/shares",
+      "verdict": "supported",
+      "verified_value": 7.46,
+      "verified_unit": "USD/shares",
+      "tolerance": 0.005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 7.46,
+    "verified_unit": "USD/shares",
+    "observations": [
+      {
+        "id": "aapl-eps_diluted-2025",
+        "company": "AAPL",
+        "metric": "eps_diluted",
+        "value": 7.46,
+        "unit": "USD/shares",
+        "fiscal_year": 2025,
+        "period_start": "2024-09-29",
+        "period_end": "2025-09-27",
+        "source_id": "sec-aapl-0000320193-26-000026",
+        "period_type": "duration",
+        "tag": "EarningsPerShareDiluted",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "restated": false
+      }
+    ],
+    "explanation": "AAPL FY2025 eps_diluted: verified 7.46 USD/shares; claimed 7.46 USD/shares. The claim is supported at the stated rounding precision."
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's diluted EPS was $7.46 in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "year": 2025,
+                  "operation": "fact",
+                  "unit": "USD/shares",
+                  "claimed_value": "7.46",
+                  "measure": "eps_diluted",
+                  "company": "AAPL"
+                },
+                "id": "call_14971584674240816267"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1847,
+          "candidatesTokenCount": 55,
+          "totalTokenCount": 1902,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1847
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.025451417081058
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "year": 2025,
+        "operation": "fact",
+        "unit": "USD/shares",
+        "claimed_value": "7.46",
+        "measure": "eps_diluted",
+        "company": "AAPL"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2025,
+        "metric": "eps_diluted",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 7.46,
+        "unit": "USD/shares",
+        "observations": [
+          {
+            "id": "aapl-eps_diluted-2025",
+            "company": "AAPL",
+            "metric": "eps_diluted",
+            "value": 7.46,
+            "unit": "USD/shares",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-eps_diluted-2025"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "eps_diluted",
+        "claimed_value": "7.46",
+        "claimed_unit": "USD/shares",
+        "verdict": "supported",
+        "verified_value": 7.46,
+        "verified_unit": "USD/shares",
+        "tolerance": 0.005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0003830420318990946
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's diluted EPS was $7.46 in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "year": 2025,
+                  "operation": "fact",
+                  "unit": "USD/shares",
+                  "claimed_value": "7.46",
+                  "measure": "eps_diluted",
+                  "company": "AAPL"
+                },
+                "id": "call_14971584674240816267"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 7.46,
+                  "unit": "USD/shares",
+                  "observations": [
+                    {
+                      "id": "aapl-eps_diluted-2025",
+                      "company": "AAPL",
+                      "metric": "eps_diluted",
+                      "value": 7.46,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-eps_diluted-2025"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "eps_diluted",
+                  "claimed_value": "7.46",
+                  "claimed_unit": "USD/shares",
+                  "verdict": "supported",
+                  "verified_value": 7.46,
+                  "verified_unit": "USD/shares",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_14971584674240816267"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "Apple's diluted EPS in FY2025 was reported as $7.46 based on its Form 10-K filing.",
+                  "verdict": "supported",
+                  "evidence_ids": [
+                    "sec-aapl-0000320193-26-000026"
+                  ],
+                  "calc_id": "calc-1"
+                },
+                "id": "call_8129271496815060363"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 908,
+          "candidatesTokenCount": 95,
+          "totalTokenCount": 1003,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 908
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.140172875020653
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "explanation": "Apple's diluted EPS in FY2025 was reported as $7.46 based on its Form 10-K filing.",
+        "verdict": "supported",
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "AAPL",
+          "fiscal_year": 2025,
+          "metric": "eps_diluted",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 7.46,
+          "unit": "USD/shares",
+          "observations": [
+            {
+              "id": "aapl-eps_diluted-2025",
+              "company": "AAPL",
+              "metric": "eps_diluted",
+              "value": 7.46,
+              "unit": "USD/shares",
+              "fiscal_year": 2025,
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "source_id": "sec-aapl-0000320193-26-000026",
+              "period_type": "duration",
+              "tag": "EarningsPerShareDiluted",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "aapl-eps_diluted-2025"
+          ],
+          "sources": {
+            "sec-aapl-0000320193-26-000026": {
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+              "section": "XBRL financial data, 10-K filed 2026-11-03",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "eps_diluted",
+          "claimed_value": "7.46",
+          "claimed_unit": "USD/shares",
+          "verdict": "supported",
+          "verified_value": 7.46,
+          "verified_unit": "USD/shares",
+          "tolerance": 0.005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 7.46,
+        "verified_unit": "USD/shares",
+        "observations": [
+          {
+            "id": "aapl-eps_diluted-2025",
+            "company": "AAPL",
+            "metric": "eps_diluted",
+            "value": 7.46,
+            "unit": "USD/shares",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "explanation": "AAPL FY2025 eps_diluted: verified 7.46 USD/shares; claimed 7.46 USD/shares. The claim is supported at the stated rounding precision."
+      },
+      "status": "ok",
+      "latency_seconds": 0.000142666045576334
+    }
+  ],
+  "original_trace_sha256": "31ff897783f884adcd5e042bc0f609fedea1e54f8ff92e78ba02ef2d9095db0a"
+}

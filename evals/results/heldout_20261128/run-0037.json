@@ -1,0 +1,896 @@
+{
+  "case": {
+    "id": "final-010",
+    "claim": "Alphabet's net income was $142.170B in FY2025.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "GOOGL",
+      "fiscal_year": 2025,
+      "verified_value": 132.17,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-googl-0001652044-26-000018"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-010",
+    "system": "agent",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.119920124998316,
+    "tool_calls": 4,
+    "usage": {
+      "input_tokens": 12816,
+      "output_tokens": 263,
+      "total_tokens": 13079,
+      "usage_complete": true,
+      "model_calls": 4,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "contradicted",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-googl-0001652044-26-000018"
+    ],
+    "sources": {
+      "sec-googl-0001652044-26-000018": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+        "section": "XBRL financial data, 10-K filed 2026-02-05",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+        "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "GOOGL",
+      "fiscal_year": 2025,
+      "metric": "net_income",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 132170000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "googl-net_income-2025",
+          "company": "GOOGL",
+          "metric": "net_income",
+          "value": 132170000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "source_id": "sec-googl-0001652044-26-000018",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "googl-net_income-2025"
+      ],
+      "sources": {
+        "sec-googl-0001652044-26-000018": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+          "section": "XBRL financial data, 10-K filed 2026-02-05",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+          "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "net_income",
+      "claimed_value": "142.170",
+      "claimed_unit": "USD_billions",
+      "verdict": "contradicted",
+      "verified_value": 132.17,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 132.17,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "googl-net_income-2025",
+        "company": "GOOGL",
+        "metric": "net_income",
+        "value": 132170000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "source_id": "sec-googl-0001652044-26-000018",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "restated": false
+      }
+    ],
+    "explanation": "GOOGL FY2025 net_income: verified 132.17 USD_billions; claimed 142.170 USD_billions. The claim is contradicted at the stated rounding precision.",
+    "evidence_provenance": {
+      "sec-googl-0001652044-26-000018": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's net income was $142.170B in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Alphabet's net income in FY2025 using get_financial_fact and calculate to verify the claimed value of $142.170B."
+                },
+                "id": "call_14521108913318401206"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2644,
+          "candidatesTokenCount": 51,
+          "totalTokenCount": 2695,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2644
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9498739170376211
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Check Alphabet's net income in FY2025 using get_financial_fact and calculate to verify the claimed value of $142.170B."
+      },
+      "output": {
+        "plan": "Check Alphabet's net income in FY2025 using get_financial_fact and calculate to verify the claimed value of $142.170B.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 5.237490404397249e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's net income was $142.170B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Alphabet's net income in FY2025 using get_financial_fact and calculate to verify the claimed value of $142.170B."
+                },
+                "id": "call_14521108913318401206"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Alphabet's net income in FY2025 using get_financial_fact and calculate to verify the claimed value of $142.170B.",
+                  "recorded": true
+                },
+                "id": "call_14521108913318401206"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "net_income",
+                  "year": 2025,
+                  "company": "GOOGL"
+                },
+                "id": "call_14855011541107302055"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2748,
+          "candidatesTokenCount": 35,
+          "totalTokenCount": 2783,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2748
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.025178916985169
+    },
+    {
+      "kind": "tool",
+      "name": "get_financial_fact",
+      "input": {
+        "metric": "net_income",
+        "year": 2025,
+        "company": "GOOGL"
+      },
+      "output": {
+        "company": "GOOGL",
+        "fiscal_year": 2025,
+        "metric": "net_income",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 132170000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "googl-net_income-2025",
+            "company": "GOOGL",
+            "metric": "net_income",
+            "value": 132170000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "googl-net_income-2025"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": []
+      },
+      "status": "ok",
+      "latency_seconds": 0.004963040933944285
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's net income was $142.170B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Alphabet's net income in FY2025 using get_financial_fact and calculate to verify the claimed value of $142.170B."
+                },
+                "id": "call_14521108913318401206"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Alphabet's net income in FY2025 using get_financial_fact and calculate to verify the claimed value of $142.170B.",
+                  "recorded": true
+                },
+                "id": "call_14521108913318401206"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "net_income",
+                  "year": 2025,
+                  "company": "GOOGL"
+                },
+                "id": "call_14855011541107302055"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "GOOGL",
+                  "fiscal_year": 2025,
+                  "metric": "net_income",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 132170000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "googl-net_income-2025",
+                      "company": "GOOGL",
+                      "metric": "net_income",
+                      "value": 132170000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-01-01",
+                      "period_end": "2025-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "googl-net_income-2025"
+                  ],
+                  "sources": {
+                    "sec-googl-0001652044-26-000018": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_14855011541107302055"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "year": 2025,
+                  "claimed_value": "142.170",
+                  "operation": "fact",
+                  "measure": "net_income",
+                  "unit": "USD_billions",
+                  "company": "GOOGL"
+                },
+                "id": "call_9041555715994705624"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3351,
+          "candidatesTokenCount": 60,
+          "totalTokenCount": 3411,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3351
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1575753330253065
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "year": 2025,
+        "claimed_value": "142.170",
+        "operation": "fact",
+        "measure": "net_income",
+        "unit": "USD_billions",
+        "company": "GOOGL"
+      },
+      "output": {
+        "company": "GOOGL",
+        "fiscal_year": 2025,
+        "metric": "net_income",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 132170000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "googl-net_income-2025",
+            "company": "GOOGL",
+            "metric": "net_income",
+            "value": 132170000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "googl-net_income-2025"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "net_income",
+        "claimed_value": "142.170",
+        "claimed_unit": "USD_billions",
+        "verdict": "contradicted",
+        "verified_value": 132.17,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0010981670347973704
+    },
+    {
+      "kind": "model",
+      "turn": 3,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's net income was $142.170B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Alphabet's net income in FY2025 using get_financial_fact and calculate to verify the claimed value of $142.170B."
+                },
+                "id": "call_14521108913318401206"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Alphabet's net income in FY2025 using get_financial_fact and calculate to verify the claimed value of $142.170B.",
+                  "recorded": true
+                },
+                "id": "call_14521108913318401206"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "net_income",
+                  "year": 2025,
+                  "company": "GOOGL"
+                },
+                "id": "call_14855011541107302055"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "GOOGL",
+                  "fiscal_year": 2025,
+                  "metric": "net_income",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 132170000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "googl-net_income-2025",
+                      "company": "GOOGL",
+                      "metric": "net_income",
+                      "value": 132170000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-01-01",
+                      "period_end": "2025-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "googl-net_income-2025"
+                  ],
+                  "sources": {
+                    "sec-googl-0001652044-26-000018": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_14855011541107302055"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "year": 2025,
+                  "claimed_value": "142.170",
+                  "operation": "fact",
+                  "measure": "net_income",
+                  "unit": "USD_billions",
+                  "company": "GOOGL"
+                },
+                "id": "call_9041555715994705624"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "GOOGL",
+                  "fiscal_year": 2025,
+                  "metric": "net_income",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 132170000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "googl-net_income-2025",
+                      "company": "GOOGL",
+                      "metric": "net_income",
+                      "value": 132170000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-01-01",
+                      "period_end": "2025-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "googl-net_income-2025"
+                  ],
+                  "sources": {
+                    "sec-googl-0001652044-26-000018": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "net_income",
+                  "claimed_value": "142.170",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "contradicted",
+                  "verified_value": 132.17,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_9041555715994705624"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "evidence_ids": [
+                    "sec-googl-0001652044-26-000018"
+                  ],
+                  "verdict": "contradicted",
+                  "calc_id": "calc-1",
+                  "explanation": "Alphabet's net income for FY2025 was $132.170B ($132,170,000,000), not $142.170B as claimed."
+                },
+                "id": "call_6758607700170699253"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 4073,
+          "candidatesTokenCount": 117,
+          "totalTokenCount": 4190,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4073
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9809862920083106
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "evidence_ids": [
+          "sec-googl-0001652044-26-000018"
+        ],
+        "verdict": "contradicted",
+        "calc_id": "calc-1",
+        "explanation": "Alphabet's net income for FY2025 was $132.170B ($132,170,000,000), not $142.170B as claimed."
+      },
+      "output": {
+        "verdict": "contradicted",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-googl-0001652044-26-000018"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "GOOGL",
+          "fiscal_year": 2025,
+          "metric": "net_income",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 132170000000,
+          "unit": "USD",
+          "observations": [
+            {
+              "id": "googl-net_income-2025",
+              "company": "GOOGL",
+              "metric": "net_income",
+              "value": 132170000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "source_id": "sec-googl-0001652044-26-000018",
+              "period_type": "duration",
+              "tag": "NetIncomeLoss",
+              "accession": "0001652044-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-05",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "googl-net_income-2025"
+          ],
+          "sources": {
+            "sec-googl-0001652044-26-000018": {
+              "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+              "section": "XBRL financial data, 10-K filed 2026-02-05",
+              "accession": "0001652044-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-05",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+              "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "net_income",
+          "claimed_value": "142.170",
+          "claimed_unit": "USD_billions",
+          "verdict": "contradicted",
+          "verified_value": 132.17,
+          "verified_unit": "USD_billions",
+          "tolerance": 0.0005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 132.17,
+        "verified_unit": "USD_billions",
+        "observations": [
+          {
+            "id": "googl-net_income-2025",
+            "company": "GOOGL",
+            "metric": "net_income",
+            "value": 132170000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "explanation": "GOOGL FY2025 net_income: verified 132.17 USD_billions; claimed 142.170 USD_billions. The claim is contradicted at the stated rounding precision.",
+        "evidence_provenance": {
+          "sec-googl-0001652044-26-000018": "sec_company_facts"
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 0.00010745797771960497
+    }
+  ],
+  "original_trace_sha256": "d1e887e1cb1ba0f1293e5b8fdef8beabcc3cc02c201b457cadb781259b980d45"
+}

@@ -1,0 +1,499 @@
+{
+  "case": {
+    "id": "final-002",
+    "claim": "Microsoft's net income was $111.832B in FY2025.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "MSFT",
+      "fiscal_year": 2025,
+      "verified_value": 101.832,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-msft-0001193125-26-323660"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-002",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 2.349391791038215,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 2789,
+      "output_tokens": 175,
+      "total_tokens": 2964,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "contradicted",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-msft-0001193125-26-323660"
+    ],
+    "sources": {
+      "sec-msft-0001193125-26-323660": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+        "section": "XBRL financial data, 10-K filed 2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "MSFT",
+      "fiscal_year": 2025,
+      "metric": "net_income",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 101832000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "msft-net_income-2025",
+          "company": "MSFT",
+          "metric": "net_income",
+          "value": 101832000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "msft-net_income-2025"
+      ],
+      "sources": {
+        "sec-msft-0001193125-26-323660": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+          "section": "XBRL financial data, 10-K filed 2026-07-29",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "net_income",
+      "claimed_value": "111.832",
+      "claimed_unit": "USD_billions",
+      "verdict": "contradicted",
+      "verified_value": 101.832,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 101.832,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "msft-net_income-2025",
+        "company": "MSFT",
+        "metric": "net_income",
+        "value": 101832000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2024-07-01",
+        "period_end": "2025-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2025 net_income: verified 101.832 USD_billions; claimed 111.832 USD_billions. The claim is contradicted at the stated rounding precision."
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's net income was $111.832B in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "111.832",
+                  "measure": "net_income",
+                  "year": 2025,
+                  "company": "MSFT",
+                  "unit": "USD_billions",
+                  "operation": "fact"
+                },
+                "id": "call_1909223160168189517"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1851,
+          "candidatesTokenCount": 59,
+          "totalTokenCount": 1910,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1851
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.114719833014533
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "111.832",
+        "measure": "net_income",
+        "year": 2025,
+        "company": "MSFT",
+        "unit": "USD_billions",
+        "operation": "fact"
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2025,
+        "metric": "net_income",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 101832000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "msft-net_income-2025",
+            "company": "MSFT",
+            "metric": "net_income",
+            "value": 101832000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "msft-net_income-2025"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "net_income",
+        "claimed_value": "111.832",
+        "claimed_unit": "USD_billions",
+        "verdict": "contradicted",
+        "verified_value": 101.832,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0009352919878438115
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's net income was $111.832B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "111.832",
+                  "measure": "net_income",
+                  "year": 2025,
+                  "company": "MSFT",
+                  "unit": "USD_billions",
+                  "operation": "fact"
+                },
+                "id": "call_1909223160168189517"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2025,
+                  "metric": "net_income",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 101832000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "msft-net_income-2025",
+                      "company": "MSFT",
+                      "metric": "net_income",
+                      "value": 101832000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-net_income-2025"
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "net_income",
+                  "claimed_value": "111.832",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "contradicted",
+                  "verified_value": 101.832,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_1909223160168189517"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "According to Microsoft's FY2025 Form 10-K, net income was $101.832 billion ($101,832 million), not $111.832 billion.",
+                  "calc_id": "calc-1",
+                  "verdict": "contradicted",
+                  "evidence_ids": [
+                    "sec-msft-0001193125-26-323660"
+                  ]
+                },
+                "id": "call_11594199326831982073"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 938,
+          "candidatesTokenCount": 116,
+          "totalTokenCount": 1054,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 938
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.2335214170161635
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "explanation": "According to Microsoft's FY2025 Form 10-K, net income was $101.832 billion ($101,832 million), not $111.832 billion.",
+        "calc_id": "calc-1",
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "sec-msft-0001193125-26-323660"
+        ]
+      },
+      "output": {
+        "verdict": "contradicted",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-msft-0001193125-26-323660"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "MSFT",
+          "fiscal_year": 2025,
+          "metric": "net_income",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 101832000000,
+          "unit": "USD",
+          "observations": [
+            {
+              "id": "msft-net_income-2025",
+              "company": "MSFT",
+              "metric": "net_income",
+              "value": 101832000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "source_id": "sec-msft-0001193125-26-323660",
+              "period_type": "duration",
+              "tag": "NetIncomeLoss",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "msft-net_income-2025"
+          ],
+          "sources": {
+            "sec-msft-0001193125-26-323660": {
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+              "section": "XBRL financial data, 10-K filed 2026-07-29",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+              "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "net_income",
+          "claimed_value": "111.832",
+          "claimed_unit": "USD_billions",
+          "verdict": "contradicted",
+          "verified_value": 101.832,
+          "verified_unit": "USD_billions",
+          "tolerance": 0.0005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 101.832,
+        "verified_unit": "USD_billions",
+        "observations": [
+          {
+            "id": "msft-net_income-2025",
+            "company": "MSFT",
+            "metric": "net_income",
+            "value": 101832000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "explanation": "MSFT FY2025 net_income: verified 101.832 USD_billions; claimed 111.832 USD_billions. The claim is contradicted at the stated rounding precision."
+      },
+      "status": "ok",
+      "latency_seconds": 8.333392906934023e-05
+    }
+  ],
+  "original_trace_sha256": "28e2f983448da943f493655c39a762f9e50139b9938645ca02f1bb1462bb69aa"
+}

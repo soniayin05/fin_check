@@ -1,0 +1,617 @@
+{
+  "case": {
+    "id": "final-019",
+    "claim": "Microsoft's net profit margin was 36.15% in FY2025.",
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2025,
+      "verified_value": 36.146015248967075,
+      "verified_unit": "%",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-msft-0001193125-26-323660"
+      ]
+    },
+    "category": "ratio",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-019",
+    "system": "baseline",
+    "repeat": 2,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 1.972964874934405,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 3023,
+      "output_tokens": 206,
+      "total_tokens": 3229,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "msft-net_income-2025",
+      "msft-revenue-2025"
+    ],
+    "sources": {
+      "sec-msft-0001193125-26-323660": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+        "section": "XBRL financial data, 10-K filed 2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "ratio": "net_profit_margin",
+      "cfa_number": 18,
+      "label": "Net profit margin",
+      "company": "MSFT",
+      "fiscal_year": 2025,
+      "unit": "%",
+      "formula": "net income / total revenue",
+      "status": "ok",
+      "value": 36.146015248967075,
+      "observation_ids": [
+        "msft-net_income-2025",
+        "msft-revenue-2025"
+      ],
+      "observations": [
+        {
+          "id": "msft-net_income-2025",
+          "company": "MSFT",
+          "metric": "net_income",
+          "value": 101832000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        },
+        {
+          "id": "msft-revenue-2025",
+          "company": "MSFT",
+          "metric": "revenue",
+          "value": 281724000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "duration",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        }
+      ],
+      "sources": {
+        "sec-msft-0001193125-26-323660": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+          "section": "XBRL financial data, 10-K filed 2026-07-29",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "ratio",
+      "measure": "net_profit_margin",
+      "claimed_value": "36.15",
+      "claimed_unit": "%",
+      "verdict": "supported",
+      "verified_value": 36.146015248967075,
+      "verified_unit": "%",
+      "tolerance": 0.005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 36.146015248967075,
+    "verified_unit": "%",
+    "observations": [
+      {
+        "id": "msft-net_income-2025",
+        "company": "MSFT",
+        "metric": "net_income",
+        "value": 101832000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2024-07-01",
+        "period_end": "2025-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      },
+      {
+        "id": "msft-revenue-2025",
+        "company": "MSFT",
+        "metric": "revenue",
+        "value": 281724000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2024-07-01",
+        "period_end": "2025-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "duration",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2025 net_profit_margin: verified 36.146 %; claimed 36.15 %. The claim is supported at the stated rounding precision."
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's net profit margin was 36.15% in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "36.15",
+                  "operation": "ratio",
+                  "unit": "%",
+                  "measure": "net_profit_margin",
+                  "company": "MSFT",
+                  "year": 2025
+                },
+                "id": "call_526851403974849275"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1850,
+          "candidatesTokenCount": 56,
+          "totalTokenCount": 1906,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1850
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.71482025005389
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "36.15",
+        "operation": "ratio",
+        "unit": "%",
+        "measure": "net_profit_margin",
+        "company": "MSFT",
+        "year": 2025
+      },
+      "output": {
+        "ratio": "net_profit_margin",
+        "cfa_number": 18,
+        "label": "Net profit margin",
+        "company": "MSFT",
+        "fiscal_year": 2025,
+        "unit": "%",
+        "formula": "net income / total revenue",
+        "status": "ok",
+        "value": 36.146015248967075,
+        "observation_ids": [
+          "msft-net_income-2025",
+          "msft-revenue-2025"
+        ],
+        "observations": [
+          {
+            "id": "msft-net_income-2025",
+            "company": "MSFT",
+            "metric": "net_income",
+            "value": 101832000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          },
+          {
+            "id": "msft-revenue-2025",
+            "company": "MSFT",
+            "metric": "revenue",
+            "value": 281724000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "ratio",
+        "measure": "net_profit_margin",
+        "claimed_value": "36.15",
+        "claimed_unit": "%",
+        "verdict": "supported",
+        "verified_value": 36.146015248967075,
+        "verified_unit": "%",
+        "tolerance": 0.005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0010705830063670874
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's net profit margin was 36.15% in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "36.15",
+                  "operation": "ratio",
+                  "unit": "%",
+                  "measure": "net_profit_margin",
+                  "company": "MSFT",
+                  "year": 2025
+                },
+                "id": "call_526851403974849275"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "ratio": "net_profit_margin",
+                  "cfa_number": 18,
+                  "label": "Net profit margin",
+                  "company": "MSFT",
+                  "fiscal_year": 2025,
+                  "unit": "%",
+                  "formula": "net income / total revenue",
+                  "status": "ok",
+                  "value": 36.146015248967075,
+                  "observation_ids": [
+                    "msft-net_income-2025",
+                    "msft-revenue-2025"
+                  ],
+                  "observations": [
+                    {
+                      "id": "msft-net_income-2025",
+                      "company": "MSFT",
+                      "metric": "net_income",
+                      "value": 101832000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    },
+                    {
+                      "id": "msft-revenue-2025",
+                      "company": "MSFT",
+                      "metric": "revenue",
+                      "value": 281724000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "ratio",
+                  "measure": "net_profit_margin",
+                  "claimed_value": "36.15",
+                  "claimed_unit": "%",
+                  "verdict": "supported",
+                  "verified_value": 36.146015248967075,
+                  "verified_unit": "%",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_526851403974849275"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "verdict": "supported",
+                  "calc_id": "calc-1",
+                  "explanation": "For FY2025 (period ending June 30, 2025), Microsoft reported net income of $101,832,000,000 and total revenue of $281,724,000,000. Dividing net income by revenue yields approximately 36.146%, which rounds to 36.15%.",
+                  "evidence_ids": [
+                    "msft-net_income-2025",
+                    "msft-revenue-2025"
+                  ]
+                },
+                "id": "call_2456056356708021865"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1173,
+          "candidatesTokenCount": 150,
+          "totalTokenCount": 1323,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1173
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.256827958044596
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "explanation": "For FY2025 (period ending June 30, 2025), Microsoft reported net income of $101,832,000,000 and total revenue of $281,724,000,000. Dividing net income by revenue yields approximately 36.146%, which rounds to 36.15%.",
+        "evidence_ids": [
+          "msft-net_income-2025",
+          "msft-revenue-2025"
+        ]
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "msft-net_income-2025",
+          "msft-revenue-2025"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "ratio": "net_profit_margin",
+          "cfa_number": 18,
+          "label": "Net profit margin",
+          "company": "MSFT",
+          "fiscal_year": 2025,
+          "unit": "%",
+          "formula": "net income / total revenue",
+          "status": "ok",
+          "value": 36.146015248967075,
+          "observation_ids": [
+            "msft-net_income-2025",
+            "msft-revenue-2025"
+          ],
+          "observations": [
+            {
+              "id": "msft-net_income-2025",
+              "company": "MSFT",
+              "metric": "net_income",
+              "value": 101832000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "source_id": "sec-msft-0001193125-26-323660",
+              "period_type": "duration",
+              "tag": "NetIncomeLoss",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "restated": false
+            },
+            {
+              "id": "msft-revenue-2025",
+              "company": "MSFT",
+              "metric": "revenue",
+              "value": 281724000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2024-07-01",
+              "period_end": "2025-06-30",
+              "source_id": "sec-msft-0001193125-26-323660",
+              "period_type": "duration",
+              "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "restated": false
+            }
+          ],
+          "sources": {
+            "sec-msft-0001193125-26-323660": {
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+              "section": "XBRL financial data, 10-K filed 2026-07-29",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+              "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "ratio",
+          "measure": "net_profit_margin",
+          "claimed_value": "36.15",
+          "claimed_unit": "%",
+          "verdict": "supported",
+          "verified_value": 36.146015248967075,
+          "verified_unit": "%",
+          "tolerance": 0.005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 36.146015248967075,
+        "verified_unit": "%",
+        "observations": [
+          {
+            "id": "msft-net_income-2025",
+            "company": "MSFT",
+            "metric": "net_income",
+            "value": 101832000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          },
+          {
+            "id": "msft-revenue-2025",
+            "company": "MSFT",
+            "metric": "revenue",
+            "value": 281724000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "explanation": "MSFT FY2025 net_profit_margin: verified 36.146 %; claimed 36.15 %. The claim is supported at the stated rounding precision."
+      },
+      "status": "ok",
+      "latency_seconds": 0.00011654198169708252
+    }
+  ],
+  "original_trace_sha256": "6eb88460caecd9f53e86fada28c5520ebc528b52a26ba9862f6a2678a1794ee7"
+}

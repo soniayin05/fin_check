@@ -1,0 +1,903 @@
+{
+  "case": {
+    "id": "final-001",
+    "claim": "Microsoft's total assets were $619.003B in FY2025.",
+    "expected": {
+      "verdict": "supported",
+      "company": "MSFT",
+      "fiscal_year": 2025,
+      "verified_value": 619.003,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-msft-0001193125-26-323660"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-001",
+    "system": "agent",
+    "repeat": 2,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 5.34038608300034,
+    "tool_calls": 4,
+    "usage": {
+      "input_tokens": 12702,
+      "output_tokens": 254,
+      "total_tokens": 12956,
+      "usage_complete": true,
+      "model_calls": 4,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-msft-0001193125-26-323660"
+    ],
+    "sources": {
+      "sec-msft-0001193125-26-323660": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+        "section": "XBRL financial data, 10-K filed 2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "MSFT",
+      "fiscal_year": 2025,
+      "metric": "total_assets",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 619003000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "msft-total_assets-2025",
+          "company": "MSFT",
+          "metric": "total_assets",
+          "value": 619003000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2025-06-30",
+          "period_end": "2025-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "instant",
+          "tag": "Assets",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "msft-total_assets-2025"
+      ],
+      "sources": {
+        "sec-msft-0001193125-26-323660": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+          "section": "XBRL financial data, 10-K filed 2026-07-29",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "total_assets",
+      "claimed_value": "619.003",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 619.003,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 619.003,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "msft-total_assets-2025",
+        "company": "MSFT",
+        "metric": "total_assets",
+        "value": 619003000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2025-06-30",
+        "period_end": "2025-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "instant",
+        "tag": "Assets",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2025 total_assets: verified 619.003 USD_billions; claimed 619.003 USD_billions. The claim is supported at the stated rounding precision.",
+    "evidence_provenance": {
+      "sec-msft-0001193125-26-323660": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's total assets were $619.003B in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Microsoft's total assets in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_17893147485595297889"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2644,
+          "candidatesTokenCount": 36,
+          "totalTokenCount": 2680,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2644
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.8051852079806849
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Check Microsoft's total assets in FY2025 using get_financial_fact and calculate."
+      },
+      "output": {
+        "plan": "Check Microsoft's total assets in FY2025 using get_financial_fact and calculate.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 4.424992948770523e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's total assets were $619.003B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Microsoft's total assets in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_17893147485595297889"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Microsoft's total assets in FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_17893147485595297889"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "company": "MSFT",
+                  "year": 2025,
+                  "metric": "total_assets"
+                },
+                "id": "call_18152576442817570260"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2718,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 2752,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2718
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.0302275830181316
+    },
+    {
+      "kind": "tool",
+      "name": "get_financial_fact",
+      "input": {
+        "company": "MSFT",
+        "year": 2025,
+        "metric": "total_assets"
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2025,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 619003000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "msft-total_assets-2025",
+            "company": "MSFT",
+            "metric": "total_assets",
+            "value": 619003000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-06-30",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "msft-total_assets-2025"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": []
+      },
+      "status": "ok",
+      "latency_seconds": 0.0009731249883770943
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's total assets were $619.003B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Microsoft's total assets in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_17893147485595297889"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Microsoft's total assets in FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_17893147485595297889"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "company": "MSFT",
+                  "year": 2025,
+                  "metric": "total_assets"
+                },
+                "id": "call_18152576442817570260"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2025,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 619003000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "msft-total_assets-2025",
+                      "company": "MSFT",
+                      "metric": "total_assets",
+                      "value": 619003000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-06-30",
+                      "period_end": "2025-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-total_assets-2025"
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_18152576442817570260"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "claimed_value": "619.003",
+                  "company": "MSFT",
+                  "measure": "total_assets",
+                  "unit": "USD_billions",
+                  "year": 2025
+                },
+                "id": "call_881561003242108926"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3313,
+          "candidatesTokenCount": 59,
+          "totalTokenCount": 3372,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3313
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9324627090245485
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "operation": "fact",
+        "claimed_value": "619.003",
+        "company": "MSFT",
+        "measure": "total_assets",
+        "unit": "USD_billions",
+        "year": 2025
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2025,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 619003000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "msft-total_assets-2025",
+            "company": "MSFT",
+            "metric": "total_assets",
+            "value": 619003000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-06-30",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "msft-total_assets-2025"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "total_assets",
+        "claimed_value": "619.003",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 619.003,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.00022891699336469173
+    },
+    {
+      "kind": "model",
+      "turn": 3,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's total assets were $619.003B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Microsoft's total assets in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_17893147485595297889"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Microsoft's total assets in FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_17893147485595297889"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "company": "MSFT",
+                  "year": 2025,
+                  "metric": "total_assets"
+                },
+                "id": "call_18152576442817570260"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2025,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 619003000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "msft-total_assets-2025",
+                      "company": "MSFT",
+                      "metric": "total_assets",
+                      "value": 619003000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-06-30",
+                      "period_end": "2025-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-total_assets-2025"
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_18152576442817570260"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "claimed_value": "619.003",
+                  "company": "MSFT",
+                  "measure": "total_assets",
+                  "unit": "USD_billions",
+                  "year": 2025
+                },
+                "id": "call_881561003242108926"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2025,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 619003000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "msft-total_assets-2025",
+                      "company": "MSFT",
+                      "metric": "total_assets",
+                      "value": 619003000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-06-30",
+                      "period_end": "2025-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-total_assets-2025"
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "total_assets",
+                  "claimed_value": "619.003",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 619.003,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_881561003242108926"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "calc_id": "calc-1",
+                  "explanation": "Microsoft reported total assets of $619,003,000,000 (or $619.003 billion) for FY2025 in its Form 10-K filed on July 29, 2026.",
+                  "verdict": "supported",
+                  "evidence_ids": [
+                    "sec-msft-0001193125-26-323660"
+                  ]
+                },
+                "id": "call_17467428847815078418"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 4027,
+          "candidatesTokenCount": 125,
+          "totalTokenCount": 4152,
+          "cachedContentTokenCount": 2000,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4027
+            }
+          ],
+          "cacheTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2000
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 2.57101195899304
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "calc_id": "calc-1",
+        "explanation": "Microsoft reported total assets of $619,003,000,000 (or $619.003 billion) for FY2025 in its Form 10-K filed on July 29, 2026.",
+        "verdict": "supported",
+        "evidence_ids": [
+          "sec-msft-0001193125-26-323660"
+        ]
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-msft-0001193125-26-323660"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "MSFT",
+          "fiscal_year": 2025,
+          "metric": "total_assets",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 619003000000,
+          "unit": "USD",
+          "observations": [
+            {
+              "id": "msft-total_assets-2025",
+              "company": "MSFT",
+              "metric": "total_assets",
+              "value": 619003000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2025-06-30",
+              "period_end": "2025-06-30",
+              "source_id": "sec-msft-0001193125-26-323660",
+              "period_type": "instant",
+              "tag": "Assets",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "msft-total_assets-2025"
+          ],
+          "sources": {
+            "sec-msft-0001193125-26-323660": {
+              "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+              "section": "XBRL financial data, 10-K filed 2026-07-29",
+              "accession": "0001193125-26-323660",
+              "form": "10-K",
+              "filed": "2026-07-29",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+              "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "total_assets",
+          "claimed_value": "619.003",
+          "claimed_unit": "USD_billions",
+          "verdict": "supported",
+          "verified_value": 619.003,
+          "verified_unit": "USD_billions",
+          "tolerance": 0.0005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 619.003,
+        "verified_unit": "USD_billions",
+        "observations": [
+          {
+            "id": "msft-total_assets-2025",
+            "company": "MSFT",
+            "metric": "total_assets",
+            "value": 619003000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-06-30",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "explanation": "MSFT FY2025 total_assets: verified 619.003 USD_billions; claimed 619.003 USD_billions. The claim is supported at the stated rounding precision.",
+        "evidence_provenance": {
+          "sec-msft-0001193125-26-323660": "sec_company_facts"
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 0.0001727920025587082
+    }
+  ],
+  "original_trace_sha256": "f11a2f784c6ca5a4c6083f6f40cb49761ec98144169207c98e9bb077ce979c2a"
+}

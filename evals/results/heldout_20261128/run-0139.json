@@ -1,0 +1,906 @@
+{
+  "case": {
+    "id": "final-028",
+    "claim": "Microsoft's total assets was $100B in FY2031.",
+    "expected": {
+      "verdict": "insufficient_evidence",
+      "company": "MSFT",
+      "fiscal_year": 2031
+    },
+    "category": "missing_coverage",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-028",
+    "system": "multi",
+    "repeat": 1,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 6.74487512500491,
+    "tool_calls": 7,
+    "usage": {
+      "input_tokens": 10443,
+      "output_tokens": 348,
+      "total_tokens": 10791,
+      "usage_complete": true,
+      "model_calls": 7,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "insufficient_evidence",
+    "calc_id": "calc-1",
+    "evidence_ids": [],
+    "sources": {},
+    "calculation": {
+      "company": "MSFT",
+      "fiscal_year": 2031,
+      "metric": "total_assets",
+      "formula": "reported observation",
+      "status": "insufficient_evidence",
+      "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+      "sources": {},
+      "observations": [],
+      "operation": "fact",
+      "measure": "total_assets",
+      "claimed_value": "100",
+      "claimed_unit": "USD_billions",
+      "verdict": "insufficient_evidence",
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "explanation": "Expected one MSFT/total_assets/2031 observation; found 0",
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "__coverage__"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {},
+    "checked_scope": {
+      "company": "MSFT",
+      "fiscal_year": 2031
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's total assets was $100B in FY2031.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Verify Microsoft's total assets for FY2031. Since FY2031 is in the future, check available SEC filings (up to recent years like FY2023/2024/2025) to see if a $100B total assets claim for FY2031 is verifiable or false/speculative."
+                },
+                "id": "call_5306203262298210279"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 165,
+          "candidatesTokenCount": 91,
+          "totalTokenCount": 256,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 165
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0728522079298273
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Verify Microsoft's total assets for FY2031. Since FY2031 is in the future, check available SEC filings (up to recent years like FY2023/2024/2025) to see if a $100B total assets claim for FY2031 is verifiable or false/speculative."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 5.791697185486555e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's total assets was $100B in FY2031.\", \"plan\": \"Verify Microsoft's total assets for FY2031. Since FY2031 is in the future, check available SEC filings (up to recent years like FY2023/2024/2025) to see if a $100B total assets claim for FY2031 is verifiable or false/speculative.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "total assets FY2031",
+                  "company": "MSFT",
+                  "year": 2024
+                },
+                "id": "call_12656475985154866085"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2172,
+          "candidatesTokenCount": 37,
+          "totalTokenCount": 2209,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2172
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8044362500077114
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "search_filings",
+      "input": {
+        "query": "total assets FY2031",
+        "company": "MSFT",
+        "year": 2024
+      },
+      "output": {
+        "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+      },
+      "status": "error",
+      "latency_seconds": 0.0003268750151619315
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's total assets was $100B in FY2031.\", \"plan\": \"Verify Microsoft's total assets for FY2031. Since FY2031 is in the future, check available SEC filings (up to recent years like FY2023/2024/2025) to see if a $100B total assets claim for FY2031 is verifiable or false/speculative.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "total assets FY2031",
+                  "company": "MSFT",
+                  "year": 2024
+                },
+                "id": "call_12656475985154866085"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+                },
+                "id": "call_12656475985154866085"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2024,
+                  "query": "total assets",
+                  "company": "MSFT"
+                },
+                "id": "call_5801695551990032734"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2241,
+          "candidatesTokenCount": 32,
+          "totalTokenCount": 2273,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2241
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0048040420515463
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "search_filings",
+      "input": {
+        "year": 2024,
+        "query": "total assets",
+        "company": "MSFT"
+      },
+      "output": {
+        "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+      },
+      "status": "error",
+      "latency_seconds": 0.00013062497600913048
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's total assets was $100B in FY2031.\", \"plan\": \"Verify Microsoft's total assets for FY2031. Since FY2031 is in the future, check available SEC filings (up to recent years like FY2023/2024/2025) to see if a $100B total assets claim for FY2031 is verifiable or false/speculative.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "total assets FY2031",
+                  "company": "MSFT",
+                  "year": 2024
+                },
+                "id": "call_12656475985154866085"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+                },
+                "id": "call_12656475985154866085"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2024,
+                  "query": "total assets",
+                  "company": "MSFT"
+                },
+                "id": "call_5801695551990032734"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+                },
+                "id": "call_5801695551990032734"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "company": "MSFT",
+                  "unit": "USD_billions",
+                  "measure": "total_assets",
+                  "claimed_value": "100",
+                  "year": 2031
+                },
+                "id": "call_4372997694068380232"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2304,
+          "candidatesTokenCount": 55,
+          "totalTokenCount": 2359,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2304
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8797559170052409
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "operation": "fact",
+        "company": "MSFT",
+        "unit": "USD_billions",
+        "measure": "total_assets",
+        "claimed_value": "100",
+        "year": 2031
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2031,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "insufficient_evidence",
+        "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+        "sources": {},
+        "observations": [],
+        "operation": "fact",
+        "measure": "total_assets",
+        "claimed_value": "100",
+        "claimed_unit": "USD_billions",
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0009557500015944242
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's total assets was $100B in FY2031.\", \"plan\": \"Verify Microsoft's total assets for FY2031. Since FY2031 is in the future, check available SEC filings (up to recent years like FY2023/2024/2025) to see if a $100B total assets claim for FY2031 is verifiable or false/speculative.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "total assets FY2031",
+                  "company": "MSFT",
+                  "year": 2024
+                },
+                "id": "call_12656475985154866085"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+                },
+                "id": "call_12656475985154866085"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2024,
+                  "query": "total assets",
+                  "company": "MSFT"
+                },
+                "id": "call_5801695551990032734"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+                },
+                "id": "call_5801695551990032734"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "company": "MSFT",
+                  "unit": "USD_billions",
+                  "measure": "total_assets",
+                  "claimed_value": "100",
+                  "year": 2031
+                },
+                "id": "call_4372997694068380232"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2031,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+                  "sources": {},
+                  "observations": [],
+                  "operation": "fact",
+                  "measure": "total_assets",
+                  "claimed_value": "100",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "insufficient_evidence",
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_4372997694068380232"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "explanation": "FY2031 is in the future and there are no reported financial statements or data available for Microsoft's total assets in FY2031 in the loaded dataset or filings. Thus, the claim cannot be verified and is insufficient/speculative.",
+                  "verdict": "insufficient_evidence",
+                  "evidence_ids": [],
+                  "calc_id": "calc-1"
+                },
+                "id": "call_11601295792483643671"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2509,
+          "candidatesTokenCount": 94,
+          "totalTokenCount": 2603,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2509
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.2163729999447241
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "explanation": "FY2031 is in the future and there are no reported financial statements or data available for Microsoft's total assets in FY2031 in the loaded dataset or filings. Thus, the claim cannot be verified and is insufficient/speculative.",
+        "verdict": "insufficient_evidence",
+        "evidence_ids": [],
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00011933303903788328
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's total assets was $100B in FY2031.\", \"draft\": {\"verdict\": \"insufficient_evidence\", \"calc_id\": \"calc-1\", \"evidence_ids\": [], \"explanation\": \"Expected one MSFT/total_assets/2031 observation; found 0\"}, \"required_original_reads\": [\"__coverage__\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "__coverage__"
+                  ]
+                },
+                "id": "call_17129835063287656565"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 414,
+          "candidatesTokenCount": 22,
+          "totalTokenCount": 436,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 414
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.7909568749601021
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "__coverage__"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "numeric_years": {
+              "MSFT": [
+                2022,
+                2023,
+                2024,
+                2025,
+                2026
+              ],
+              "GOOGL": [
+                2021,
+                2022,
+                2023,
+                2024,
+                2025
+              ],
+              "AAPL": [
+                2022,
+                2023,
+                2024,
+                2025,
+                2026
+              ]
+            },
+            "indexed_company_years": [
+              [
+                "AAPL",
+                2024
+              ],
+              [
+                "AAPL",
+                2025
+              ],
+              [
+                "AAPL",
+                2026
+              ],
+              [
+                "GOOGL",
+                2023
+              ],
+              [
+                "GOOGL",
+                2024
+              ],
+              [
+                "GOOGL",
+                2025
+              ],
+              [
+                "MSFT",
+                2024
+              ],
+              [
+                "MSFT",
+                2025
+              ],
+              [
+                "MSFT",
+                2026
+              ]
+            ]
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00341712508816272
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's total assets was $100B in FY2031.\", \"draft\": {\"verdict\": \"insufficient_evidence\", \"calc_id\": \"calc-1\", \"evidence_ids\": [], \"explanation\": \"Expected one MSFT/total_assets/2031 observation; found 0\"}, \"required_original_reads\": [\"__coverage__\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "__coverage__"
+                  ]
+                },
+                "id": "call_17129835063287656565"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "numeric_years": {
+                        "MSFT": [
+                          2022,
+                          2023,
+                          2024,
+                          2025,
+                          2026
+                        ],
+                        "GOOGL": [
+                          2021,
+                          2022,
+                          2023,
+                          2024,
+                          2025
+                        ],
+                        "AAPL": [
+                          2022,
+                          2023,
+                          2024,
+                          2025,
+                          2026
+                        ]
+                      },
+                      "indexed_company_years": [
+                        [
+                          "AAPL",
+                          2024
+                        ],
+                        [
+                          "AAPL",
+                          2025
+                        ],
+                        [
+                          "AAPL",
+                          2026
+                        ],
+                        [
+                          "GOOGL",
+                          2023
+                        ],
+                        [
+                          "GOOGL",
+                          2024
+                        ],
+                        [
+                          "GOOGL",
+                          2025
+                        ],
+                        [
+                          "MSFT",
+                          2024
+                        ],
+                        [
+                          "MSFT",
+                          2025
+                        ],
+                        [
+                          "MSFT",
+                          2026
+                        ]
+                      ]
+                    }
+                  ]
+                },
+                "id": "call_17129835063287656565"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "approved": true,
+                  "issues": []
+                },
+                "id": "call_16928886392088750888"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 638,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 655,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 638
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9694479999598116
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "approved": true,
+        "issues": []
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0006619580090045929
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "1c6891a630e873010b4957f6e2d0e8fa6ca474e83df408b6b23602d0583c5c27"
+}

@@ -1,0 +1,1542 @@
+{
+  "case": {
+    "id": "final-004",
+    "claim": "Microsoft's diluted EPS was $14.64 in FY2025.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "MSFT",
+      "fiscal_year": 2025,
+      "verified_value": 13.64,
+      "verified_unit": "USD/shares",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-msft-0001193125-26-323660"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-004",
+    "system": "multi",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 8.082959500025027,
+    "tool_calls": 7,
+    "usage": {
+      "input_tokens": 18589,
+      "output_tokens": 638,
+      "total_tokens": 19227,
+      "usage_complete": true,
+      "model_calls": 7,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "contradicted",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-msft-0001193125-26-323660",
+      "msft-10k-fy2025-59a607cbb5d12ca3",
+      "msft-10k-fy2025-984c3c69173ee04f"
+    ],
+    "sources": {
+      "sec-msft-0001193125-26-323660": {
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+        "section": "XBRL financial data, 10-K filed 2026-07-29",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+        "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      },
+      "msft-10k-fy2025-59a607cbb5d12ca3": {
+        "doc_id": "msft-10k-fy2025",
+        "company": "MSFT",
+        "year": 2025,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+        "kind": "table",
+        "source_type": "10-K",
+        "section": "Item 7 MD&A",
+        "accession": "0000950170-25-100235",
+        "filed": "2025-07-30",
+        "id": "msft-10k-fy2025-59a607cbb5d12ca3",
+        "blocks": [
+          294,
+          294
+        ],
+        "text": "(In millions, except percentages and per share amounts) 2025 2024 Percentage Change Revenue $ 281,724 $ 245,122 15% Gross margin 193,893 171,008 13% Operating income 128,528 109,433 17% Net income 101,832 88,136 16% Diluted earnings per share 13.64 11.80 16%",
+        "score": 0.695431,
+        "rank": 4,
+        "method": "embedding"
+      },
+      "msft-10k-fy2025-984c3c69173ee04f": {
+        "doc_id": "msft-10k-fy2025",
+        "company": "MSFT",
+        "year": 2025,
+        "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+        "kind": "table",
+        "source_type": "10-K",
+        "section": "Item 8 Financial Statements",
+        "accession": "0000950170-25-100235",
+        "filed": "2025-07-30",
+        "id": "msft-10k-fy2025-984c3c69173ee04f",
+        "blocks": [
+          391,
+          391
+        ],
+        "text": "(In millions, except per share amounts) Year Ended June 30, 2025 2024 2023 Revenue: Product $ 63,946 $ 64,773 $ 64,699 Service and other 217,778 180,349 147,216 Total revenue 281,724 245,122 211,915 Cost of revenue: Product 13,501 15,272 17,804 Service and other 74,330 58,842 48,059 Total cost of revenue 87,831 74,114 65,863 Gross margin 193,893 171,008 146,052 Research and development 32,488 29,510 27,195 Sales and marketing 25,654 24,456 22,759 General and administrative 7,223 7,609 7,575 Operating income 128,528 109,433 88,523 Other income (expense), net ( 4,901 ) ( 1,646 ) 788 Income before income taxes 123,627 107,787 89,311 Provision for income taxes 21,795 19,651 16,950 Net income $ 101,832 $ 88,136 $ 72,361 Earnings per share: Basic $ 13.70 $ 11.86 $ 9.72 Diluted $ 13.64 $ 11.80 $ 9.68 Weighted average shares outstanding: Basic 7,433 7,431 7,446 Diluted 7,465 7,469 7,472",
+        "score": 0.695042,
+        "rank": 5,
+        "method": "embedding"
+      }
+    },
+    "calculation": {
+      "company": "MSFT",
+      "fiscal_year": 2025,
+      "metric": "eps_diluted",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 13.64,
+      "unit": "USD/shares",
+      "observations": [
+        {
+          "id": "msft-eps_diluted-2025",
+          "company": "MSFT",
+          "metric": "eps_diluted",
+          "value": 13.64,
+          "unit": "USD/shares",
+          "fiscal_year": 2025,
+          "period_start": "2024-07-01",
+          "period_end": "2025-06-30",
+          "source_id": "sec-msft-0001193125-26-323660",
+          "period_type": "duration",
+          "tag": "EarningsPerShareDiluted",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "msft-eps_diluted-2025"
+      ],
+      "sources": {
+        "sec-msft-0001193125-26-323660": {
+          "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+          "section": "XBRL financial data, 10-K filed 2026-07-29",
+          "accession": "0001193125-26-323660",
+          "form": "10-K",
+          "filed": "2026-07-29",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+          "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "eps_diluted",
+      "claimed_value": "14.64",
+      "claimed_unit": "USD/shares",
+      "verdict": "contradicted",
+      "verified_value": 13.64,
+      "verified_unit": "USD/shares",
+      "tolerance": 0.005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 13.64,
+    "verified_unit": "USD/shares",
+    "observations": [
+      {
+        "id": "msft-eps_diluted-2025",
+        "company": "MSFT",
+        "metric": "eps_diluted",
+        "value": 13.64,
+        "unit": "USD/shares",
+        "fiscal_year": 2025,
+        "period_start": "2024-07-01",
+        "period_end": "2025-06-30",
+        "source_id": "sec-msft-0001193125-26-323660",
+        "period_type": "duration",
+        "tag": "EarningsPerShareDiluted",
+        "accession": "0001193125-26-323660",
+        "form": "10-K",
+        "filed": "2026-07-29",
+        "restated": false
+      }
+    ],
+    "explanation": "MSFT FY2025 eps_diluted: verified 13.64 USD/shares; claimed 14.64 USD/shares. The claim is contradicted at the stated rounding precision.",
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "msft-10k-fy2025-59a607cbb5d12ca3",
+        "msft-10k-fy2025-984c3c69173ee04f",
+        "msft-eps_diluted-2025",
+        "sec-msft-0001193125-26-323660"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {
+      "sec-msft-0001193125-26-323660": "sec_company_facts",
+      "msft-10k-fy2025-59a607cbb5d12ca3": "10-K",
+      "msft-10k-fy2025-984c3c69173ee04f": "10-K"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's diluted EPS was $14.64 in FY2025.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Verify Microsoft's diluted EPS for FY2025 by searching the Microsoft FY2025 Form 10-K or income statement filings."
+                },
+                "id": "call_16372670686909274389"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 166,
+          "candidatesTokenCount": 47,
+          "totalTokenCount": 213,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 166
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8011828330345452
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Verify Microsoft's diluted EPS for FY2025 by searching the Microsoft FY2025 Form 10-K or income statement filings."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 4.62500611320138e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's diluted EPS was $14.64 in FY2025.\", \"plan\": \"Verify Microsoft's diluted EPS for FY2025 by searching the Microsoft FY2025 Form 10-K or income statement filings.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "measure": "eps_diluted",
+                  "claimed_value": "14.64",
+                  "unit": "USD/shares",
+                  "year": 2025,
+                  "company": "MSFT",
+                  "operation": "fact"
+                },
+                "id": "call_5574402328611074993"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2129,
+          "candidatesTokenCount": 57,
+          "totalTokenCount": 2186,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2129
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.1149292920017615
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "calculate",
+      "input": {
+        "measure": "eps_diluted",
+        "claimed_value": "14.64",
+        "unit": "USD/shares",
+        "year": 2025,
+        "company": "MSFT",
+        "operation": "fact"
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2025,
+        "metric": "eps_diluted",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 13.64,
+        "unit": "USD/shares",
+        "observations": [
+          {
+            "id": "msft-eps_diluted-2025",
+            "company": "MSFT",
+            "metric": "eps_diluted",
+            "value": 13.64,
+            "unit": "USD/shares",
+            "fiscal_year": 2025,
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "msft-eps_diluted-2025"
+        ],
+        "sources": {
+          "sec-msft-0001193125-26-323660": {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "eps_diluted",
+        "claimed_value": "14.64",
+        "claimed_unit": "USD/shares",
+        "verdict": "contradicted",
+        "verified_value": 13.64,
+        "verified_unit": "USD/shares",
+        "tolerance": 0.005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0018048339989036322
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's diluted EPS was $14.64 in FY2025.\", \"plan\": \"Verify Microsoft's diluted EPS for FY2025 by searching the Microsoft FY2025 Form 10-K or income statement filings.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "measure": "eps_diluted",
+                  "claimed_value": "14.64",
+                  "unit": "USD/shares",
+                  "year": 2025,
+                  "company": "MSFT",
+                  "operation": "fact"
+                },
+                "id": "call_5574402328611074993"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2025,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 13.64,
+                  "unit": "USD/shares",
+                  "observations": [
+                    {
+                      "id": "msft-eps_diluted-2025",
+                      "company": "MSFT",
+                      "metric": "eps_diluted",
+                      "value": 13.64,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-eps_diluted-2025"
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "eps_diluted",
+                  "claimed_value": "14.64",
+                  "claimed_unit": "USD/shares",
+                  "verdict": "contradicted",
+                  "verified_value": 13.64,
+                  "verified_unit": "USD/shares",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_5574402328611074993"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "diluted earnings per share 14.64 13.64 income statements",
+                  "year": 2025,
+                  "company": "MSFT"
+                },
+                "id": "call_11941711314833152645"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2844,
+          "candidatesTokenCount": 49,
+          "totalTokenCount": 2893,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2844
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.082353041972965
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "search_filings",
+      "input": {
+        "query": "diluted earnings per share 14.64 13.64 income statements",
+        "year": 2025,
+        "company": "MSFT"
+      },
+      "output": {
+        "passages": [
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 8 Financial Statements",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-05e1a67d2909b277",
+            "blocks": [
+              462,
+              462
+            ],
+            "text": "(In millions, except per share amounts) Year Ended June 30, 2025 2024 2023 Net income available for common shareholders (A) $ 101,832 $ 88,136 $ 72,361 Weighted average outstanding shares of common stock (B) 7,433 7,431 7,446 Dilutive effect of stock-based awards 32 38 26 Common stock and common stock equivalents (C) 7,465 7,469 7,472 Earnings Per Share Basic (A/B) $ 13.70 $ 11.86 $ 9.72 Diluted (A/C) $ 13.64 $ 11.80 $ 9.68",
+            "score": 0.710879,
+            "rank": 1,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 8 Financial Statements",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-086b3ca7613c0663",
+            "blocks": [
+              512,
+              512
+            ],
+            "text": "(In millions, except per share amounts) Year Ended June 30, 2024 2023 Revenue $ 247,442 $ 219,790 Net income 88,308 71,383 Diluted earnings per share 11.82 9.55",
+            "score": 0.699468,
+            "rank": 2,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 8 Financial Statements",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-77b938a7a001c12a",
+            "blocks": [
+              458,
+              461
+            ],
+            "text": "Income Statement – Disaggregation of Income Statement Expenses\n\nIn November 2024, the FASB issued a new standard to expand disclosures about income statement expenses. The guidance requires disaggregation of certain costs and expenses included in each relevant expense caption on our consolidated income statements in a separate note to the financial statements at each interim and annual reporting period, including amounts of purchases of inventory, employee compensation, depreciation, and intangible asset amortization. The standard will be effective for us beginning with our annual reporting for fiscal year 2028 and interim periods thereafter, with early adoption permitted. We are currently evaluating the impact of this standard on our disclosures.\n\nBasic earnings per share (“EPS”) is computed based on the weighted average number of shares of common stock outstanding during the period. Diluted EPS is computed based on the weighted average number of shares of common stock plus the effect of dilutive potential common shares outstanding during the period using the treasury stock method. Dilutive potential common shares include outstanding stock options and stock awards.\n\nThe components of basic and diluted EPS were as follows:",
+            "score": 0.698889,
+            "rank": 3,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 7 MD&A",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-59a607cbb5d12ca3",
+            "blocks": [
+              294,
+              294
+            ],
+            "text": "(In millions, except percentages and per share amounts) 2025 2024 Percentage Change Revenue $ 281,724 $ 245,122 15% Gross margin 193,893 171,008 13% Operating income 128,528 109,433 17% Net income 101,832 88,136 16% Diluted earnings per share 13.64 11.80 16%",
+            "score": 0.695431,
+            "rank": 4,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 8 Financial Statements",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-984c3c69173ee04f",
+            "blocks": [
+              391,
+              391
+            ],
+            "text": "(In millions, except per share amounts) Year Ended June 30, 2025 2024 2023 Revenue: Product $ 63,946 $ 64,773 $ 64,699 Service and other 217,778 180,349 147,216 Total revenue 281,724 245,122 211,915 Cost of revenue: Product 13,501 15,272 17,804 Service and other 74,330 58,842 48,059 Total cost of revenue 87,831 74,114 65,863 Gross margin 193,893 171,008 146,052 Research and development 32,488 29,510 27,195 Sales and marketing 25,654 24,456 22,759 General and administrative 7,223 7,609 7,575 Operating income 128,528 109,433 88,523 Other income (expense), net ( 4,901 ) ( 1,646 ) 788 Income before income taxes 123,627 107,787 89,311 Provision for income taxes 21,795 19,651 16,950 Net income $ 101,832 $ 88,136 $ 72,361 Earnings per share: Basic $ 13.70 $ 11.86 $ 9.72 Diluted $ 13.64 $ 11.80 $ 9.68 Weighted average shares outstanding: Basic 7,433 7,431 7,446 Diluted 7,465 7,469 7,472",
+            "score": 0.695042,
+            "rank": 5,
+            "method": "embedding"
+          }
+        ],
+        "index_available": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 1.4412620419170707
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's diluted EPS was $14.64 in FY2025.\", \"plan\": \"Verify Microsoft's diluted EPS for FY2025 by searching the Microsoft FY2025 Form 10-K or income statement filings.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "measure": "eps_diluted",
+                  "claimed_value": "14.64",
+                  "unit": "USD/shares",
+                  "year": 2025,
+                  "company": "MSFT",
+                  "operation": "fact"
+                },
+                "id": "call_5574402328611074993"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2025,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 13.64,
+                  "unit": "USD/shares",
+                  "observations": [
+                    {
+                      "id": "msft-eps_diluted-2025",
+                      "company": "MSFT",
+                      "metric": "eps_diluted",
+                      "value": 13.64,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-eps_diluted-2025"
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "eps_diluted",
+                  "claimed_value": "14.64",
+                  "claimed_unit": "USD/shares",
+                  "verdict": "contradicted",
+                  "verified_value": 13.64,
+                  "verified_unit": "USD/shares",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_5574402328611074993"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "diluted earnings per share 14.64 13.64 income statements",
+                  "year": 2025,
+                  "company": "MSFT"
+                },
+                "id": "call_11941711314833152645"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "passages": [
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-05e1a67d2909b277",
+                      "blocks": [
+                        462,
+                        462
+                      ],
+                      "text": "(In millions, except per share amounts) Year Ended June 30, 2025 2024 2023 Net income available for common shareholders (A) $ 101,832 $ 88,136 $ 72,361 Weighted average outstanding shares of common stock (B) 7,433 7,431 7,446 Dilutive effect of stock-based awards 32 38 26 Common stock and common stock equivalents (C) 7,465 7,469 7,472 Earnings Per Share Basic (A/B) $ 13.70 $ 11.86 $ 9.72 Diluted (A/C) $ 13.64 $ 11.80 $ 9.68",
+                      "score": 0.710879,
+                      "rank": 1,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-086b3ca7613c0663",
+                      "blocks": [
+                        512,
+                        512
+                      ],
+                      "text": "(In millions, except per share amounts) Year Ended June 30, 2024 2023 Revenue $ 247,442 $ 219,790 Net income 88,308 71,383 Diluted earnings per share 11.82 9.55",
+                      "score": 0.699468,
+                      "rank": 2,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-77b938a7a001c12a",
+                      "blocks": [
+                        458,
+                        461
+                      ],
+                      "text": "Income Statement – Disaggregation of Income Statement Expenses\n\nIn November 2024, the FASB issued a new standard to expand disclosures about income statement expenses. The guidance requires disaggregation of certain costs and expenses included in each relevant expense caption on our consolidated income statements in a separate note to the financial statements at each interim and annual reporting period, including amounts of purchases of inventory, employee compensation, depreciation, and intangible asset amortization. The standard will be effective for us beginning with our annual reporting for fiscal year 2028 and interim periods thereafter, with early adoption permitted. We are currently evaluating the impact of this standard on our disclosures.\n\nBasic earnings per share (“EPS”) is computed based on the weighted average number of shares of common stock outstanding during the period. Diluted EPS is computed based on the weighted average number of shares of common stock plus the effect of dilutive potential common shares outstanding during the period using the treasury stock method. Dilutive potential common shares include outstanding stock options and stock awards.\n\nThe components of basic and diluted EPS were as follows:",
+                      "score": 0.698889,
+                      "rank": 3,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-59a607cbb5d12ca3",
+                      "blocks": [
+                        294,
+                        294
+                      ],
+                      "text": "(In millions, except percentages and per share amounts) 2025 2024 Percentage Change Revenue $ 281,724 $ 245,122 15% Gross margin 193,893 171,008 13% Operating income 128,528 109,433 17% Net income 101,832 88,136 16% Diluted earnings per share 13.64 11.80 16%",
+                      "score": 0.695431,
+                      "rank": 4,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-984c3c69173ee04f",
+                      "blocks": [
+                        391,
+                        391
+                      ],
+                      "text": "(In millions, except per share amounts) Year Ended June 30, 2025 2024 2023 Revenue: Product $ 63,946 $ 64,773 $ 64,699 Service and other 217,778 180,349 147,216 Total revenue 281,724 245,122 211,915 Cost of revenue: Product 13,501 15,272 17,804 Service and other 74,330 58,842 48,059 Total cost of revenue 87,831 74,114 65,863 Gross margin 193,893 171,008 146,052 Research and development 32,488 29,510 27,195 Sales and marketing 25,654 24,456 22,759 General and administrative 7,223 7,609 7,575 Operating income 128,528 109,433 88,523 Other income (expense), net ( 4,901 ) ( 1,646 ) 788 Income before income taxes 123,627 107,787 89,311 Provision for income taxes 21,795 19,651 16,950 Net income $ 101,832 $ 88,136 $ 72,361 Earnings per share: Basic $ 13.70 $ 11.86 $ 9.72 Diluted $ 13.64 $ 11.80 $ 9.68 Weighted average shares outstanding: Basic 7,433 7,431 7,446 Diluted 7,465 7,469 7,472",
+                      "score": 0.695042,
+                      "rank": 5,
+                      "method": "embedding"
+                    }
+                  ],
+                  "index_available": true
+                },
+                "id": "call_11941711314833152645"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "verdict": "contradicted",
+                  "evidence_ids": [
+                    "msft-10k-fy2025-59a607cbb5d12ca3",
+                    "msft-10k-fy2025-984c3c69173ee04f"
+                  ],
+                  "calc_id": "calc-1",
+                  "explanation": "According to Microsoft's FY2025 Form 10-K (Item 7 and Item 8 Financial Statements), Microsoft's diluted earnings per share for the fiscal year ended June 30, 2025 was $13.64, not $14.64."
+                },
+                "id": "call_10130053679639003672"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 5178,
+          "candidatesTokenCount": 165,
+          "totalTokenCount": 5343,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 5178
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.8538164999336004
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "verdict": "contradicted",
+        "evidence_ids": [
+          "msft-10k-fy2025-59a607cbb5d12ca3",
+          "msft-10k-fy2025-984c3c69173ee04f"
+        ],
+        "calc_id": "calc-1",
+        "explanation": "According to Microsoft's FY2025 Form 10-K (Item 7 and Item 8 Financial Statements), Microsoft's diluted earnings per share for the fiscal year ended June 30, 2025 was $13.64, not $14.64."
+      },
+      "output": {
+        "error": "Cite the sources used by the selected calculation"
+      },
+      "status": "error",
+      "latency_seconds": 7.679197005927563e-05
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's diluted EPS was $14.64 in FY2025.\", \"plan\": \"Verify Microsoft's diluted EPS for FY2025 by searching the Microsoft FY2025 Form 10-K or income statement filings.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "measure": "eps_diluted",
+                  "claimed_value": "14.64",
+                  "unit": "USD/shares",
+                  "year": 2025,
+                  "company": "MSFT",
+                  "operation": "fact"
+                },
+                "id": "call_5574402328611074993"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2025,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 13.64,
+                  "unit": "USD/shares",
+                  "observations": [
+                    {
+                      "id": "msft-eps_diluted-2025",
+                      "company": "MSFT",
+                      "metric": "eps_diluted",
+                      "value": 13.64,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "msft-eps_diluted-2025"
+                  ],
+                  "sources": {
+                    "sec-msft-0001193125-26-323660": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "eps_diluted",
+                  "claimed_value": "14.64",
+                  "claimed_unit": "USD/shares",
+                  "verdict": "contradicted",
+                  "verified_value": 13.64,
+                  "verified_unit": "USD/shares",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_5574402328611074993"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "diluted earnings per share 14.64 13.64 income statements",
+                  "year": 2025,
+                  "company": "MSFT"
+                },
+                "id": "call_11941711314833152645"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "passages": [
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-05e1a67d2909b277",
+                      "blocks": [
+                        462,
+                        462
+                      ],
+                      "text": "(In millions, except per share amounts) Year Ended June 30, 2025 2024 2023 Net income available for common shareholders (A) $ 101,832 $ 88,136 $ 72,361 Weighted average outstanding shares of common stock (B) 7,433 7,431 7,446 Dilutive effect of stock-based awards 32 38 26 Common stock and common stock equivalents (C) 7,465 7,469 7,472 Earnings Per Share Basic (A/B) $ 13.70 $ 11.86 $ 9.72 Diluted (A/C) $ 13.64 $ 11.80 $ 9.68",
+                      "score": 0.710879,
+                      "rank": 1,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-086b3ca7613c0663",
+                      "blocks": [
+                        512,
+                        512
+                      ],
+                      "text": "(In millions, except per share amounts) Year Ended June 30, 2024 2023 Revenue $ 247,442 $ 219,790 Net income 88,308 71,383 Diluted earnings per share 11.82 9.55",
+                      "score": 0.699468,
+                      "rank": 2,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-77b938a7a001c12a",
+                      "blocks": [
+                        458,
+                        461
+                      ],
+                      "text": "Income Statement – Disaggregation of Income Statement Expenses\n\nIn November 2024, the FASB issued a new standard to expand disclosures about income statement expenses. The guidance requires disaggregation of certain costs and expenses included in each relevant expense caption on our consolidated income statements in a separate note to the financial statements at each interim and annual reporting period, including amounts of purchases of inventory, employee compensation, depreciation, and intangible asset amortization. The standard will be effective for us beginning with our annual reporting for fiscal year 2028 and interim periods thereafter, with early adoption permitted. We are currently evaluating the impact of this standard on our disclosures.\n\nBasic earnings per share (“EPS”) is computed based on the weighted average number of shares of common stock outstanding during the period. Diluted EPS is computed based on the weighted average number of shares of common stock plus the effect of dilutive potential common shares outstanding during the period using the treasury stock method. Dilutive potential common shares include outstanding stock options and stock awards.\n\nThe components of basic and diluted EPS were as follows:",
+                      "score": 0.698889,
+                      "rank": 3,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-59a607cbb5d12ca3",
+                      "blocks": [
+                        294,
+                        294
+                      ],
+                      "text": "(In millions, except percentages and per share amounts) 2025 2024 Percentage Change Revenue $ 281,724 $ 245,122 15% Gross margin 193,893 171,008 13% Operating income 128,528 109,433 17% Net income 101,832 88,136 16% Diluted earnings per share 13.64 11.80 16%",
+                      "score": 0.695431,
+                      "rank": 4,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-984c3c69173ee04f",
+                      "blocks": [
+                        391,
+                        391
+                      ],
+                      "text": "(In millions, except per share amounts) Year Ended June 30, 2025 2024 2023 Revenue: Product $ 63,946 $ 64,773 $ 64,699 Service and other 217,778 180,349 147,216 Total revenue 281,724 245,122 211,915 Cost of revenue: Product 13,501 15,272 17,804 Service and other 74,330 58,842 48,059 Total cost of revenue 87,831 74,114 65,863 Gross margin 193,893 171,008 146,052 Research and development 32,488 29,510 27,195 Sales and marketing 25,654 24,456 22,759 General and administrative 7,223 7,609 7,575 Operating income 128,528 109,433 88,523 Other income (expense), net ( 4,901 ) ( 1,646 ) 788 Income before income taxes 123,627 107,787 89,311 Provision for income taxes 21,795 19,651 16,950 Net income $ 101,832 $ 88,136 $ 72,361 Earnings per share: Basic $ 13.70 $ 11.86 $ 9.72 Diluted $ 13.64 $ 11.80 $ 9.68 Weighted average shares outstanding: Basic 7,433 7,431 7,446 Diluted 7,465 7,469 7,472",
+                      "score": 0.695042,
+                      "rank": 5,
+                      "method": "embedding"
+                    }
+                  ],
+                  "index_available": true
+                },
+                "id": "call_11941711314833152645"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "verdict": "contradicted",
+                  "evidence_ids": [
+                    "msft-10k-fy2025-59a607cbb5d12ca3",
+                    "msft-10k-fy2025-984c3c69173ee04f"
+                  ],
+                  "calc_id": "calc-1",
+                  "explanation": "According to Microsoft's FY2025 Form 10-K (Item 7 and Item 8 Financial Statements), Microsoft's diluted earnings per share for the fiscal year ended June 30, 2025 was $13.64, not $14.64."
+                },
+                "id": "call_10130053679639003672"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "propose_verdict",
+                "response": {
+                  "error": "Cite the sources used by the selected calculation"
+                },
+                "id": "call_10130053679639003672"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "evidence_ids": [
+                    "sec-msft-0001193125-26-323660",
+                    "msft-10k-fy2025-59a607cbb5d12ca3",
+                    "msft-10k-fy2025-984c3c69173ee04f"
+                  ],
+                  "explanation": "According to Microsoft's FY2025 Form 10-K, Microsoft's diluted earnings per share for the fiscal year ended June 30, 2025 was $13.64, not $14.64.",
+                  "verdict": "contradicted",
+                  "calc_id": "calc-1"
+                },
+                "id": "call_17124357332508204632"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 5366,
+          "candidatesTokenCount": 183,
+          "totalTokenCount": 5549,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 5366
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.0429181249346584
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "evidence_ids": [
+          "sec-msft-0001193125-26-323660",
+          "msft-10k-fy2025-59a607cbb5d12ca3",
+          "msft-10k-fy2025-984c3c69173ee04f"
+        ],
+        "explanation": "According to Microsoft's FY2025 Form 10-K, Microsoft's diluted earnings per share for the fiscal year ended June 30, 2025 was $13.64, not $14.64.",
+        "verdict": "contradicted",
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00013904203660786152
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's diluted EPS was $14.64 in FY2025.\", \"draft\": {\"verdict\": \"contradicted\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-msft-0001193125-26-323660\", \"msft-10k-fy2025-59a607cbb5d12ca3\", \"msft-10k-fy2025-984c3c69173ee04f\"], \"verified_value\": 13.64, \"verified_unit\": \"USD/shares\", \"explanation\": \"MSFT FY2025 eps_diluted: verified 13.64 USD/shares; claimed 14.64 USD/shares. The claim is contradicted at the stated rounding precision.\"}, \"required_original_reads\": [\"msft-10k-fy2025-59a607cbb5d12ca3\", \"msft-10k-fy2025-984c3c69173ee04f\", \"msft-eps_diluted-2025\", \"sec-msft-0001193125-26-323660\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-10k-fy2025-59a607cbb5d12ca3",
+                    "msft-10k-fy2025-984c3c69173ee04f",
+                    "msft-eps_diluted-2025",
+                    "sec-msft-0001193125-26-323660"
+                  ]
+                },
+                "id": "call_4865673755355690424"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 640,
+          "candidatesTokenCount": 120,
+          "totalTokenCount": 760,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 640
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.7729743330273777
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence_batch",
+      "input": {
+        "source_ids": [
+          "msft-10k-fy2025-59a607cbb5d12ca3",
+          "msft-10k-fy2025-984c3c69173ee04f",
+          "msft-eps_diluted-2025",
+          "sec-msft-0001193125-26-323660"
+        ]
+      },
+      "output": {
+        "original_evidence": [
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 7 MD&A",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-59a607cbb5d12ca3",
+            "blocks": [
+              294,
+              294
+            ],
+            "text": "(In millions, except percentages and per share amounts) 2025 2024 Percentage Change Revenue $ 281,724 $ 245,122 15% Gross margin 193,893 171,008 13% Operating income 128,528 109,433 17% Net income 101,832 88,136 16% Diluted earnings per share 13.64 11.80 16%"
+          },
+          {
+            "doc_id": "msft-10k-fy2025",
+            "company": "MSFT",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 8 Financial Statements",
+            "accession": "0000950170-25-100235",
+            "filed": "2025-07-30",
+            "id": "msft-10k-fy2025-984c3c69173ee04f",
+            "blocks": [
+              391,
+              391
+            ],
+            "text": "(In millions, except per share amounts) Year Ended June 30, 2025 2024 2023 Revenue: Product $ 63,946 $ 64,773 $ 64,699 Service and other 217,778 180,349 147,216 Total revenue 281,724 245,122 211,915 Cost of revenue: Product 13,501 15,272 17,804 Service and other 74,330 58,842 48,059 Total cost of revenue 87,831 74,114 65,863 Gross margin 193,893 171,008 146,052 Research and development 32,488 29,510 27,195 Sales and marketing 25,654 24,456 22,759 General and administrative 7,223 7,609 7,575 Operating income 128,528 109,433 88,523 Other income (expense), net ( 4,901 ) ( 1,646 ) 788 Income before income taxes 123,627 107,787 89,311 Provision for income taxes 21,795 19,651 16,950 Net income $ 101,832 $ 88,136 $ 72,361 Earnings per share: Basic $ 13.70 $ 11.86 $ 9.72 Diluted $ 13.64 $ 11.80 $ 9.68 Weighted average shares outstanding: Basic 7,433 7,431 7,446 Diluted 7,465 7,469 7,472"
+          },
+          {
+            "id": "msft-eps_diluted-2025",
+            "company": "MSFT",
+            "metric": "eps_diluted",
+            "value": 13.64,
+            "unit": "USD/shares",
+            "fiscal_year": 2025,
+            "period_start": "2024-07-01",
+            "period_end": "2025-06-30",
+            "source_id": "sec-msft-0001193125-26-323660",
+            "period_type": "duration",
+            "tag": "EarningsPerShareDiluted",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "restated": false
+          },
+          {
+            "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+            "section": "XBRL financial data, 10-K filed 2026-07-29",
+            "accession": "0001193125-26-323660",
+            "form": "10-K",
+            "filed": "2026-07-29",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+            "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        ]
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0007299580611288548
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Microsoft's diluted EPS was $14.64 in FY2025.\", \"draft\": {\"verdict\": \"contradicted\", \"calc_id\": \"calc-1\", \"evidence_ids\": [\"sec-msft-0001193125-26-323660\", \"msft-10k-fy2025-59a607cbb5d12ca3\", \"msft-10k-fy2025-984c3c69173ee04f\"], \"verified_value\": 13.64, \"verified_unit\": \"USD/shares\", \"explanation\": \"MSFT FY2025 eps_diluted: verified 13.64 USD/shares; claimed 14.64 USD/shares. The claim is contradicted at the stated rounding precision.\"}, \"required_original_reads\": [\"msft-10k-fy2025-59a607cbb5d12ca3\", \"msft-10k-fy2025-984c3c69173ee04f\", \"msft-eps_diluted-2025\", \"sec-msft-0001193125-26-323660\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence_batch",
+                "args": {
+                  "source_ids": [
+                    "msft-10k-fy2025-59a607cbb5d12ca3",
+                    "msft-10k-fy2025-984c3c69173ee04f",
+                    "msft-eps_diluted-2025",
+                    "sec-msft-0001193125-26-323660"
+                  ]
+                },
+                "id": "call_4865673755355690424"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence_batch",
+                "response": {
+                  "original_evidence": [
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-59a607cbb5d12ca3",
+                      "blocks": [
+                        294,
+                        294
+                      ],
+                      "text": "(In millions, except percentages and per share amounts) 2025 2024 Percentage Change Revenue $ 281,724 $ 245,122 15% Gross margin 193,893 171,008 13% Operating income 128,528 109,433 17% Net income 101,832 88,136 16% Diluted earnings per share 13.64 11.80 16%"
+                    },
+                    {
+                      "doc_id": "msft-10k-fy2025",
+                      "company": "MSFT",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000950170-25-100235",
+                      "filed": "2025-07-30",
+                      "id": "msft-10k-fy2025-984c3c69173ee04f",
+                      "blocks": [
+                        391,
+                        391
+                      ],
+                      "text": "(In millions, except per share amounts) Year Ended June 30, 2025 2024 2023 Revenue: Product $ 63,946 $ 64,773 $ 64,699 Service and other 217,778 180,349 147,216 Total revenue 281,724 245,122 211,915 Cost of revenue: Product 13,501 15,272 17,804 Service and other 74,330 58,842 48,059 Total cost of revenue 87,831 74,114 65,863 Gross margin 193,893 171,008 146,052 Research and development 32,488 29,510 27,195 Sales and marketing 25,654 24,456 22,759 General and administrative 7,223 7,609 7,575 Operating income 128,528 109,433 88,523 Other income (expense), net ( 4,901 ) ( 1,646 ) 788 Income before income taxes 123,627 107,787 89,311 Provision for income taxes 21,795 19,651 16,950 Net income $ 101,832 $ 88,136 $ 72,361 Earnings per share: Basic $ 13.70 $ 11.86 $ 9.72 Diluted $ 13.64 $ 11.80 $ 9.68 Weighted average shares outstanding: Basic 7,433 7,431 7,446 Diluted 7,465 7,469 7,472"
+                    },
+                    {
+                      "id": "msft-eps_diluted-2025",
+                      "company": "MSFT",
+                      "metric": "eps_diluted",
+                      "value": 13.64,
+                      "unit": "USD/shares",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-07-01",
+                      "period_end": "2025-06-30",
+                      "source_id": "sec-msft-0001193125-26-323660",
+                      "period_type": "duration",
+                      "tag": "EarningsPerShareDiluted",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "restated": false
+                    },
+                    {
+                      "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/",
+                      "section": "XBRL financial data, 10-K filed 2026-07-29",
+                      "accession": "0001193125-26-323660",
+                      "form": "10-K",
+                      "filed": "2026-07-29",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+                      "raw_sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  ]
+                },
+                "id": "call_4865673755355690424"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "approved": true,
+                  "issues": []
+                },
+                "id": "call_10054845645259523675"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2266,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 2283,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2266
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9691168330609798
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "approved": true,
+        "issues": []
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.0008589169010519981
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "2bc933a174d973a0be41192192c94a2c34cc1debb2ca9002ddb117c3f6eac616"
+}

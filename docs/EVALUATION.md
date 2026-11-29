@@ -54,3 +54,12 @@ Apply the handout's repeated-run and uncertainty rules to binary feature outcome
 - `evals/results/`: explicitly reviewed/redacted final evidence to commit.
 
 Before submission, verify required artifacts are in the archive, not just ignored local folders. Never commit secrets; deletion from the latest file alone does not remove git history.
+
+## Frozen run now recorded
+
+See docs/FINAL_EVALUATION_2026-11-28.md for the completed 30-case, four-system
+held-out batch and five-case repeat sample (160 total attempts). The primary
+scores are programmatic and source references were confirmed by the author;
+no external grader or model judge is claimed. F1 answer grading and the final
+write-up/private demo are still pending. Additional analysis scripts under
+scripts operate only on saved exports and do not change frozen scores.

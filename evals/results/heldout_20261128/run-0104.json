@@ -1,0 +1,458 @@
+{
+  "case": {
+    "id": "final-026",
+    "claim": "Alphabet had approximately 190,820 employees at the end of FY2025.",
+    "expected": {
+      "verdict": "supported",
+      "company": "GOOGL",
+      "fiscal_year": 2025,
+      "evidence_groups": [
+        [
+          "googl-10k-fy2025-d8f5be0e47402d6f",
+          "googl-10k-fy2025-11370778b3139b35"
+        ]
+      ]
+    },
+    "category": "filing_disclosure",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-026",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 2.2400239169364795,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 4729,
+      "output_tokens": 146,
+      "total_tokens": 4875,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "explanation": "According to Alphabet's FY2025 Form 10-K (Item 1, Business), as of December 31, 2025, Alphabet had 190,820 employees.",
+    "evidence_ids": [
+      "googl-10k-fy2025-d8f5be0e47402d6f"
+    ],
+    "sources": {
+      "googl-10k-fy2025-d8f5be0e47402d6f": {
+        "doc_id": "googl-10k-fy2025",
+        "company": "GOOGL",
+        "year": 2025,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+        "kind": "text",
+        "source_type": "10-K",
+        "section": "Item 1 Business",
+        "accession": "0001652044-26-000018",
+        "filed": "2026-02-05",
+        "id": "googl-10k-fy2025-d8f5be0e47402d6f",
+        "blocks": [
+          77,
+          79
+        ],
+        "text": "As of December 31, 2025, Alphabet had 190,820 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to our employees.\n\nWhen appropriate we partner with outside companies on a contractual basis to provide a specialized service or to temporarily cover a short-term need. The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce. We choose our partners and staffing agencies carefully, and review their compliance with Google’s Supplier Code of Conduct.\n\nWe are subject to numerous United States (US) federal, state, and local, as well as foreign laws, and regulations covering a wide variety of subjects, and the scope of this coverage continues to broaden with continuing new legal and regulatory developments in the US and internationally. Like other companies in the technology industry, we face increasingly heightened scrutiny from both US and foreign governments with respect to our compliance with laws and regulations. Many of these laws and regulations are evolving and their applicability and scope, as interpreted by the courts, remain uncertain. Particularly with regard to AI; competition; consumer protection; content moderation, including access restrictions for minors; data privacy and security; intellectual property; news publications; and sustainability and other social matters, we have seen an increase in new and evolving laws and regulations, as well as related enforcement actions and investigations, being proposed and implemented in recent years by legislative and regulatory bodies around the world. As we have seen in recent years, different laws and regulations on the same topic may not always have the same requirements (and sometimes may seem to have conflicting requirements), and even when requirements overlap, the rules are not always consistently implemented, interpreted, and enforced from jurisdiction to jurisdiction.",
+        "score": 0.666182,
+        "rank": 1,
+        "method": "embedding"
+      }
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet had approximately 190,820 employees at the end of FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "employees 190,820",
+                  "year": 2025,
+                  "company": "GOOGL"
+                },
+                "id": "call_10751624209538811020"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1851,
+          "candidatesTokenCount": 40,
+          "totalTokenCount": 1891,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1851
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.0860476669622585
+    },
+    {
+      "kind": "tool",
+      "name": "search_filings",
+      "input": {
+        "query": "employees 190,820",
+        "year": 2025,
+        "company": "GOOGL"
+      },
+      "output": {
+        "passages": [
+          {
+            "doc_id": "googl-10k-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 1 Business",
+            "accession": "0001652044-26-000018",
+            "filed": "2026-02-05",
+            "id": "googl-10k-fy2025-d8f5be0e47402d6f",
+            "blocks": [
+              77,
+              79
+            ],
+            "text": "As of December 31, 2025, Alphabet had 190,820 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to our employees.\n\nWhen appropriate we partner with outside companies on a contractual basis to provide a specialized service or to temporarily cover a short-term need. The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce. We choose our partners and staffing agencies carefully, and review their compliance with Google’s Supplier Code of Conduct.\n\nWe are subject to numerous United States (US) federal, state, and local, as well as foreign laws, and regulations covering a wide variety of subjects, and the scope of this coverage continues to broaden with continuing new legal and regulatory developments in the US and internationally. Like other companies in the technology industry, we face increasingly heightened scrutiny from both US and foreign governments with respect to our compliance with laws and regulations. Many of these laws and regulations are evolving and their applicability and scope, as interpreted by the courts, remain uncertain. Particularly with regard to AI; competition; consumer protection; content moderation, including access restrictions for minors; data privacy and security; intellectual property; news publications; and sustainability and other social matters, we have seen an increase in new and evolving laws and regulations, as well as related enforcement actions and investigations, being proposed and implemented in recent years by legislative and regulatory bodies around the world. As we have seen in recent years, different laws and regulations on the same topic may not always have the same requirements (and sometimes may seem to have conflicting requirements), and even when requirements overlap, the rules are not always consistently implemented, interpreted, and enforced from jurisdiction to jurisdiction.",
+            "score": 0.666182,
+            "rank": 1,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "googl-10k-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 7 MD&A",
+            "accession": "0001652044-26-000018",
+            "filed": "2026-02-05",
+            "id": "googl-10k-fy2025-11370778b3139b35",
+            "blocks": [
+              342,
+              348
+            ],
+            "text": "• Changes to U.S. tax law enacted on July 4, 2025, allow, among other things, for immediate expensing of domestic research and experimentation costs and accelerated depreciation on eligible capital expenditures, the effects of which are included in operating cash flows for the year ended December 31, 2025.\n\n• Repurchases of Class A and Class C shares were $6.5 billion and $38.9 billion, respectively, totaling $45.4 billion for the year ended December 31, 2025.\n\n• Operating cash flow was $164.7 billion for the year ended December 31, 2025.\n\n• Capital expenditures, which primarily reflected investments in technical infrastructure, were $91.4 billion for the year ended December 31, 2025.\n\n• As of December 31, 2025, we had 190,820 employees.\n\nWe are monitoring ongoing developments surrounding international trade and the macroeconomic environment. As a result of volatility in international trade and financial markets, we may experience direct and indirect effects on our business, operations, and financial results. Our past results may not be indicative of our future performance, and our financial results may differ materially from historical trends.\n\nThe following table presents revenues by type (in millions):",
+            "score": 0.628293,
+            "rank": 2,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "googl-release-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm",
+            "kind": "table",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0001652044-26-000012",
+            "filed": "2026-02-04",
+            "id": "googl-release-fy2025-af91e130814d73fd",
+            "blocks": [
+              17,
+              17
+            ],
+            "text": "Quarter Ended December 31, 2024 2025 Google Search & other $ 54,034 $ 63,073 YouTube ads 10,473 11,383 Google Network 7,954 7,828 Google advertising 72,461 82,284 Google subscriptions, platforms, and devices 11,633 13,578 Google Services total 84,094 95,862 Google Cloud 11,955 17,664 Other Bets 400 370 Hedging gains (losses) 20 (68) Total revenues $ 96,469 $ 113,828 Total TAC $ 14,848 $ 16,597 Number of employees 183,323 190,820",
+            "score": 0.613851,
+            "rank": 3,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "googl-10k-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 1A Risk Factors",
+            "accession": "0001652044-26-000018",
+            "filed": "2026-02-05",
+            "id": "googl-10k-fy2025-ac50d1c97644d5b2",
+            "blocks": [
+              237,
+              238
+            ],
+            "text": "Our ability to compete effectively and our future success depend on our continuing to identify, hire, develop, motivate, and retain highly skilled personnel for all areas of our organization. Competition in our industry for qualified employees, particularly AI talent, is intense, and certain of our competitors have directly targeted, and may continue to target, our employees. In addition, our compensation arrangements, such as our equity award programs, may not always be successful in attracting new employees and retaining and motivating our existing employees. Immigration policy and regulatory changes, and uncertainty regarding such policies and regulations, may also affect our ability to hire, mobilize, or retain some of our global talent. All of our executive officers and key employees are at-will employees, and we do not maintain any key-person life insurance policies.\n\nWe believe that our corporate culture fosters innovation, creativity, and teamwork. As our organization grows and evolves, we may need to adapt our corporate culture and work environments to ever-changing circumstances, and these changes could affect our ability to compete effectively or have an adverse effect on our corporate culture.",
+            "score": 0.604556,
+            "rank": 4,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "googl-10k-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 1 Business",
+            "accession": "0001652044-26-000018",
+            "filed": "2026-02-05",
+            "id": "googl-10k-fy2025-0387695e6164ebc3",
+            "blocks": [
+              69,
+              76
+            ],
+            "text": "• social networks, which users may rely on for product or service referrals, rather than seeking information through traditional search engines; and\n\n• providers of workspace communication and connectivity products.\n\nCompeting successfully depends heavily on our ability to continually develop and distribute innovative products and technologies to the marketplace across our businesses. For example, for advertising, competing successfully depends on attracting and retaining:\n\n• users, for whom other products and services are literally one click away, on the basis of the relevance of our advertising, as well as the general usefulness, security, and availability of our products and services;\n\n• advertisers, primarily based on our ability to generate sales leads, and ultimately customers, and to deliver their advertisements in an efficient and effective manner across a variety of distribution channels even as trends in advertising mediums and user preferences change; and\n\n• content providers, primarily based on the quality of our advertiser base, our ability to help these partners generate revenues from advertising, and the terms of our agreements with them.\n\nFor additional information about competition, see Item 1A Risk Factors of this Annual Report on Form 10-K.\n\nOur people are critical for our continued success, so we work hard to create an environment where employees can have fulfilling careers and perform at a high level. We offer industry-leading benefits and programs to take care of the diverse needs of our employees and their families, including opportunities for career growth and development, resources to support their financial health, and access to excellent healthcare choices. Our competitive compensation programs help us to attract and retain key talent, and we will continue to invest in recruiting talented people to technical and non-technical roles and rewarding them well. We provide a variety of high-quality training and support to managers to build and strengthen their capabilities — ranging from courses for new managers, to learning resources that help them provide feedback and manage performance, to coaching and individual support.",
+            "score": 0.603879,
+            "rank": 5,
+            "method": "embedding"
+          }
+        ],
+        "index_available": true
+      },
+      "status": "ok",
+      "latency_seconds": 0.27591287496034056
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet had approximately 190,820 employees at the end of FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "employees 190,820",
+                  "year": 2025,
+                  "company": "GOOGL"
+                },
+                "id": "call_10751624209538811020"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "passages": [
+                    {
+                      "doc_id": "googl-10k-fy2025",
+                      "company": "GOOGL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 1 Business",
+                      "accession": "0001652044-26-000018",
+                      "filed": "2026-02-05",
+                      "id": "googl-10k-fy2025-d8f5be0e47402d6f",
+                      "blocks": [
+                        77,
+                        79
+                      ],
+                      "text": "As of December 31, 2025, Alphabet had 190,820 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to our employees.\n\nWhen appropriate we partner with outside companies on a contractual basis to provide a specialized service or to temporarily cover a short-term need. The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce. We choose our partners and staffing agencies carefully, and review their compliance with Google’s Supplier Code of Conduct.\n\nWe are subject to numerous United States (US) federal, state, and local, as well as foreign laws, and regulations covering a wide variety of subjects, and the scope of this coverage continues to broaden with continuing new legal and regulatory developments in the US and internationally. Like other companies in the technology industry, we face increasingly heightened scrutiny from both US and foreign governments with respect to our compliance with laws and regulations. Many of these laws and regulations are evolving and their applicability and scope, as interpreted by the courts, remain uncertain. Particularly with regard to AI; competition; consumer protection; content moderation, including access restrictions for minors; data privacy and security; intellectual property; news publications; and sustainability and other social matters, we have seen an increase in new and evolving laws and regulations, as well as related enforcement actions and investigations, being proposed and implemented in recent years by legislative and regulatory bodies around the world. As we have seen in recent years, different laws and regulations on the same topic may not always have the same requirements (and sometimes may seem to have conflicting requirements), and even when requirements overlap, the rules are not always consistently implemented, interpreted, and enforced from jurisdiction to jurisdiction.",
+                      "score": 0.666182,
+                      "rank": 1,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "googl-10k-fy2025",
+                      "company": "GOOGL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0001652044-26-000018",
+                      "filed": "2026-02-05",
+                      "id": "googl-10k-fy2025-11370778b3139b35",
+                      "blocks": [
+                        342,
+                        348
+                      ],
+                      "text": "• Changes to U.S. tax law enacted on July 4, 2025, allow, among other things, for immediate expensing of domestic research and experimentation costs and accelerated depreciation on eligible capital expenditures, the effects of which are included in operating cash flows for the year ended December 31, 2025.\n\n• Repurchases of Class A and Class C shares were $6.5 billion and $38.9 billion, respectively, totaling $45.4 billion for the year ended December 31, 2025.\n\n• Operating cash flow was $164.7 billion for the year ended December 31, 2025.\n\n• Capital expenditures, which primarily reflected investments in technical infrastructure, were $91.4 billion for the year ended December 31, 2025.\n\n• As of December 31, 2025, we had 190,820 employees.\n\nWe are monitoring ongoing developments surrounding international trade and the macroeconomic environment. As a result of volatility in international trade and financial markets, we may experience direct and indirect effects on our business, operations, and financial results. Our past results may not be indicative of our future performance, and our financial results may differ materially from historical trends.\n\nThe following table presents revenues by type (in millions):",
+                      "score": 0.628293,
+                      "rank": 2,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "googl-release-fy2025",
+                      "company": "GOOGL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm",
+                      "kind": "table",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0001652044-26-000012",
+                      "filed": "2026-02-04",
+                      "id": "googl-release-fy2025-af91e130814d73fd",
+                      "blocks": [
+                        17,
+                        17
+                      ],
+                      "text": "Quarter Ended December 31, 2024 2025 Google Search & other $ 54,034 $ 63,073 YouTube ads 10,473 11,383 Google Network 7,954 7,828 Google advertising 72,461 82,284 Google subscriptions, platforms, and devices 11,633 13,578 Google Services total 84,094 95,862 Google Cloud 11,955 17,664 Other Bets 400 370 Hedging gains (losses) 20 (68) Total revenues $ 96,469 $ 113,828 Total TAC $ 14,848 $ 16,597 Number of employees 183,323 190,820",
+                      "score": 0.613851,
+                      "rank": 3,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "googl-10k-fy2025",
+                      "company": "GOOGL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 1A Risk Factors",
+                      "accession": "0001652044-26-000018",
+                      "filed": "2026-02-05",
+                      "id": "googl-10k-fy2025-ac50d1c97644d5b2",
+                      "blocks": [
+                        237,
+                        238
+                      ],
+                      "text": "Our ability to compete effectively and our future success depend on our continuing to identify, hire, develop, motivate, and retain highly skilled personnel for all areas of our organization. Competition in our industry for qualified employees, particularly AI talent, is intense, and certain of our competitors have directly targeted, and may continue to target, our employees. In addition, our compensation arrangements, such as our equity award programs, may not always be successful in attracting new employees and retaining and motivating our existing employees. Immigration policy and regulatory changes, and uncertainty regarding such policies and regulations, may also affect our ability to hire, mobilize, or retain some of our global talent. All of our executive officers and key employees are at-will employees, and we do not maintain any key-person life insurance policies.\n\nWe believe that our corporate culture fosters innovation, creativity, and teamwork. As our organization grows and evolves, we may need to adapt our corporate culture and work environments to ever-changing circumstances, and these changes could affect our ability to compete effectively or have an adverse effect on our corporate culture.",
+                      "score": 0.604556,
+                      "rank": 4,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "googl-10k-fy2025",
+                      "company": "GOOGL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 1 Business",
+                      "accession": "0001652044-26-000018",
+                      "filed": "2026-02-05",
+                      "id": "googl-10k-fy2025-0387695e6164ebc3",
+                      "blocks": [
+                        69,
+                        76
+                      ],
+                      "text": "• social networks, which users may rely on for product or service referrals, rather than seeking information through traditional search engines; and\n\n• providers of workspace communication and connectivity products.\n\nCompeting successfully depends heavily on our ability to continually develop and distribute innovative products and technologies to the marketplace across our businesses. For example, for advertising, competing successfully depends on attracting and retaining:\n\n• users, for whom other products and services are literally one click away, on the basis of the relevance of our advertising, as well as the general usefulness, security, and availability of our products and services;\n\n• advertisers, primarily based on our ability to generate sales leads, and ultimately customers, and to deliver their advertisements in an efficient and effective manner across a variety of distribution channels even as trends in advertising mediums and user preferences change; and\n\n• content providers, primarily based on the quality of our advertiser base, our ability to help these partners generate revenues from advertising, and the terms of our agreements with them.\n\nFor additional information about competition, see Item 1A Risk Factors of this Annual Report on Form 10-K.\n\nOur people are critical for our continued success, so we work hard to create an environment where employees can have fulfilling careers and perform at a high level. We offer industry-leading benefits and programs to take care of the diverse needs of our employees and their families, including opportunities for career growth and development, resources to support their financial health, and access to excellent healthcare choices. Our competitive compensation programs help us to attract and retain key talent, and we will continue to invest in recruiting talented people to technical and non-technical roles and rewarding them well. We provide a variety of high-quality training and support to managers to build and strengthen their capabilities — ranging from courses for new managers, to learning resources that help them provide feedback and manage performance, to coaching and individual support.",
+                      "score": 0.603879,
+                      "rank": 5,
+                      "method": "embedding"
+                    }
+                  ],
+                  "index_available": true
+                },
+                "id": "call_10751624209538811020"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "verdict": "supported",
+                  "explanation": "According to Alphabet's FY2025 Form 10-K (Item 1, Business), as of December 31, 2025, Alphabet had 190,820 employees.",
+                  "evidence_ids": [
+                    "googl-10k-fy2025-d8f5be0e47402d6f"
+                  ]
+                },
+                "id": "call_9759389022277317722"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2878,
+          "candidatesTokenCount": 106,
+          "totalTokenCount": 2984,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2878
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.8778698750538751
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "verdict": "supported",
+        "explanation": "According to Alphabet's FY2025 Form 10-K (Item 1, Business), as of December 31, 2025, Alphabet had 190,820 employees.",
+        "evidence_ids": [
+          "googl-10k-fy2025-d8f5be0e47402d6f"
+        ]
+      },
+      "output": {
+        "verdict": "supported",
+        "explanation": "According to Alphabet's FY2025 Form 10-K (Item 1, Business), as of December 31, 2025, Alphabet had 190,820 employees.",
+        "evidence_ids": [
+          "googl-10k-fy2025-d8f5be0e47402d6f"
+        ],
+        "sources": {
+          "googl-10k-fy2025-d8f5be0e47402d6f": {
+            "doc_id": "googl-10k-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 1 Business",
+            "accession": "0001652044-26-000018",
+            "filed": "2026-02-05",
+            "id": "googl-10k-fy2025-d8f5be0e47402d6f",
+            "blocks": [
+              77,
+              79
+            ],
+            "text": "As of December 31, 2025, Alphabet had 190,820 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to our employees.\n\nWhen appropriate we partner with outside companies on a contractual basis to provide a specialized service or to temporarily cover a short-term need. The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce. We choose our partners and staffing agencies carefully, and review their compliance with Google’s Supplier Code of Conduct.\n\nWe are subject to numerous United States (US) federal, state, and local, as well as foreign laws, and regulations covering a wide variety of subjects, and the scope of this coverage continues to broaden with continuing new legal and regulatory developments in the US and internationally. Like other companies in the technology industry, we face increasingly heightened scrutiny from both US and foreign governments with respect to our compliance with laws and regulations. Many of these laws and regulations are evolving and their applicability and scope, as interpreted by the courts, remain uncertain. Particularly with regard to AI; competition; consumer protection; content moderation, including access restrictions for minors; data privacy and security; intellectual property; news publications; and sustainability and other social matters, we have seen an increase in new and evolving laws and regulations, as well as related enforcement actions and investigations, being proposed and implemented in recent years by legislative and regulatory bodies around the world. As we have seen in recent years, different laws and regulations on the same topic may not always have the same requirements (and sometimes may seem to have conflicting requirements), and even when requirements overlap, the rules are not always consistently implemented, interpreted, and enforced from jurisdiction to jurisdiction.",
+            "score": 0.666182,
+            "rank": 1,
+            "method": "embedding"
+          }
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 6.77080824971199e-05
+    }
+  ],
+  "original_trace_sha256": "9bfa3722981374ac2817775f1ab982eea9bdd43a148d9930a796086e2e86b3f8"
+}

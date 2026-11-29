@@ -1,0 +1,104 @@
+{
+  "case": {
+    "id": "final-028",
+    "claim": "Microsoft's total assets was $100B in FY2031.",
+    "expected": {
+      "verdict": "insufficient_evidence",
+      "company": "MSFT",
+      "fiscal_year": 2031
+    },
+    "category": "missing_coverage",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-028",
+    "system": "baseline",
+    "repeat": 1,
+    "status": "error",
+    "score": {
+      "passed": false,
+      "failures": [
+        "execution_error"
+      ]
+    },
+    "latency_seconds": 0.8566020840080455,
+    "tool_calls": 1,
+    "usage": {
+      "input_tokens": 1847,
+      "output_tokens": 32,
+      "total_tokens": 1879,
+      "usage_complete": true,
+      "model_calls": 1,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's total assets was $100B in FY2031."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "company": "MSFT",
+                  "year": 2026,
+                  "query": "total assets"
+                },
+                "id": "call_1075569447040740847"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1847,
+          "candidatesTokenCount": 32,
+          "totalTokenCount": 1879,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1847
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.8562392089515924
+    },
+    {
+      "kind": "tool",
+      "name": "search_filings",
+      "input": {
+        "company": "MSFT",
+        "year": 2026,
+        "query": "total assets"
+      },
+      "status": "error",
+      "output": {
+        "error": "Tool year must match an explicit fiscal year in the original claim; never substitute a loaded year"
+      },
+      "latency_seconds": 0.0003096249420195818
+    }
+  ],
+  "original_trace_sha256": "35c754794902926678d792cdf2112f8f3bdeb799eb893d756eeb4c1ac54f9b1e"
+}

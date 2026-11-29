@@ -1,0 +1,457 @@
+{
+  "case": {
+    "id": "final-024",
+    "claim": "Apple had approximately 166,000 full-time equivalent employees at the end of FY2025.",
+    "expected": {
+      "verdict": "supported",
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "evidence_groups": [
+        [
+          "aapl-10k-fy2025-babba0a3a913ede8"
+        ]
+      ]
+    },
+    "category": "filing_disclosure",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-024",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 2.179102999973111,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 5759,
+      "output_tokens": 148,
+      "total_tokens": 5907,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "explanation": "According to Apple's FY2025 Form 10-K (Item 1), as of September 27, 2025, the company had approximately 166,000 full-time equivalent employees.",
+    "evidence_ids": [
+      "aapl-10k-fy2025-babba0a3a913ede8"
+    ],
+    "sources": {
+      "aapl-10k-fy2025-babba0a3a913ede8": {
+        "doc_id": "aapl-10k-fy2025",
+        "company": "AAPL",
+        "year": 2025,
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+        "kind": "text",
+        "source_type": "10-K",
+        "section": "Item 1 Business",
+        "accession": "0000320193-25-000079",
+        "filed": "2025-10-31",
+        "id": "aapl-10k-fy2025-babba0a3a913ede8",
+        "blocks": [
+          47,
+          50
+        ],
+        "text": "The Company regularly files patent, design, copyright and trademark applications to protect innovations arising from its hardware, software and service research, development, design and marketing, and is currently pursuing thousands of applications around the world. Over time, the Company has accumulated a large portfolio of issued and registered intellectual property rights around the world. No single intellectual property right is solely responsible for protecting the Company’s products and services. The Company believes the duration of its intellectual property rights is adequate relative to the expected lives of its products and services.\n\nIn addition to Company-owned intellectual property, many of the Company’s products and services include technology or intellectual property that must be licensed from third parties. It may be necessary in the future to seek or renew licenses relating to various aspects of the Company’s products, processes and services. While the Company has generally been able to obtain such licenses on commercially reasonable terms in the past, there is no guarantee that such licenses could be obtained in the future on reasonable terms or at all.\n\nThe Company has historically experienced higher net sales in its first quarter compared to other quarters in its fiscal year due in part to seasonal holiday demand. Additionally, new product and service introductions can significantly impact net sales, cost of sales and operating expenses. The timing of product introductions can also impact the Company’s net sales to its indirect distribution channels as these channels are filled with new inventory following a product launch, and channel inventory of an older product often declines as the launch of a newer product approaches. Net sales can also be affected when consumers and distributors anticipate a product introduction.\n\nThe Company believes that its people play an important role in its success, and strives to attract, develop and retain the best talent. The Company works to create a culture of collaboration, one where people with a broad range of backgrounds and perspectives can come together to innovate and do the best work of their lives. The Company is an equal opportunity employer committed to inclusion and to providing a workplace free of harassment or discrimination. As of September 27, 2025, the Company had approximately 166,000 full-time equivalent employees.",
+        "score": 0.651776,
+        "rank": 1,
+        "method": "embedding"
+      }
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple had approximately 166,000 full-time equivalent employees at the end of FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2025,
+                  "query": "full-time equivalent employees 166,000",
+                  "company": "AAPL"
+                },
+                "id": "call_16454676932480766476"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1855,
+          "candidatesTokenCount": 42,
+          "totalTokenCount": 1897,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1855
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9274791670031846
+    },
+    {
+      "kind": "tool",
+      "name": "search_filings",
+      "input": {
+        "year": 2025,
+        "query": "full-time equivalent employees 166,000",
+        "company": "AAPL"
+      },
+      "output": {
+        "passages": [
+          {
+            "doc_id": "aapl-10k-fy2025",
+            "company": "AAPL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 1 Business",
+            "accession": "0000320193-25-000079",
+            "filed": "2025-10-31",
+            "id": "aapl-10k-fy2025-babba0a3a913ede8",
+            "blocks": [
+              47,
+              50
+            ],
+            "text": "The Company regularly files patent, design, copyright and trademark applications to protect innovations arising from its hardware, software and service research, development, design and marketing, and is currently pursuing thousands of applications around the world. Over time, the Company has accumulated a large portfolio of issued and registered intellectual property rights around the world. No single intellectual property right is solely responsible for protecting the Company’s products and services. The Company believes the duration of its intellectual property rights is adequate relative to the expected lives of its products and services.\n\nIn addition to Company-owned intellectual property, many of the Company’s products and services include technology or intellectual property that must be licensed from third parties. It may be necessary in the future to seek or renew licenses relating to various aspects of the Company’s products, processes and services. While the Company has generally been able to obtain such licenses on commercially reasonable terms in the past, there is no guarantee that such licenses could be obtained in the future on reasonable terms or at all.\n\nThe Company has historically experienced higher net sales in its first quarter compared to other quarters in its fiscal year due in part to seasonal holiday demand. Additionally, new product and service introductions can significantly impact net sales, cost of sales and operating expenses. The timing of product introductions can also impact the Company’s net sales to its indirect distribution channels as these channels are filled with new inventory following a product launch, and channel inventory of an older product often declines as the launch of a newer product approaches. Net sales can also be affected when consumers and distributors anticipate a product introduction.\n\nThe Company believes that its people play an important role in its success, and strives to attract, develop and retain the best talent. The Company works to create a culture of collaboration, one where people with a broad range of backgrounds and perspectives can come together to innovate and do the best work of their lives. The Company is an equal opportunity employer committed to inclusion and to providing a workplace free of harassment or discrimination. As of September 27, 2025, the Company had approximately 166,000 full-time equivalent employees.",
+            "score": 0.651776,
+            "rank": 1,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "aapl-release-fy2025",
+            "company": "AAPL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000077/a8-kex991q4202509272025.htm",
+            "kind": "table",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0000320193-25-000077",
+            "filed": "2025-10-30",
+            "id": "aapl-release-fy2025-f6b374df0f76048a",
+            "blocks": [
+              15,
+              15
+            ],
+            "text": "Three Months Ended Twelve Months Ended September 27, 2025 September 28, 2024 September 27, 2025 September 28, 2024 Net sales: Products $ 73,716 $ 69,958 $ 307,003 $ 294,866 Services 28,750 24,972 109,158 96,169 Total net sales (1) 102,466 94,930 416,161 391,035 Cost of sales: Products 47,019 44,566 194,116 185,233 Services 7,106 6,485 26,844 25,119 Total cost of sales 54,125 51,051 220,960 210,352 Gross margin 48,341 43,879 195,201 180,683 Operating expenses: Research and development 8,866 7,765 34,550 31,370 Selling, general and administrative 7,048 6,523 27,601 26,097 Total operating expenses 15,914 14,288 62,151 57,467 Operating income 32,427 29,591 133,050 123,216 Other income/(expense), net 377 19 (321) 269 Income before provision for income taxes 32,804 29,610 132,729 123,485 Provision for income taxes 5,338 14,874 20,719 29,749 Net income $ 27,466 $ 14,736 $ 112,010 $ 93,736 Earnings per share: Basic $ 1.85 $ 0.97 $ 7.49 $ 6.11 Diluted $ 1.85 $ 0.97 $ 7.46 $ 6.08 Shares used in computing earnings per share: Basic 14,815,307 15,171,990 14,948,500 15,343,783 Diluted 14,863,609 15,242,853 15,004,697 15,408,095 (1) Net sales by reportable segment: Americas $ 44,192 $ 41,664 $ 178,353 $ 167,045 Europe 28,703 24,924 111,032 101,328 Greater China 14,493 15,033 64,377 66,952 Japan 6,636 5,926 28,703 25,052 Rest of Asia Pacific 8,442 7,383 33,696 30,658 Total net sales $ 102,466 $ 94,930 $ 416,161 $ 391,035 (1) Net sales by category: iPhone $ 49,025 $ 46,222 $ 209,586 $ 201,183 Mac 8,726 7,744 33,708 29,984 iPad 6,952 6,950 28,023 26,694 Wearables, Home and Accessories 9,013 9,042 35,686 37,005 Services 28,750 24,972 109,158 96,169 Total net sales $ 102,466 $ 94,930 $ 416,161 $ 391,035",
+            "score": 0.609495,
+            "rank": 2,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "aapl-release-fy2025",
+            "company": "AAPL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000077/a8-kex991q4202509272025.htm",
+            "kind": "text",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0000320193-25-000077",
+            "filed": "2025-10-30",
+            "id": "aapl-release-fy2025-ca478d610a94eeaa",
+            "blocks": [
+              10,
+              14
+            ],
+            "text": "Apple revolutionized personal technology with the introduction of the Macintosh in 1984. Today, Apple leads the world in innovation with iPhone, iPad, Mac, AirPods, Apple Watch, and Apple Vision Pro. Apple’s six software platforms — iOS, iPadOS, macOS, watchOS, visionOS, and tvOS — provide seamless experiences across all Apple devices and empower people with breakthrough services including the App Store, Apple Music, Apple Pay, iCloud, and Apple TV. Apple’s more than 150,000 employees are dedicated to making the best products on earth and to leaving the world better than we found it.\n\nNOTE TO EDITORS: For additional information visit Apple Newsroom (www.apple.com/newsroom), or email Apple’s Media Helpline at media.help@apple.com.\n\n© 2025 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple. Other company and product names may be trademarks of their respective owners.\n\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)\n\n(In millions, except number of shares, which are reflected in thousands, and per-share amounts)",
+            "score": 0.607667,
+            "rank": 3,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "aapl-10k-fy2025",
+            "company": "AAPL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 8 Financial Statements",
+            "accession": "0000320193-25-000079",
+            "filed": "2025-10-31",
+            "id": "aapl-10k-fy2025-316b8d79c6935b9b",
+            "blocks": [
+              242,
+              242
+            ],
+            "text": "Years ended September 27, 2025 September 28, 2024 September 30, 2023 Net sales: Products $ 307,003 $ 294,866 $ 298,085 Services 109,158 96,169 85,200 Total net sales 416,161 391,035 383,285 Cost of sales: Products 194,116 185,233 189,282 Services 26,844 25,119 24,855 Total cost of sales 220,960 210,352 214,137 Gross margin 195,201 180,683 169,148 Operating expenses: Research and development 34,550 31,370 29,915 Selling, general and administrative 27,601 26,097 24,932 Total operating expenses 62,151 57,467 54,847 Operating income 133,050 123,216 114,301 Other income/(expense), net ( 321 ) 269 ( 565 ) Income before provision for income taxes 132,729 123,485 113,736 Provision for income taxes 20,719 29,749 16,741 Net income $ 112,010 $ 93,736 $ 96,995 Earnings per share: Basic $ 7.49 $ 6.11 $ 6.16 Diluted $ 7.46 $ 6.08 $ 6.13 Shares used in computing earnings per share: Basic 14,948,500 15,343,783 15,744,231 Diluted 15,004,697 15,408,095 15,812,547",
+            "score": 0.603474,
+            "rank": 4,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "aapl-10k-fy2025",
+            "company": "AAPL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 8 Financial Statements",
+            "accession": "0000320193-25-000079",
+            "filed": "2025-10-31",
+            "id": "aapl-10k-fy2025-9f3b1a10ad1fc576",
+            "blocks": [
+              345,
+              346
+            ],
+            "text": "The Apple Inc. 2022 Employee Stock Plan (“2022 Plan”) is a shareholder-approved plan that provides for broad-based equity grants to employees, including executive officers, and permits the granting of RSUs, stock grants, performance-based awards, stock options and stock appreciation rights. RSUs granted under the 2022 Plan generally vest over four years , based on continued employment, and are settled upon vesting in shares of the Company’s common stock on a one -for-one basis. All RSUs granted under the 2022 Plan have dividend equivalent rights, which entitle holders of RSUs to the same dividend value per share as holders of common stock. A maximum of approximately 1.3 billion shares were authorized for issuance pursuant to 2022 Plan awards at the time the plan was approved on March 4, 2022.\n\nA summary of the Company’s RSU activity and related information for 2025 is as follows:",
+            "score": 0.602705,
+            "rank": 5,
+            "method": "embedding"
+          }
+        ],
+        "index_available": true
+      },
+      "status": "ok",
+      "latency_seconds": 0.25544174993410707
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple had approximately 166,000 full-time equivalent employees at the end of FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "year": 2025,
+                  "query": "full-time equivalent employees 166,000",
+                  "company": "AAPL"
+                },
+                "id": "call_16454676932480766476"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "passages": [
+                    {
+                      "doc_id": "aapl-10k-fy2025",
+                      "company": "AAPL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 1 Business",
+                      "accession": "0000320193-25-000079",
+                      "filed": "2025-10-31",
+                      "id": "aapl-10k-fy2025-babba0a3a913ede8",
+                      "blocks": [
+                        47,
+                        50
+                      ],
+                      "text": "The Company regularly files patent, design, copyright and trademark applications to protect innovations arising from its hardware, software and service research, development, design and marketing, and is currently pursuing thousands of applications around the world. Over time, the Company has accumulated a large portfolio of issued and registered intellectual property rights around the world. No single intellectual property right is solely responsible for protecting the Company’s products and services. The Company believes the duration of its intellectual property rights is adequate relative to the expected lives of its products and services.\n\nIn addition to Company-owned intellectual property, many of the Company’s products and services include technology or intellectual property that must be licensed from third parties. It may be necessary in the future to seek or renew licenses relating to various aspects of the Company’s products, processes and services. While the Company has generally been able to obtain such licenses on commercially reasonable terms in the past, there is no guarantee that such licenses could be obtained in the future on reasonable terms or at all.\n\nThe Company has historically experienced higher net sales in its first quarter compared to other quarters in its fiscal year due in part to seasonal holiday demand. Additionally, new product and service introductions can significantly impact net sales, cost of sales and operating expenses. The timing of product introductions can also impact the Company’s net sales to its indirect distribution channels as these channels are filled with new inventory following a product launch, and channel inventory of an older product often declines as the launch of a newer product approaches. Net sales can also be affected when consumers and distributors anticipate a product introduction.\n\nThe Company believes that its people play an important role in its success, and strives to attract, develop and retain the best talent. The Company works to create a culture of collaboration, one where people with a broad range of backgrounds and perspectives can come together to innovate and do the best work of their lives. The Company is an equal opportunity employer committed to inclusion and to providing a workplace free of harassment or discrimination. As of September 27, 2025, the Company had approximately 166,000 full-time equivalent employees.",
+                      "score": 0.651776,
+                      "rank": 1,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "aapl-release-fy2025",
+                      "company": "AAPL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000077/a8-kex991q4202509272025.htm",
+                      "kind": "table",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0000320193-25-000077",
+                      "filed": "2025-10-30",
+                      "id": "aapl-release-fy2025-f6b374df0f76048a",
+                      "blocks": [
+                        15,
+                        15
+                      ],
+                      "text": "Three Months Ended Twelve Months Ended September 27, 2025 September 28, 2024 September 27, 2025 September 28, 2024 Net sales: Products $ 73,716 $ 69,958 $ 307,003 $ 294,866 Services 28,750 24,972 109,158 96,169 Total net sales (1) 102,466 94,930 416,161 391,035 Cost of sales: Products 47,019 44,566 194,116 185,233 Services 7,106 6,485 26,844 25,119 Total cost of sales 54,125 51,051 220,960 210,352 Gross margin 48,341 43,879 195,201 180,683 Operating expenses: Research and development 8,866 7,765 34,550 31,370 Selling, general and administrative 7,048 6,523 27,601 26,097 Total operating expenses 15,914 14,288 62,151 57,467 Operating income 32,427 29,591 133,050 123,216 Other income/(expense), net 377 19 (321) 269 Income before provision for income taxes 32,804 29,610 132,729 123,485 Provision for income taxes 5,338 14,874 20,719 29,749 Net income $ 27,466 $ 14,736 $ 112,010 $ 93,736 Earnings per share: Basic $ 1.85 $ 0.97 $ 7.49 $ 6.11 Diluted $ 1.85 $ 0.97 $ 7.46 $ 6.08 Shares used in computing earnings per share: Basic 14,815,307 15,171,990 14,948,500 15,343,783 Diluted 14,863,609 15,242,853 15,004,697 15,408,095 (1) Net sales by reportable segment: Americas $ 44,192 $ 41,664 $ 178,353 $ 167,045 Europe 28,703 24,924 111,032 101,328 Greater China 14,493 15,033 64,377 66,952 Japan 6,636 5,926 28,703 25,052 Rest of Asia Pacific 8,442 7,383 33,696 30,658 Total net sales $ 102,466 $ 94,930 $ 416,161 $ 391,035 (1) Net sales by category: iPhone $ 49,025 $ 46,222 $ 209,586 $ 201,183 Mac 8,726 7,744 33,708 29,984 iPad 6,952 6,950 28,023 26,694 Wearables, Home and Accessories 9,013 9,042 35,686 37,005 Services 28,750 24,972 109,158 96,169 Total net sales $ 102,466 $ 94,930 $ 416,161 $ 391,035",
+                      "score": 0.609495,
+                      "rank": 2,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "aapl-release-fy2025",
+                      "company": "AAPL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000077/a8-kex991q4202509272025.htm",
+                      "kind": "text",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0000320193-25-000077",
+                      "filed": "2025-10-30",
+                      "id": "aapl-release-fy2025-ca478d610a94eeaa",
+                      "blocks": [
+                        10,
+                        14
+                      ],
+                      "text": "Apple revolutionized personal technology with the introduction of the Macintosh in 1984. Today, Apple leads the world in innovation with iPhone, iPad, Mac, AirPods, Apple Watch, and Apple Vision Pro. Apple’s six software platforms — iOS, iPadOS, macOS, watchOS, visionOS, and tvOS — provide seamless experiences across all Apple devices and empower people with breakthrough services including the App Store, Apple Music, Apple Pay, iCloud, and Apple TV. Apple’s more than 150,000 employees are dedicated to making the best products on earth and to leaving the world better than we found it.\n\nNOTE TO EDITORS: For additional information visit Apple Newsroom (www.apple.com/newsroom), or email Apple’s Media Helpline at media.help@apple.com.\n\n© 2025 Apple Inc. All rights reserved. Apple and the Apple logo are trademarks of Apple. Other company and product names may be trademarks of their respective owners.\n\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)\n\n(In millions, except number of shares, which are reflected in thousands, and per-share amounts)",
+                      "score": 0.607667,
+                      "rank": 3,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "aapl-10k-fy2025",
+                      "company": "AAPL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000320193-25-000079",
+                      "filed": "2025-10-31",
+                      "id": "aapl-10k-fy2025-316b8d79c6935b9b",
+                      "blocks": [
+                        242,
+                        242
+                      ],
+                      "text": "Years ended September 27, 2025 September 28, 2024 September 30, 2023 Net sales: Products $ 307,003 $ 294,866 $ 298,085 Services 109,158 96,169 85,200 Total net sales 416,161 391,035 383,285 Cost of sales: Products 194,116 185,233 189,282 Services 26,844 25,119 24,855 Total cost of sales 220,960 210,352 214,137 Gross margin 195,201 180,683 169,148 Operating expenses: Research and development 34,550 31,370 29,915 Selling, general and administrative 27,601 26,097 24,932 Total operating expenses 62,151 57,467 54,847 Operating income 133,050 123,216 114,301 Other income/(expense), net ( 321 ) 269 ( 565 ) Income before provision for income taxes 132,729 123,485 113,736 Provision for income taxes 20,719 29,749 16,741 Net income $ 112,010 $ 93,736 $ 96,995 Earnings per share: Basic $ 7.49 $ 6.11 $ 6.16 Diluted $ 7.46 $ 6.08 $ 6.13 Shares used in computing earnings per share: Basic 14,948,500 15,343,783 15,744,231 Diluted 15,004,697 15,408,095 15,812,547",
+                      "score": 0.603474,
+                      "rank": 4,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "aapl-10k-fy2025",
+                      "company": "AAPL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 8 Financial Statements",
+                      "accession": "0000320193-25-000079",
+                      "filed": "2025-10-31",
+                      "id": "aapl-10k-fy2025-9f3b1a10ad1fc576",
+                      "blocks": [
+                        345,
+                        346
+                      ],
+                      "text": "The Apple Inc. 2022 Employee Stock Plan (“2022 Plan”) is a shareholder-approved plan that provides for broad-based equity grants to employees, including executive officers, and permits the granting of RSUs, stock grants, performance-based awards, stock options and stock appreciation rights. RSUs granted under the 2022 Plan generally vest over four years , based on continued employment, and are settled upon vesting in shares of the Company’s common stock on a one -for-one basis. All RSUs granted under the 2022 Plan have dividend equivalent rights, which entitle holders of RSUs to the same dividend value per share as holders of common stock. A maximum of approximately 1.3 billion shares were authorized for issuance pursuant to 2022 Plan awards at the time the plan was approved on March 4, 2022.\n\nA summary of the Company’s RSU activity and related information for 2025 is as follows:",
+                      "score": 0.602705,
+                      "rank": 5,
+                      "method": "embedding"
+                    }
+                  ],
+                  "index_available": true
+                },
+                "id": "call_16454676932480766476"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "verdict": "supported",
+                  "explanation": "According to Apple's FY2025 Form 10-K (Item 1), as of September 27, 2025, the company had approximately 166,000 full-time equivalent employees.",
+                  "evidence_ids": [
+                    "aapl-10k-fy2025-babba0a3a913ede8"
+                  ]
+                },
+                "id": "call_10926909273816057795"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3904,
+          "candidatesTokenCount": 106,
+          "totalTokenCount": 4010,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3904
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9960392499342561
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "verdict": "supported",
+        "explanation": "According to Apple's FY2025 Form 10-K (Item 1), as of September 27, 2025, the company had approximately 166,000 full-time equivalent employees.",
+        "evidence_ids": [
+          "aapl-10k-fy2025-babba0a3a913ede8"
+        ]
+      },
+      "output": {
+        "verdict": "supported",
+        "explanation": "According to Apple's FY2025 Form 10-K (Item 1), as of September 27, 2025, the company had approximately 166,000 full-time equivalent employees.",
+        "evidence_ids": [
+          "aapl-10k-fy2025-babba0a3a913ede8"
+        ],
+        "sources": {
+          "aapl-10k-fy2025-babba0a3a913ede8": {
+            "doc_id": "aapl-10k-fy2025",
+            "company": "AAPL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 1 Business",
+            "accession": "0000320193-25-000079",
+            "filed": "2025-10-31",
+            "id": "aapl-10k-fy2025-babba0a3a913ede8",
+            "blocks": [
+              47,
+              50
+            ],
+            "text": "The Company regularly files patent, design, copyright and trademark applications to protect innovations arising from its hardware, software and service research, development, design and marketing, and is currently pursuing thousands of applications around the world. Over time, the Company has accumulated a large portfolio of issued and registered intellectual property rights around the world. No single intellectual property right is solely responsible for protecting the Company’s products and services. The Company believes the duration of its intellectual property rights is adequate relative to the expected lives of its products and services.\n\nIn addition to Company-owned intellectual property, many of the Company’s products and services include technology or intellectual property that must be licensed from third parties. It may be necessary in the future to seek or renew licenses relating to various aspects of the Company’s products, processes and services. While the Company has generally been able to obtain such licenses on commercially reasonable terms in the past, there is no guarantee that such licenses could be obtained in the future on reasonable terms or at all.\n\nThe Company has historically experienced higher net sales in its first quarter compared to other quarters in its fiscal year due in part to seasonal holiday demand. Additionally, new product and service introductions can significantly impact net sales, cost of sales and operating expenses. The timing of product introductions can also impact the Company’s net sales to its indirect distribution channels as these channels are filled with new inventory following a product launch, and channel inventory of an older product often declines as the launch of a newer product approaches. Net sales can also be affected when consumers and distributors anticipate a product introduction.\n\nThe Company believes that its people play an important role in its success, and strives to attract, develop and retain the best talent. The Company works to create a culture of collaboration, one where people with a broad range of backgrounds and perspectives can come together to innovate and do the best work of their lives. The Company is an equal opportunity employer committed to inclusion and to providing a workplace free of harassment or discrimination. As of September 27, 2025, the Company had approximately 166,000 full-time equivalent employees.",
+            "score": 0.651776,
+            "rank": 1,
+            "method": "embedding"
+          }
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 2.1542073227465153e-05
+    }
+  ],
+  "original_trace_sha256": "50b80c65b53f4bce17bd7ac92021f18db7848d0be9864629735fa4abe78ad0b2"
+}

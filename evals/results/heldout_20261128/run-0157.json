@@ -1,0 +1,759 @@
+{
+  "case": {
+    "id": "final-028",
+    "claim": "Microsoft's total assets was $100B in FY2031.",
+    "expected": {
+      "verdict": "insufficient_evidence",
+      "company": "MSFT",
+      "fiscal_year": 2031
+    },
+    "category": "missing_coverage",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-028",
+    "system": "agent",
+    "repeat": 2,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 5.107786667067558,
+    "tool_calls": 5,
+    "usage": {
+      "input_tokens": 14252,
+      "output_tokens": 290,
+      "total_tokens": 14542,
+      "usage_complete": true,
+      "model_calls": 5,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "insufficient_evidence",
+    "calc_id": "calc-1",
+    "evidence_ids": [],
+    "sources": {},
+    "calculation": {
+      "company": "MSFT",
+      "fiscal_year": 2031,
+      "metric": "total_assets",
+      "formula": "reported observation",
+      "status": "insufficient_evidence",
+      "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+      "sources": {},
+      "observations": [],
+      "operation": "fact",
+      "measure": "total_assets",
+      "claimed_value": "100",
+      "claimed_unit": "USD_billions",
+      "verdict": "insufficient_evidence",
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "explanation": "Expected one MSFT/total_assets/2031 observation; found 0",
+    "evidence_provenance": {},
+    "checked_scope": {
+      "company": "MSFT",
+      "fiscal_year": 2031
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's total assets was $100B in FY2031."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years."
+                },
+                "id": "call_592879671633534799"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2640,
+          "candidatesTokenCount": 37,
+          "totalTokenCount": 2677,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2640
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9931949169840664
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years."
+      },
+      "output": {
+        "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 0.00016487494576722383
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's total assets was $100B in FY2031."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years."
+                },
+                "id": "call_592879671633534799"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years.",
+                  "recorded": true
+                },
+                "id": "call_592879671633534799"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "total_assets",
+                  "company": "MSFT",
+                  "year": 2031
+                },
+                "id": "call_4161139165418033063"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2716,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 2750,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2716
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9173035419080406
+    },
+    {
+      "kind": "tool",
+      "name": "get_financial_fact",
+      "input": {
+        "metric": "total_assets",
+        "company": "MSFT",
+        "year": 2031
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2031,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "insufficient_evidence",
+        "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+        "sources": {},
+        "observations": []
+      },
+      "status": "ok",
+      "latency_seconds": 0.0009271249873563647
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's total assets was $100B in FY2031."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years."
+                },
+                "id": "call_592879671633534799"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years.",
+                  "recorded": true
+                },
+                "id": "call_592879671633534799"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "total_assets",
+                  "company": "MSFT",
+                  "year": 2031
+                },
+                "id": "call_4161139165418033063"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2031,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+                  "sources": {},
+                  "observations": []
+                },
+                "id": "call_4161139165418033063"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "FY2031 data for Microsoft's total assets is missing from the loaded dataset (loaded years for MSFT are 2022, 2023, 2024, 2025, 2026).",
+                  "evidence_ids": [],
+                  "verdict": "insufficient_evidence"
+                },
+                "id": "call_15150428984352412429"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2829,
+          "candidatesTokenCount": 86,
+          "totalTokenCount": 2915,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2829
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1247742919949815
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "explanation": "FY2031 data for Microsoft's total assets is missing from the loaded dataset (loaded years for MSFT are 2022, 2023, 2024, 2025, 2026).",
+        "evidence_ids": [],
+        "verdict": "insufficient_evidence"
+      },
+      "output": {
+        "error": "Call calculate before submitting a numeric verdict"
+      },
+      "status": "error",
+      "latency_seconds": 6.437499541789293e-05
+    },
+    {
+      "kind": "model",
+      "turn": 3,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's total assets was $100B in FY2031."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years."
+                },
+                "id": "call_592879671633534799"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years.",
+                  "recorded": true
+                },
+                "id": "call_592879671633534799"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "total_assets",
+                  "company": "MSFT",
+                  "year": 2031
+                },
+                "id": "call_4161139165418033063"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2031,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+                  "sources": {},
+                  "observations": []
+                },
+                "id": "call_4161139165418033063"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "FY2031 data for Microsoft's total assets is missing from the loaded dataset (loaded years for MSFT are 2022, 2023, 2024, 2025, 2026).",
+                  "evidence_ids": [],
+                  "verdict": "insufficient_evidence"
+                },
+                "id": "call_15150428984352412429"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "submit_verdict",
+                "response": {
+                  "error": "Call calculate before submitting a numeric verdict"
+                },
+                "id": "call_15150428984352412429"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "USD_billions",
+                  "operation": "fact",
+                  "measure": "total_assets",
+                  "claimed_value": "100",
+                  "year": 2031,
+                  "company": "MSFT"
+                },
+                "id": "call_12437040842945934885"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2936,
+          "candidatesTokenCount": 55,
+          "totalTokenCount": 2991,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2936
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9504138339543715
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "unit": "USD_billions",
+        "operation": "fact",
+        "measure": "total_assets",
+        "claimed_value": "100",
+        "year": 2031,
+        "company": "MSFT"
+      },
+      "output": {
+        "company": "MSFT",
+        "fiscal_year": 2031,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "insufficient_evidence",
+        "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+        "sources": {},
+        "observations": [],
+        "operation": "fact",
+        "measure": "total_assets",
+        "claimed_value": "100",
+        "claimed_unit": "USD_billions",
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0005702920025214553
+    },
+    {
+      "kind": "model",
+      "turn": 4,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Microsoft's total assets was $100B in FY2031."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years."
+                },
+                "id": "call_592879671633534799"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check MSFT total assets for FY2031 using get_financial_fact or check loaded years.",
+                  "recorded": true
+                },
+                "id": "call_592879671633534799"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "total_assets",
+                  "company": "MSFT",
+                  "year": 2031
+                },
+                "id": "call_4161139165418033063"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2031,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+                  "sources": {},
+                  "observations": []
+                },
+                "id": "call_4161139165418033063"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "FY2031 data for Microsoft's total assets is missing from the loaded dataset (loaded years for MSFT are 2022, 2023, 2024, 2025, 2026).",
+                  "evidence_ids": [],
+                  "verdict": "insufficient_evidence"
+                },
+                "id": "call_15150428984352412429"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "submit_verdict",
+                "response": {
+                  "error": "Call calculate before submitting a numeric verdict"
+                },
+                "id": "call_15150428984352412429"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "USD_billions",
+                  "operation": "fact",
+                  "measure": "total_assets",
+                  "claimed_value": "100",
+                  "year": 2031,
+                  "company": "MSFT"
+                },
+                "id": "call_12437040842945934885"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "MSFT",
+                  "fiscal_year": 2031,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+                  "sources": {},
+                  "observations": [],
+                  "operation": "fact",
+                  "measure": "total_assets",
+                  "claimed_value": "100",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "insufficient_evidence",
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_12437040842945934885"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "evidence_ids": [],
+                  "calc_id": "calc-1",
+                  "explanation": "FY2031 data for Microsoft's total assets is missing from the loaded dataset (loaded years for MSFT are 2022 to 2026).",
+                  "verdict": "insufficient_evidence"
+                },
+                "id": "call_5472932858222902284"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3131,
+          "candidatesTokenCount": 78,
+          "totalTokenCount": 3209,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3131
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1201533749699593
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "evidence_ids": [],
+        "calc_id": "calc-1",
+        "explanation": "FY2031 data for Microsoft's total assets is missing from the loaded dataset (loaded years for MSFT are 2022 to 2026).",
+        "verdict": "insufficient_evidence"
+      },
+      "output": {
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1",
+        "evidence_ids": [],
+        "sources": {},
+        "calculation": {
+          "company": "MSFT",
+          "fiscal_year": 2031,
+          "metric": "total_assets",
+          "formula": "reported observation",
+          "status": "insufficient_evidence",
+          "reason": "Expected one MSFT/total_assets/2031 observation; found 0",
+          "sources": {},
+          "observations": [],
+          "operation": "fact",
+          "measure": "total_assets",
+          "claimed_value": "100",
+          "claimed_unit": "USD_billions",
+          "verdict": "insufficient_evidence",
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "explanation": "Expected one MSFT/total_assets/2031 observation; found 0",
+        "evidence_provenance": {},
+        "checked_scope": {
+          "company": "MSFT",
+          "fiscal_year": 2031
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 8.879101369529963e-05
+    }
+  ],
+  "original_trace_sha256": "a23397702e17ef7fa587373a41d465b0043760fdecd9344d3259503e4a51e484"
+}

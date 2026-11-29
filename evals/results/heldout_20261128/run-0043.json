@@ -1,0 +1,499 @@
+{
+  "case": {
+    "id": "final-011",
+    "claim": "Alphabet's operating cash flow was $164.713B in FY2025.",
+    "expected": {
+      "verdict": "supported",
+      "company": "GOOGL",
+      "fiscal_year": 2025,
+      "verified_value": 164.713,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-googl-0001652044-26-000018"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-011",
+    "system": "baseline",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 2.005554166971706,
+    "tool_calls": 2,
+    "usage": {
+      "input_tokens": 2813,
+      "output_tokens": 187,
+      "total_tokens": 3000,
+      "usage_complete": true,
+      "model_calls": 2,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "googl-operating_cash_flow-2025"
+    ],
+    "sources": {
+      "sec-googl-0001652044-26-000018": {
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+        "section": "XBRL financial data, 10-K filed 2026-02-05",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+        "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "GOOGL",
+      "fiscal_year": 2025,
+      "metric": "operating_cash_flow",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 164713000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "googl-operating_cash_flow-2025",
+          "company": "GOOGL",
+          "metric": "operating_cash_flow",
+          "value": 164713000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2025-01-01",
+          "period_end": "2025-12-31",
+          "source_id": "sec-googl-0001652044-26-000018",
+          "period_type": "duration",
+          "tag": "NetCashProvidedByUsedInOperatingActivities",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "googl-operating_cash_flow-2025"
+      ],
+      "sources": {
+        "sec-googl-0001652044-26-000018": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+          "section": "XBRL financial data, 10-K filed 2026-02-05",
+          "accession": "0001652044-26-000018",
+          "form": "10-K",
+          "filed": "2026-02-05",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+          "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "operating_cash_flow",
+      "claimed_value": "164.713",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 164.713,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 164.713,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "googl-operating_cash_flow-2025",
+        "company": "GOOGL",
+        "metric": "operating_cash_flow",
+        "value": 164713000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2025-01-01",
+        "period_end": "2025-12-31",
+        "source_id": "sec-googl-0001652044-26-000018",
+        "period_type": "duration",
+        "tag": "NetCashProvidedByUsedInOperatingActivities",
+        "accession": "0001652044-26-000018",
+        "form": "10-K",
+        "filed": "2026-02-05",
+        "restated": false
+      }
+    ],
+    "explanation": "GOOGL FY2025 operating_cash_flow: verified 164.713 USD_billions; claimed 164.713 USD_billions. The claim is supported at the stated rounding precision."
+  },
+  "events": [
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's operating cash flow was $164.713B in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "USD_billions",
+                  "company": "GOOGL",
+                  "claimed_value": "164.713",
+                  "measure": "operating_cash_flow",
+                  "operation": "fact",
+                  "year": 2025
+                },
+                "id": "call_8510721513601773908"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1852,
+          "candidatesTokenCount": 62,
+          "totalTokenCount": 1914,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1852
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9604004999855533
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "unit": "USD_billions",
+        "company": "GOOGL",
+        "claimed_value": "164.713",
+        "measure": "operating_cash_flow",
+        "operation": "fact",
+        "year": 2025
+      },
+      "output": {
+        "company": "GOOGL",
+        "fiscal_year": 2025,
+        "metric": "operating_cash_flow",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 164713000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "googl-operating_cash_flow-2025",
+            "company": "GOOGL",
+            "metric": "operating_cash_flow",
+            "value": 164713000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "googl-operating_cash_flow-2025"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "operating_cash_flow",
+        "claimed_value": "164.713",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 164.713,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0008759160991758108
+    },
+    {
+      "kind": "model",
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Alphabet's operating cash flow was $164.713B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "unit": "USD_billions",
+                  "company": "GOOGL",
+                  "claimed_value": "164.713",
+                  "measure": "operating_cash_flow",
+                  "operation": "fact",
+                  "year": 2025
+                },
+                "id": "call_8510721513601773908"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "GOOGL",
+                  "fiscal_year": 2025,
+                  "metric": "operating_cash_flow",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 164713000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "googl-operating_cash_flow-2025",
+                      "company": "GOOGL",
+                      "metric": "operating_cash_flow",
+                      "value": 164713000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-01-01",
+                      "period_end": "2025-12-31",
+                      "source_id": "sec-googl-0001652044-26-000018",
+                      "period_type": "duration",
+                      "tag": "NetCashProvidedByUsedInOperatingActivities",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "googl-operating_cash_flow-2025"
+                  ],
+                  "sources": {
+                    "sec-googl-0001652044-26-000018": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+                      "section": "XBRL financial data, 10-K filed 2026-02-05",
+                      "accession": "0001652044-26-000018",
+                      "form": "10-K",
+                      "filed": "2026-02-05",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+                      "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "operating_cash_flow",
+                  "claimed_value": "164.713",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 164.713,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_8510721513601773908"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "Alphabet's operating cash flow for FY2025 was $164.713 billion ($164,713,000,000), as reported in the company's FY2025 Form 10-K filed with the SEC on February 5, 2026.",
+                  "calc_id": "calc-1",
+                  "verdict": "supported",
+                  "evidence_ids": [
+                    "googl-operating_cash_flow-2025"
+                  ]
+                },
+                "id": "call_1022746121521088975"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 961,
+          "candidatesTokenCount": 125,
+          "totalTokenCount": 1086,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 961
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.0440298340981826
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "explanation": "Alphabet's operating cash flow for FY2025 was $164.713 billion ($164,713,000,000), as reported in the company's FY2025 Form 10-K filed with the SEC on February 5, 2026.",
+        "calc_id": "calc-1",
+        "verdict": "supported",
+        "evidence_ids": [
+          "googl-operating_cash_flow-2025"
+        ]
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "googl-operating_cash_flow-2025"
+        ],
+        "sources": {
+          "sec-googl-0001652044-26-000018": {
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+            "section": "XBRL financial data, 10-K filed 2026-02-05",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+            "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "GOOGL",
+          "fiscal_year": 2025,
+          "metric": "operating_cash_flow",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 164713000000,
+          "unit": "USD",
+          "observations": [
+            {
+              "id": "googl-operating_cash_flow-2025",
+              "company": "GOOGL",
+              "metric": "operating_cash_flow",
+              "value": 164713000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2025-01-01",
+              "period_end": "2025-12-31",
+              "source_id": "sec-googl-0001652044-26-000018",
+              "period_type": "duration",
+              "tag": "NetCashProvidedByUsedInOperatingActivities",
+              "accession": "0001652044-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-05",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "googl-operating_cash_flow-2025"
+          ],
+          "sources": {
+            "sec-googl-0001652044-26-000018": {
+              "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/",
+              "section": "XBRL financial data, 10-K filed 2026-02-05",
+              "accession": "0001652044-26-000018",
+              "form": "10-K",
+              "filed": "2026-02-05",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+              "raw_sha256": "f87bc183f74b45ecf9a0933e0e0a1b6b97ead51a9d29367a7dae436574e1c1d0",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "operating_cash_flow",
+          "claimed_value": "164.713",
+          "claimed_unit": "USD_billions",
+          "verdict": "supported",
+          "verified_value": 164.713,
+          "verified_unit": "USD_billions",
+          "tolerance": 0.0005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 164.713,
+        "verified_unit": "USD_billions",
+        "observations": [
+          {
+            "id": "googl-operating_cash_flow-2025",
+            "company": "GOOGL",
+            "metric": "operating_cash_flow",
+            "value": 164713000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-01-01",
+            "period_end": "2025-12-31",
+            "source_id": "sec-googl-0001652044-26-000018",
+            "period_type": "duration",
+            "tag": "NetCashProvidedByUsedInOperatingActivities",
+            "accession": "0001652044-26-000018",
+            "form": "10-K",
+            "filed": "2026-02-05",
+            "restated": false
+          }
+        ],
+        "explanation": "GOOGL FY2025 operating_cash_flow: verified 164.713 USD_billions; claimed 164.713 USD_billions. The claim is supported at the stated rounding precision."
+      },
+      "status": "ok",
+      "latency_seconds": 0.000124832964502275
+    }
+  ],
+  "original_trace_sha256": "0c4f8e092139b3a4f374c51f3b0b9278988fc73fc0a9d49c4844b4db8966dfc1"
+}

@@ -1,0 +1,896 @@
+{
+  "case": {
+    "id": "final-006",
+    "claim": "Apple's net income was $112.010B in FY2025.",
+    "expected": {
+      "verdict": "supported",
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "verified_value": 112.01,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-aapl-0000320193-26-000026"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-006",
+    "system": "agent",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.3797493749298155,
+    "tool_calls": 4,
+    "usage": {
+      "input_tokens": 12683,
+      "output_tokens": 240,
+      "total_tokens": 12923,
+      "usage_complete": true,
+      "model_calls": 4,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "supported",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-aapl-0000320193-26-000026"
+    ],
+    "sources": {
+      "sec-aapl-0000320193-26-000026": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+        "section": "XBRL financial data, 10-K filed 2026-11-03",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "metric": "net_income",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 112010000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "aapl-net_income-2025",
+          "company": "AAPL",
+          "metric": "net_income",
+          "value": 112010000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2024-09-29",
+          "period_end": "2025-09-27",
+          "source_id": "sec-aapl-0000320193-26-000026",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "aapl-net_income-2025"
+      ],
+      "sources": {
+        "sec-aapl-0000320193-26-000026": {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+          "section": "XBRL financial data, 10-K filed 2026-11-03",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "net_income",
+      "claimed_value": "112.010",
+      "claimed_unit": "USD_billions",
+      "verdict": "supported",
+      "verified_value": 112.01,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 112.01,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "aapl-net_income-2025",
+        "company": "AAPL",
+        "metric": "net_income",
+        "value": 112010000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2024-09-29",
+        "period_end": "2025-09-27",
+        "source_id": "sec-aapl-0000320193-26-000026",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "restated": false
+      }
+    ],
+    "explanation": "AAPL FY2025 net_income: verified 112.01 USD_billions; claimed 112.010 USD_billions. The claim is supported at the stated rounding precision.",
+    "evidence_provenance": {
+      "sec-aapl-0000320193-26-000026": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's net income was $112.010B in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Apple's net income in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_12460569690904904563"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2644,
+          "candidatesTokenCount": 36,
+          "totalTokenCount": 2680,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2644
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1205932080047205
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Check Apple's net income in FY2025 using get_financial_fact and calculate."
+      },
+      "output": {
+        "plan": "Check Apple's net income in FY2025 using get_financial_fact and calculate.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 1.4708028174936771e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's net income was $112.010B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Apple's net income in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_12460569690904904563"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Apple's net income in FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_12460569690904904563"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "company": "AAPL",
+                  "year": 2025,
+                  "metric": "net_income"
+                },
+                "id": "call_4811257387931251359"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2718,
+          "candidatesTokenCount": 33,
+          "totalTokenCount": 2751,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2718
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.9521810000296682
+    },
+    {
+      "kind": "tool",
+      "name": "get_financial_fact",
+      "input": {
+        "company": "AAPL",
+        "year": 2025,
+        "metric": "net_income"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2025,
+        "metric": "net_income",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 112010000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "aapl-net_income-2025",
+            "company": "AAPL",
+            "metric": "net_income",
+            "value": 112010000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-net_income-2025"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": []
+      },
+      "status": "ok",
+      "latency_seconds": 0.0011047079460695386
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's net income was $112.010B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Apple's net income in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_12460569690904904563"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Apple's net income in FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_12460569690904904563"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "company": "AAPL",
+                  "year": 2025,
+                  "metric": "net_income"
+                },
+                "id": "call_4811257387931251359"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "metric": "net_income",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 112010000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-net_income-2025",
+                      "company": "AAPL",
+                      "metric": "net_income",
+                      "value": 112010000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-net_income-2025"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_4811257387931251359"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "112.010",
+                  "company": "AAPL",
+                  "operation": "fact",
+                  "measure": "net_income",
+                  "year": 2025,
+                  "unit": "USD_billions"
+                },
+                "id": "call_7264118320345103632"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3307,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 3365,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3307
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.4059071670053527
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "claimed_value": "112.010",
+        "company": "AAPL",
+        "operation": "fact",
+        "measure": "net_income",
+        "year": 2025,
+        "unit": "USD_billions"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2025,
+        "metric": "net_income",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 112010000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "aapl-net_income-2025",
+            "company": "AAPL",
+            "metric": "net_income",
+            "value": 112010000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-net_income-2025"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "net_income",
+        "claimed_value": "112.010",
+        "claimed_unit": "USD_billions",
+        "verdict": "supported",
+        "verified_value": 112.01,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0009450000943616033
+    },
+    {
+      "kind": "model",
+      "turn": 3,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's net income was $112.010B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Apple's net income in FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_12460569690904904563"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Apple's net income in FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_12460569690904904563"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "company": "AAPL",
+                  "year": 2025,
+                  "metric": "net_income"
+                },
+                "id": "call_4811257387931251359"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "metric": "net_income",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 112010000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-net_income-2025",
+                      "company": "AAPL",
+                      "metric": "net_income",
+                      "value": 112010000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-net_income-2025"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_4811257387931251359"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "claimed_value": "112.010",
+                  "company": "AAPL",
+                  "operation": "fact",
+                  "measure": "net_income",
+                  "year": 2025,
+                  "unit": "USD_billions"
+                },
+                "id": "call_7264118320345103632"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "metric": "net_income",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 112010000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-net_income-2025",
+                      "company": "AAPL",
+                      "metric": "net_income",
+                      "value": 112010000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-net_income-2025"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "net_income",
+                  "claimed_value": "112.010",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "supported",
+                  "verified_value": 112.01,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_7264118320345103632"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "explanation": "Apple's net income for FY2025 was reported as $112,010,000,000 ($112.010 billion), which matches the user's claim.",
+                  "calc_id": "calc-1",
+                  "evidence_ids": [
+                    "sec-aapl-0000320193-26-000026"
+                  ],
+                  "verdict": "supported"
+                },
+                "id": "call_11728428519391016674"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 4014,
+          "candidatesTokenCount": 113,
+          "totalTokenCount": 4127,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4014
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.8984840830089524
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "explanation": "Apple's net income for FY2025 was reported as $112,010,000,000 ($112.010 billion), which matches the user's claim.",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "verdict": "supported"
+      },
+      "output": {
+        "verdict": "supported",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "AAPL",
+          "fiscal_year": 2025,
+          "metric": "net_income",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 112010000000,
+          "unit": "USD",
+          "observations": [
+            {
+              "id": "aapl-net_income-2025",
+              "company": "AAPL",
+              "metric": "net_income",
+              "value": 112010000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "source_id": "sec-aapl-0000320193-26-000026",
+              "period_type": "duration",
+              "tag": "NetIncomeLoss",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "aapl-net_income-2025"
+          ],
+          "sources": {
+            "sec-aapl-0000320193-26-000026": {
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+              "section": "XBRL financial data, 10-K filed 2026-11-03",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "net_income",
+          "claimed_value": "112.010",
+          "claimed_unit": "USD_billions",
+          "verdict": "supported",
+          "verified_value": 112.01,
+          "verified_unit": "USD_billions",
+          "tolerance": 0.0005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 112.01,
+        "verified_unit": "USD_billions",
+        "observations": [
+          {
+            "id": "aapl-net_income-2025",
+            "company": "AAPL",
+            "metric": "net_income",
+            "value": 112010000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "explanation": "AAPL FY2025 net_income: verified 112.01 USD_billions; claimed 112.010 USD_billions. The claim is supported at the stated rounding precision.",
+        "evidence_provenance": {
+          "sec-aapl-0000320193-26-000026": "sec_company_facts"
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 0.00011979101691395044
+    }
+  ],
+  "original_trace_sha256": "ff0091852b53f11d58f17247cd21c3eba396abbbd6e7616b5b90beda4463e200"
+}

@@ -1,0 +1,896 @@
+{
+  "case": {
+    "id": "final-005",
+    "claim": "Apple's total assets were $369.241B in FY2025.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "verified_value": 359.241,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-aapl-0000320193-26-000026"
+      ]
+    },
+    "category": "reported_fact",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-005",
+    "system": "agent",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 3.8966789171099663,
+    "tool_calls": 4,
+    "usage": {
+      "input_tokens": 12679,
+      "output_tokens": 246,
+      "total_tokens": 12925,
+      "usage_complete": true,
+      "model_calls": 4,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "contradicted",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "sec-aapl-0000320193-26-000026"
+    ],
+    "sources": {
+      "sec-aapl-0000320193-26-000026": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+        "section": "XBRL financial data, 10-K filed 2026-11-03",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "metric": "total_assets",
+      "formula": "reported observation",
+      "status": "ok",
+      "value": 359241000000,
+      "unit": "USD",
+      "observations": [
+        {
+          "id": "aapl-total_assets-2025",
+          "company": "AAPL",
+          "metric": "total_assets",
+          "value": 359241000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2025-09-27",
+          "period_end": "2025-09-27",
+          "source_id": "sec-aapl-0000320193-26-000026",
+          "period_type": "instant",
+          "tag": "Assets",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "restated": false
+        }
+      ],
+      "observation_ids": [
+        "aapl-total_assets-2025"
+      ],
+      "sources": {
+        "sec-aapl-0000320193-26-000026": {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+          "section": "XBRL financial data, 10-K filed 2026-11-03",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "fact",
+      "measure": "total_assets",
+      "claimed_value": "369.241",
+      "claimed_unit": "USD_billions",
+      "verdict": "contradicted",
+      "verified_value": 359.241,
+      "verified_unit": "USD_billions",
+      "tolerance": 0.0005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 359.241,
+    "verified_unit": "USD_billions",
+    "observations": [
+      {
+        "id": "aapl-total_assets-2025",
+        "company": "AAPL",
+        "metric": "total_assets",
+        "value": 359241000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2025-09-27",
+        "period_end": "2025-09-27",
+        "source_id": "sec-aapl-0000320193-26-000026",
+        "period_type": "instant",
+        "tag": "Assets",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "restated": false
+      }
+    ],
+    "explanation": "AAPL FY2025 total_assets: verified 359.241 USD_billions; claimed 369.241 USD_billions. The claim is contradicted at the stated rounding precision.",
+    "evidence_provenance": {
+      "sec-aapl-0000320193-26-000026": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's total assets were $369.241B in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's total assets for FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_4216047134817566502"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2644,
+          "candidatesTokenCount": 36,
+          "totalTokenCount": 2680,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2644
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.6342057080473751
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Verify Apple's total assets for FY2025 using get_financial_fact and calculate."
+      },
+      "output": {
+        "plan": "Verify Apple's total assets for FY2025 using get_financial_fact and calculate.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 4.116701893508434e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's total assets were $369.241B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's total assets for FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_4216047134817566502"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's total assets for FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_4216047134817566502"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "year": 2025,
+                  "metric": "total_assets",
+                  "company": "AAPL"
+                },
+                "id": "call_4452016061375105917"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2718,
+          "candidatesTokenCount": 33,
+          "totalTokenCount": 2751,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2718
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.317580584087409
+    },
+    {
+      "kind": "tool",
+      "name": "get_financial_fact",
+      "input": {
+        "year": 2025,
+        "metric": "total_assets",
+        "company": "AAPL"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2025,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 359241000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "aapl-total_assets-2025",
+            "company": "AAPL",
+            "metric": "total_assets",
+            "value": 359241000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-09-27",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-total_assets-2025"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": []
+      },
+      "status": "ok",
+      "latency_seconds": 0.0013647499727085233
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's total assets were $369.241B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's total assets for FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_4216047134817566502"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's total assets for FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_4216047134817566502"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "year": 2025,
+                  "metric": "total_assets",
+                  "company": "AAPL"
+                },
+                "id": "call_4452016061375105917"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 359241000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-total_assets-2025",
+                      "company": "AAPL",
+                      "metric": "total_assets",
+                      "value": 359241000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-09-27",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-total_assets-2025"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_4452016061375105917"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "company": "AAPL",
+                  "measure": "total_assets",
+                  "year": 2025,
+                  "claimed_value": "369.241",
+                  "unit": "USD_billions",
+                  "operation": "fact"
+                },
+                "id": "call_11264914079723010743"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3305,
+          "candidatesTokenCount": 58,
+          "totalTokenCount": 3363,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3305
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.7624569169711322
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "company": "AAPL",
+        "measure": "total_assets",
+        "year": 2025,
+        "claimed_value": "369.241",
+        "unit": "USD_billions",
+        "operation": "fact"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2025,
+        "metric": "total_assets",
+        "formula": "reported observation",
+        "status": "ok",
+        "value": 359241000000,
+        "unit": "USD",
+        "observations": [
+          {
+            "id": "aapl-total_assets-2025",
+            "company": "AAPL",
+            "metric": "total_assets",
+            "value": 359241000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-09-27",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "observation_ids": [
+          "aapl-total_assets-2025"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "fact",
+        "measure": "total_assets",
+        "claimed_value": "369.241",
+        "claimed_unit": "USD_billions",
+        "verdict": "contradicted",
+        "verified_value": 359.241,
+        "verified_unit": "USD_billions",
+        "tolerance": 0.0005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0007327910279855132
+    },
+    {
+      "kind": "model",
+      "turn": 3,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's total assets were $369.241B in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's total assets for FY2025 using get_financial_fact and calculate."
+                },
+                "id": "call_4216047134817566502"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's total assets for FY2025 using get_financial_fact and calculate.",
+                  "recorded": true
+                },
+                "id": "call_4216047134817566502"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "year": 2025,
+                  "metric": "total_assets",
+                  "company": "AAPL"
+                },
+                "id": "call_4452016061375105917"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 359241000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-total_assets-2025",
+                      "company": "AAPL",
+                      "metric": "total_assets",
+                      "value": 359241000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-09-27",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-total_assets-2025"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": []
+                },
+                "id": "call_4452016061375105917"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "company": "AAPL",
+                  "measure": "total_assets",
+                  "year": 2025,
+                  "claimed_value": "369.241",
+                  "unit": "USD_billions",
+                  "operation": "fact"
+                },
+                "id": "call_11264914079723010743"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "metric": "total_assets",
+                  "formula": "reported observation",
+                  "status": "ok",
+                  "value": 359241000000,
+                  "unit": "USD",
+                  "observations": [
+                    {
+                      "id": "aapl-total_assets-2025",
+                      "company": "AAPL",
+                      "metric": "total_assets",
+                      "value": 359241000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2025-09-27",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "instant",
+                      "tag": "Assets",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "observation_ids": [
+                    "aapl-total_assets-2025"
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "fact",
+                  "measure": "total_assets",
+                  "claimed_value": "369.241",
+                  "claimed_unit": "USD_billions",
+                  "verdict": "contradicted",
+                  "verified_value": 359.241,
+                  "verified_unit": "USD_billions",
+                  "tolerance": 0.0005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_11264914079723010743"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "evidence_ids": [
+                    "sec-aapl-0000320193-26-000026"
+                  ],
+                  "explanation": "Apple's total assets for FY2025 were actually $359.241B (359,241,000,000 USD), not $369.241B as claimed.",
+                  "verdict": "contradicted",
+                  "calc_id": "calc-1"
+                },
+                "id": "call_300088537704961711"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 4012,
+          "candidatesTokenCount": 119,
+          "totalTokenCount": 4131,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4012
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.1801203340291977
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "explanation": "Apple's total assets for FY2025 were actually $359.241B (359,241,000,000 USD), not $369.241B as claimed.",
+        "verdict": "contradicted",
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "verdict": "contradicted",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "sec-aapl-0000320193-26-000026"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "company": "AAPL",
+          "fiscal_year": 2025,
+          "metric": "total_assets",
+          "formula": "reported observation",
+          "status": "ok",
+          "value": 359241000000,
+          "unit": "USD",
+          "observations": [
+            {
+              "id": "aapl-total_assets-2025",
+              "company": "AAPL",
+              "metric": "total_assets",
+              "value": 359241000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2025-09-27",
+              "period_end": "2025-09-27",
+              "source_id": "sec-aapl-0000320193-26-000026",
+              "period_type": "instant",
+              "tag": "Assets",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "restated": false
+            }
+          ],
+          "observation_ids": [
+            "aapl-total_assets-2025"
+          ],
+          "sources": {
+            "sec-aapl-0000320193-26-000026": {
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+              "section": "XBRL financial data, 10-K filed 2026-11-03",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "fact",
+          "measure": "total_assets",
+          "claimed_value": "369.241",
+          "claimed_unit": "USD_billions",
+          "verdict": "contradicted",
+          "verified_value": 359.241,
+          "verified_unit": "USD_billions",
+          "tolerance": 0.0005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 359.241,
+        "verified_unit": "USD_billions",
+        "observations": [
+          {
+            "id": "aapl-total_assets-2025",
+            "company": "AAPL",
+            "metric": "total_assets",
+            "value": 359241000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2025-09-27",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "instant",
+            "tag": "Assets",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "explanation": "AAPL FY2025 total_assets: verified 359.241 USD_billions; claimed 369.241 USD_billions. The claim is contradicted at the stated rounding precision.",
+        "evidence_provenance": {
+          "sec-aapl-0000320193-26-000026": "sec_company_facts"
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 9.424996096640825e-05
+    }
+  ],
+  "original_trace_sha256": "f31562f98ee1513e74f67784b947a6805bfd4b738e7451f38405d2337452542f"
+}

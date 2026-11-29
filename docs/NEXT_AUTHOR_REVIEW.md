@@ -1,65 +1,57 @@
-# Next author actions after rubric implementation
+# Next author actions
 
-No outside-team grader is required for the chosen programmatic + author-manual
-scoring approach. An AI cannot perform the actual human judgments or certify
-that the author understands the implementation. Only instructor-awarded rubric
-credit establishes the final score; four features offer 40 possible raw points.
+The author confirmed all 30 held-out reference labels in chat. That confirmation
+is recorded in evals/heldout/reference-review-confirmation.json. No need to
+repeat the old source-tagging or reference-label task. The frozen 160-attempt
+batch is complete; read FINAL_EVALUATION_2026-11-28.md for the actual results.
 
-## 1. Check the NEW 30 held-out reference labels first
-
-Open `artifacts/local/heldout-preparation-20261128/manual-review.html`.
-For each claim, expand the original observation/source, compare the proposed
-verdict, fiscal year, unit and numeric answer, select 1 if the reference is correct
-or 0 if it needs correction, and write the reason. The form stores progress in
-this browser. Click Download CSV, retain the downloaded file, and return it to
-this chat. Do not edit or run the final model experiment first. The manifest
-intentionally has blank reviewer/date, and preflight currently blocks the run.
-
-After actual review, correct any gold errors, record reviewer/date and case hash,
-then run the preselected 160 system attempts under the same freeze. This supplies
-core/F3/F7 full-set comparisons, Wilson/paired intervals, repeat spread and
-failure/cost/latency evidence. These final outcomes remain pending.
-
-## 2. Grade the NEW F1 66-answer comparison
+## Next: grade generated F1 answers
 
 Open `artifacts/local/f1-preselected-20261128/author-review/manual-review.html`.
-Read reference evidence and each generated answer, fill 0/1 and a reason using
-RUBRIC_EXECUTION.md's rule. Download the CSV and save it as manual-review.csv in
-that author-review folder (replace the blank CSV, keep answers unchanged), then:
+It contains 66 freshly generated answers: 23 primary questions in two conditions,
+plus preselected repeats. References now display as readable reference answers
+and original passages with source links. It is not necessary to decipher JSON
+syntax. The original reference/answer values are unchanged.
+
+For each generated answer, choose 1 if substantively correct and supported, or
+0 for a material error, unsupported addition or missing core answer, and write
+a reason. Accept equivalent wording and optional-detail omissions consistently.
+Click Download CSV and return the file in this chat, or save it as manual-review.csv
+in that author-review folder and run:
 
 ```bash
 python3 -m fincheck grade-review artifacts/local/f1-preselected-20261128/author-review/manual-review.csv --reviewer "Sonia Yin"
 ```
 
-The grader excludes repeats from primary accuracy and reports them separately.
-Use this new preselected set; there is no need to grade the older 46-answer
-worksheet as well. Source passage tags already confirmed by the author are not
-being reopened. The new answer scores are deliberately blank.
+Prior AI-assisted grades have not been imported. No outside-project grader is
+required for actual author manual grading. The grade summary excludes repeats
+from primary denominators. Do not grade the older 46-answer worksheet as well.
 
-## 3. Remaining submission work
+## Remaining delivery
 
-Supply actual billed usage/spending for these experiments (not just purchased
-credit balance), author the write-up in your own words, and practice a live
-end-to-end task with source evidence, a trace and a failure case. Review actual
-PDF claim extraction/corrections and known chart/OCR limits. Export graded
-final evidence and package the source/results/PDF/git history using
-package-submission after preflight. No final ZIP or write-up has been falsely
-marked complete.
+Review the final evaluation evidence and explanations; numerical primary task
+scores are programmatic, not falsely described as human per-answer judgments.
+For additional manual QA, the 160-attempt answer/evidence page is under
+artifacts/local/heldout-results-20261128/manual-review.html. Core numeric task scores are programmatic; this extra per-answer QA is optional.
+The final packaging command below requires the necessary F1 manual grades, not
+redundant manual grades for all 160 numerical core attempts.
 
-## Implementation explanation
+The author reported $0.03 API usage for November 1–28 while this run was still
+in progress. That snapshot is saved separately from estimated resource cost;
+update it if later charges appear. Finish the author-written PDF report in your
+own words, practice the real live PDF/claim task, locate trace/evidence, and
+explain code choices and failures. Full per-case results and the source archive
+must accompany the final commit and git log --stat. Personal writing and demo
+understanding cannot be completed by an AI on the author's behalf.
 
-- scope.py compares explicit company/FY in the claim with actual tool arguments.
-  It blocks wrong-year substitutions; it does not infer all ambiguous periods.
-- workflow.py keeps scope permissions and original-source approval checks; batch
-  reads reduce repeated model turns without removing required reads.
-- protocol.py checks held-out count, repeats, dev overlap and honest provenance.
-- delivery.py exports complete outputs and creates blank author grading forms;
-  grade-review preserves programmatic failures and adds actual manual judgments.
-- submission.py packages the evaluated runtime and evidence, scans reachable
-  history for known credential formats and includes git log --stat. Its scan has
-  documented limits and is not a certificate that every private value was found.
 
-155 local tests passed. The 48-run development comparison gave baseline/agent/
-batched multi 11/12 and serial multi 10/12. The 50-run fault experiment gave
-planned recovery 14/15 versus disabled 0/15 primary successes, with failures in
-repeats retained. None of these is relabeled final held-out accuracy.
+## Final packaging command after F1 grades and the author-written PDF exist
+
+```bash
+python3 scripts/build_submission.py --f1-review evals/results/f1_preselected_20261128/manually-reviewed-results.json --writeup /absolute/path/your-writeup.pdf --output /absolute/path/fincheck-submission.zip --dry-run
+```
+
+Commit the reviewed F1 results first. Remove --dry-run only after the preflight
+passes. This utility packages unchanged evaluated runtime, full saved evidence,
+actual F1 manual judgments, the PDF, commit metadata and git log --stat. It does
+not ask for redundant manual scores on the numerical programmatic core cases.

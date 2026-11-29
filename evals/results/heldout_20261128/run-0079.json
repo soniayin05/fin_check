@@ -1,0 +1,741 @@
+{
+  "case": {
+    "id": "final-020",
+    "claim": "Apple's net profit margin was 31.92% in FY2025.",
+    "expected": {
+      "verdict": "contradicted",
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "verified_value": 26.91506412181824,
+      "verified_unit": "%",
+      "tolerance": 0.0001,
+      "required_source_ids": [
+        "sec-aapl-0000320193-26-000026"
+      ]
+    },
+    "category": "ratio",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-020",
+    "system": "agent",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 3.2662852499634027,
+    "tool_calls": 3,
+    "usage": {
+      "input_tokens": 9094,
+      "output_tokens": 249,
+      "total_tokens": 9343,
+      "usage_complete": true,
+      "model_calls": 3,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "contradicted",
+    "calc_id": "calc-1",
+    "evidence_ids": [
+      "aapl-net_income-2025",
+      "aapl-revenue-2025"
+    ],
+    "sources": {
+      "sec-aapl-0000320193-26-000026": {
+        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+        "section": "XBRL financial data, 10-K filed 2026-11-03",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+        "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+        "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+      }
+    },
+    "calculation": {
+      "ratio": "net_profit_margin",
+      "cfa_number": 18,
+      "label": "Net profit margin",
+      "company": "AAPL",
+      "fiscal_year": 2025,
+      "unit": "%",
+      "formula": "net income / total revenue",
+      "status": "ok",
+      "value": 26.91506412181824,
+      "observation_ids": [
+        "aapl-net_income-2025",
+        "aapl-revenue-2025"
+      ],
+      "observations": [
+        {
+          "id": "aapl-net_income-2025",
+          "company": "AAPL",
+          "metric": "net_income",
+          "value": 112010000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2024-09-29",
+          "period_end": "2025-09-27",
+          "source_id": "sec-aapl-0000320193-26-000026",
+          "period_type": "duration",
+          "tag": "NetIncomeLoss",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "restated": false
+        },
+        {
+          "id": "aapl-revenue-2025",
+          "company": "AAPL",
+          "metric": "revenue",
+          "value": 416161000000,
+          "unit": "USD",
+          "fiscal_year": 2025,
+          "period_start": "2024-09-29",
+          "period_end": "2025-09-27",
+          "source_id": "sec-aapl-0000320193-26-000026",
+          "period_type": "duration",
+          "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "restated": false
+        }
+      ],
+      "sources": {
+        "sec-aapl-0000320193-26-000026": {
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+          "section": "XBRL financial data, 10-K filed 2026-11-03",
+          "accession": "0000320193-26-000026",
+          "form": "10-K",
+          "filed": "2026-11-03",
+          "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+          "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+        }
+      },
+      "assumptions": [],
+      "operation": "ratio",
+      "measure": "net_profit_margin",
+      "claimed_value": "31.92",
+      "claimed_unit": "%",
+      "verdict": "contradicted",
+      "verified_value": 26.91506412181824,
+      "verified_unit": "%",
+      "tolerance": 0.005,
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "verified_value": 26.91506412181824,
+    "verified_unit": "%",
+    "observations": [
+      {
+        "id": "aapl-net_income-2025",
+        "company": "AAPL",
+        "metric": "net_income",
+        "value": 112010000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2024-09-29",
+        "period_end": "2025-09-27",
+        "source_id": "sec-aapl-0000320193-26-000026",
+        "period_type": "duration",
+        "tag": "NetIncomeLoss",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "restated": false
+      },
+      {
+        "id": "aapl-revenue-2025",
+        "company": "AAPL",
+        "metric": "revenue",
+        "value": 416161000000,
+        "unit": "USD",
+        "fiscal_year": 2025,
+        "period_start": "2024-09-29",
+        "period_end": "2025-09-27",
+        "source_id": "sec-aapl-0000320193-26-000026",
+        "period_type": "duration",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "accession": "0000320193-26-000026",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "restated": false
+      }
+    ],
+    "explanation": "AAPL FY2025 net_profit_margin: verified 26.9151 %; claimed 31.92 %. The claim is contradicted at the stated rounding precision.",
+    "evidence_provenance": {
+      "sec-aapl-0000320193-26-000026": "sec_company_facts"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's net profit margin was 31.92% in FY2025."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's net profit margin in FY2025 using calculate with operation='ratio', measure='net_profit_margin', company='AAPL', year=2025."
+                },
+                "id": "call_16973906219215587457"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2643,
+          "candidatesTokenCount": 54,
+          "totalTokenCount": 2697,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2643
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.2806060410803184
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Verify Apple's net profit margin in FY2025 using calculate with operation='ratio', measure='net_profit_margin', company='AAPL', year=2025."
+      },
+      "output": {
+        "plan": "Verify Apple's net profit margin in FY2025 using calculate with operation='ratio', measure='net_profit_margin', company='AAPL', year=2025.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 3.6708079278469086e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's net profit margin was 31.92% in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's net profit margin in FY2025 using calculate with operation='ratio', measure='net_profit_margin', company='AAPL', year=2025."
+                },
+                "id": "call_16973906219215587457"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's net profit margin in FY2025 using calculate with operation='ratio', measure='net_profit_margin', company='AAPL', year=2025.",
+                  "recorded": true
+                },
+                "id": "call_16973906219215587457"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "company": "AAPL",
+                  "year": 2025,
+                  "unit": "%",
+                  "claimed_value": "31.92",
+                  "measure": "net_profit_margin",
+                  "operation": "ratio"
+                },
+                "id": "call_5304828421539767591"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2753,
+          "candidatesTokenCount": 55,
+          "totalTokenCount": 2808,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2753
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.736565874889493
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "company": "AAPL",
+        "year": 2025,
+        "unit": "%",
+        "claimed_value": "31.92",
+        "measure": "net_profit_margin",
+        "operation": "ratio"
+      },
+      "output": {
+        "ratio": "net_profit_margin",
+        "cfa_number": 18,
+        "label": "Net profit margin",
+        "company": "AAPL",
+        "fiscal_year": 2025,
+        "unit": "%",
+        "formula": "net income / total revenue",
+        "status": "ok",
+        "value": 26.91506412181824,
+        "observation_ids": [
+          "aapl-net_income-2025",
+          "aapl-revenue-2025"
+        ],
+        "observations": [
+          {
+            "id": "aapl-net_income-2025",
+            "company": "AAPL",
+            "metric": "net_income",
+            "value": 112010000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          },
+          {
+            "id": "aapl-revenue-2025",
+            "company": "AAPL",
+            "metric": "revenue",
+            "value": 416161000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "assumptions": [],
+        "operation": "ratio",
+        "measure": "net_profit_margin",
+        "claimed_value": "31.92",
+        "claimed_unit": "%",
+        "verdict": "contradicted",
+        "verified_value": 26.91506412181824,
+        "verified_unit": "%",
+        "tolerance": 0.005,
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0012069999938830733
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's net profit margin was 31.92% in FY2025."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Verify Apple's net profit margin in FY2025 using calculate with operation='ratio', measure='net_profit_margin', company='AAPL', year=2025."
+                },
+                "id": "call_16973906219215587457"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Verify Apple's net profit margin in FY2025 using calculate with operation='ratio', measure='net_profit_margin', company='AAPL', year=2025.",
+                  "recorded": true
+                },
+                "id": "call_16973906219215587457"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "company": "AAPL",
+                  "year": 2025,
+                  "unit": "%",
+                  "claimed_value": "31.92",
+                  "measure": "net_profit_margin",
+                  "operation": "ratio"
+                },
+                "id": "call_5304828421539767591"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "ratio": "net_profit_margin",
+                  "cfa_number": 18,
+                  "label": "Net profit margin",
+                  "company": "AAPL",
+                  "fiscal_year": 2025,
+                  "unit": "%",
+                  "formula": "net income / total revenue",
+                  "status": "ok",
+                  "value": 26.91506412181824,
+                  "observation_ids": [
+                    "aapl-net_income-2025",
+                    "aapl-revenue-2025"
+                  ],
+                  "observations": [
+                    {
+                      "id": "aapl-net_income-2025",
+                      "company": "AAPL",
+                      "metric": "net_income",
+                      "value": 112010000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "NetIncomeLoss",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    },
+                    {
+                      "id": "aapl-revenue-2025",
+                      "company": "AAPL",
+                      "metric": "revenue",
+                      "value": 416161000000,
+                      "unit": "USD",
+                      "fiscal_year": 2025,
+                      "period_start": "2024-09-29",
+                      "period_end": "2025-09-27",
+                      "source_id": "sec-aapl-0000320193-26-000026",
+                      "period_type": "duration",
+                      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "restated": false
+                    }
+                  ],
+                  "sources": {
+                    "sec-aapl-0000320193-26-000026": {
+                      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+                      "section": "XBRL financial data, 10-K filed 2026-11-03",
+                      "accession": "0000320193-26-000026",
+                      "form": "10-K",
+                      "filed": "2026-11-03",
+                      "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+                      "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+                      "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+                    }
+                  },
+                  "assumptions": [],
+                  "operation": "ratio",
+                  "measure": "net_profit_margin",
+                  "claimed_value": "31.92",
+                  "claimed_unit": "%",
+                  "verdict": "contradicted",
+                  "verified_value": 26.91506412181824,
+                  "verified_unit": "%",
+                  "tolerance": 0.005,
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_5304828421539767591"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "evidence_ids": [
+                    "aapl-net_income-2025",
+                    "aapl-revenue-2025"
+                  ],
+                  "calc_id": "calc-1",
+                  "explanation": "Apple's net profit margin in FY2025 was approximately 26.92% (calculated as net income of $112,010,000,000 divided by total revenue of $416,161,000,000), which contradicts the claimed 31.92%.",
+                  "verdict": "contradicted"
+                },
+                "id": "call_948669743295505573"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3698,
+          "candidatesTokenCount": 140,
+          "totalTokenCount": 3838,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3698
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.2476525419624522
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "evidence_ids": [
+          "aapl-net_income-2025",
+          "aapl-revenue-2025"
+        ],
+        "calc_id": "calc-1",
+        "explanation": "Apple's net profit margin in FY2025 was approximately 26.92% (calculated as net income of $112,010,000,000 divided by total revenue of $416,161,000,000), which contradicts the claimed 31.92%.",
+        "verdict": "contradicted"
+      },
+      "output": {
+        "verdict": "contradicted",
+        "calc_id": "calc-1",
+        "evidence_ids": [
+          "aapl-net_income-2025",
+          "aapl-revenue-2025"
+        ],
+        "sources": {
+          "sec-aapl-0000320193-26-000026": {
+            "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+            "section": "XBRL financial data, 10-K filed 2026-11-03",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+            "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+            "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+          }
+        },
+        "calculation": {
+          "ratio": "net_profit_margin",
+          "cfa_number": 18,
+          "label": "Net profit margin",
+          "company": "AAPL",
+          "fiscal_year": 2025,
+          "unit": "%",
+          "formula": "net income / total revenue",
+          "status": "ok",
+          "value": 26.91506412181824,
+          "observation_ids": [
+            "aapl-net_income-2025",
+            "aapl-revenue-2025"
+          ],
+          "observations": [
+            {
+              "id": "aapl-net_income-2025",
+              "company": "AAPL",
+              "metric": "net_income",
+              "value": 112010000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "source_id": "sec-aapl-0000320193-26-000026",
+              "period_type": "duration",
+              "tag": "NetIncomeLoss",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "restated": false
+            },
+            {
+              "id": "aapl-revenue-2025",
+              "company": "AAPL",
+              "metric": "revenue",
+              "value": 416161000000,
+              "unit": "USD",
+              "fiscal_year": 2025,
+              "period_start": "2024-09-29",
+              "period_end": "2025-09-27",
+              "source_id": "sec-aapl-0000320193-26-000026",
+              "period_type": "duration",
+              "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "restated": false
+            }
+          ],
+          "sources": {
+            "sec-aapl-0000320193-26-000026": {
+              "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/",
+              "section": "XBRL financial data, 10-K filed 2026-11-03",
+              "accession": "0000320193-26-000026",
+              "form": "10-K",
+              "filed": "2026-11-03",
+              "api_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+              "raw_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
+              "method": "Normalized automatically from SEC Company Facts; verify against the filing"
+            }
+          },
+          "assumptions": [],
+          "operation": "ratio",
+          "measure": "net_profit_margin",
+          "claimed_value": "31.92",
+          "claimed_unit": "%",
+          "verdict": "contradicted",
+          "verified_value": 26.91506412181824,
+          "verified_unit": "%",
+          "tolerance": 0.005,
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "verified_value": 26.91506412181824,
+        "verified_unit": "%",
+        "observations": [
+          {
+            "id": "aapl-net_income-2025",
+            "company": "AAPL",
+            "metric": "net_income",
+            "value": 112010000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "NetIncomeLoss",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          },
+          {
+            "id": "aapl-revenue-2025",
+            "company": "AAPL",
+            "metric": "revenue",
+            "value": 416161000000,
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "period_start": "2024-09-29",
+            "period_end": "2025-09-27",
+            "source_id": "sec-aapl-0000320193-26-000026",
+            "period_type": "duration",
+            "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "accession": "0000320193-26-000026",
+            "form": "10-K",
+            "filed": "2026-11-03",
+            "restated": false
+          }
+        ],
+        "explanation": "AAPL FY2025 net_profit_margin: verified 26.9151 %; claimed 31.92 %. The claim is contradicted at the stated rounding precision.",
+        "evidence_provenance": {
+          "sec-aapl-0000320193-26-000026": "sec_company_facts"
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 0.00015466706827282906
+    }
+  ],
+  "original_trace_sha256": "0c1f4405104096b3847337907a95884253540ae590b6cd315832030e04c757f3"
+}

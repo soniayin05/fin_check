@@ -15,3 +15,14 @@ November 28 F1 development retrieval and answer results are in `retrieval_answer
 `development_scope_20261128/` includes all 48 per-attempt outputs and event traces from the company/year-guard and batched-review development comparison. These public-filing development artifacts are not held-out performance. A separate blank manual review sheet is kept locally; no author judgments have been fabricated.
 
 `development_faults_20261128/` records all 50 attempts of the 15-fault comparison plus preselected repeats. Planned recovery passed 14/15 primary cases, disabled policy 0/15; both reached every primary injection. Fault-06 failed all three planned runs and fault-11 passed two of three; repeats remain outside primary denominators.
+
+`heldout_20261128/` is the completed frozen evaluation: 30 primary cases for
+four systems plus 40 preselected additional runs. It includes full inputs,
+outputs, events, scores, configuration, timing/usage, paired statistics, failure
+analysis, postprocessed price estimates and an attributed user billing snapshot.
+These are programmatic task scores, not human ratings of all generated prose.
+F1's new 66-answer manual grades remain pending separately.
+
+Recompute secondary cost/latency diagnostics offline with
+`python3 scripts/analyze_export.py evals/results/heldout_20261128`.
+This does not call models, rerun tests, or replace any original primary score.

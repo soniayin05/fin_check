@@ -1,0 +1,704 @@
+{
+  "case": {
+    "id": "final-026",
+    "claim": "Alphabet had approximately 190,820 employees at the end of FY2025.",
+    "expected": {
+      "verdict": "supported",
+      "company": "GOOGL",
+      "fiscal_year": 2025,
+      "evidence_groups": [
+        [
+          "googl-10k-fy2025-d8f5be0e47402d6f",
+          "googl-10k-fy2025-11370778b3139b35"
+        ]
+      ]
+    },
+    "category": "filing_disclosure",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-026",
+    "system": "multi_serial",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.902142958948389,
+    "tool_calls": 5,
+    "usage": {
+      "input_tokens": 8194,
+      "output_tokens": 298,
+      "total_tokens": 8492,
+      "usage_complete": true,
+      "model_calls": 5,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "evidence_ids": [
+      "googl-10k-fy2025-d8f5be0e47402d6f"
+    ],
+    "verdict": "supported",
+    "explanation": "According to Alphabet's FY2025 10-K (Item 1 Business and Item 7 MD&A), as of December 31, 2025, Alphabet had 190,820 employees.",
+    "sources": {
+      "googl-10k-fy2025-d8f5be0e47402d6f": {
+        "doc_id": "googl-10k-fy2025",
+        "company": "GOOGL",
+        "year": 2025,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+        "kind": "text",
+        "source_type": "10-K",
+        "section": "Item 1 Business",
+        "accession": "0001652044-26-000018",
+        "filed": "2026-02-05",
+        "id": "googl-10k-fy2025-d8f5be0e47402d6f",
+        "blocks": [
+          77,
+          79
+        ],
+        "text": "As of December 31, 2025, Alphabet had 190,820 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to our employees.\n\nWhen appropriate we partner with outside companies on a contractual basis to provide a specialized service or to temporarily cover a short-term need. The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce. We choose our partners and staffing agencies carefully, and review their compliance with Google’s Supplier Code of Conduct.\n\nWe are subject to numerous United States (US) federal, state, and local, as well as foreign laws, and regulations covering a wide variety of subjects, and the scope of this coverage continues to broaden with continuing new legal and regulatory developments in the US and internationally. Like other companies in the technology industry, we face increasingly heightened scrutiny from both US and foreign governments with respect to our compliance with laws and regulations. Many of these laws and regulations are evolving and their applicability and scope, as interpreted by the courts, remain uncertain. Particularly with regard to AI; competition; consumer protection; content moderation, including access restrictions for minors; data privacy and security; intellectual property; news publications; and sustainability and other social matters, we have seen an increase in new and evolving laws and regulations, as well as related enforcement actions and investigations, being proposed and implemented in recent years by legislative and regulatory bodies around the world. As we have seen in recent years, different laws and regulations on the same topic may not always have the same requirements (and sometimes may seem to have conflicting requirements), and even when requirements overlap, the rules are not always consistently implemented, interpreted, and enforced from jurisdiction to jurisdiction.",
+        "score": 0.694335,
+        "rank": 3,
+        "method": "embedding"
+      }
+    },
+    "review": {
+      "approved": true,
+      "original_evidence_read": [
+        "googl-10k-fy2025-d8f5be0e47402d6f"
+      ],
+      "repairs": 0
+    },
+    "evidence_provenance": {
+      "googl-10k-fy2025-d8f5be0e47402d6f": "10-K"
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "scope": "plan",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet had approximately 190,820 employees at the end of FY2025.\", \"previous_plan\": \"\", \"review_issues\": []}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "set_plan",
+                "args": {
+                  "plan": "Search Alphabet 10-K for FY2025 (or latest available) employee count. Since FY2025 is in the future relative to typical training data, check latest filings (FY2023 or FY2024) or verify if the claim refers to a specific date."
+                },
+                "id": "call_6400443647585987458"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 169,
+          "candidatesTokenCount": 79,
+          "totalTokenCount": 248,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 169
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 1.1000542920082808
+    },
+    {
+      "kind": "tool",
+      "scope": "plan",
+      "name": "set_plan",
+      "input": {
+        "plan": "Search Alphabet 10-K for FY2025 (or latest available) employee count. Since FY2025 is in the future relative to typical training data, check latest filings (FY2023 or FY2024) or verify if the claim refers to a specific date."
+      },
+      "output": {
+        "recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 5.3916010074317455e-05
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "plan",
+      "destination": "evidence",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet had approximately 190,820 employees at the end of FY2025.\", \"plan\": \"Search Alphabet 10-K for FY2025 (or latest available) employee count. Since FY2025 is in the future relative to typical training data, check latest filings (FY2023 or FY2024) or verify if the claim refers to a specific date.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "employees number of employees 2025 2024",
+                  "year": 2025,
+                  "company": "GOOGL"
+                },
+                "id": "call_15178540005523803510"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2164,
+          "candidatesTokenCount": 45,
+          "totalTokenCount": 2209,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2164
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9555267920950428
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "search_filings",
+      "input": {
+        "query": "employees number of employees 2025 2024",
+        "year": 2025,
+        "company": "GOOGL"
+      },
+      "output": {
+        "passages": [
+          {
+            "doc_id": "googl-release-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm",
+            "kind": "table",
+            "source_type": "earnings_release",
+            "section": null,
+            "accession": "0001652044-26-000012",
+            "filed": "2026-02-04",
+            "id": "googl-release-fy2025-af91e130814d73fd",
+            "blocks": [
+              17,
+              17
+            ],
+            "text": "Quarter Ended December 31, 2024 2025 Google Search & other $ 54,034 $ 63,073 YouTube ads 10,473 11,383 Google Network 7,954 7,828 Google advertising 72,461 82,284 Google subscriptions, platforms, and devices 11,633 13,578 Google Services total 84,094 95,862 Google Cloud 11,955 17,664 Other Bets 400 370 Hedging gains (losses) 20 (68) Total revenues $ 96,469 $ 113,828 Total TAC $ 14,848 $ 16,597 Number of employees 183,323 190,820",
+            "score": 0.727802,
+            "rank": 1,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "googl-10k-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 7 MD&A",
+            "accession": "0001652044-26-000018",
+            "filed": "2026-02-05",
+            "id": "googl-10k-fy2025-11370778b3139b35",
+            "blocks": [
+              342,
+              348
+            ],
+            "text": "• Changes to U.S. tax law enacted on July 4, 2025, allow, among other things, for immediate expensing of domestic research and experimentation costs and accelerated depreciation on eligible capital expenditures, the effects of which are included in operating cash flows for the year ended December 31, 2025.\n\n• Repurchases of Class A and Class C shares were $6.5 billion and $38.9 billion, respectively, totaling $45.4 billion for the year ended December 31, 2025.\n\n• Operating cash flow was $164.7 billion for the year ended December 31, 2025.\n\n• Capital expenditures, which primarily reflected investments in technical infrastructure, were $91.4 billion for the year ended December 31, 2025.\n\n• As of December 31, 2025, we had 190,820 employees.\n\nWe are monitoring ongoing developments surrounding international trade and the macroeconomic environment. As a result of volatility in international trade and financial markets, we may experience direct and indirect effects on our business, operations, and financial results. Our past results may not be indicative of our future performance, and our financial results may differ materially from historical trends.\n\nThe following table presents revenues by type (in millions):",
+            "score": 0.695293,
+            "rank": 2,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "googl-10k-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+            "kind": "text",
+            "source_type": "10-K",
+            "section": "Item 1 Business",
+            "accession": "0001652044-26-000018",
+            "filed": "2026-02-05",
+            "id": "googl-10k-fy2025-d8f5be0e47402d6f",
+            "blocks": [
+              77,
+              79
+            ],
+            "text": "As of December 31, 2025, Alphabet had 190,820 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to our employees.\n\nWhen appropriate we partner with outside companies on a contractual basis to provide a specialized service or to temporarily cover a short-term need. The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce. We choose our partners and staffing agencies carefully, and review their compliance with Google’s Supplier Code of Conduct.\n\nWe are subject to numerous United States (US) federal, state, and local, as well as foreign laws, and regulations covering a wide variety of subjects, and the scope of this coverage continues to broaden with continuing new legal and regulatory developments in the US and internationally. Like other companies in the technology industry, we face increasingly heightened scrutiny from both US and foreign governments with respect to our compliance with laws and regulations. Many of these laws and regulations are evolving and their applicability and scope, as interpreted by the courts, remain uncertain. Particularly with regard to AI; competition; consumer protection; content moderation, including access restrictions for minors; data privacy and security; intellectual property; news publications; and sustainability and other social matters, we have seen an increase in new and evolving laws and regulations, as well as related enforcement actions and investigations, being proposed and implemented in recent years by legislative and regulatory bodies around the world. As we have seen in recent years, different laws and regulations on the same topic may not always have the same requirements (and sometimes may seem to have conflicting requirements), and even when requirements overlap, the rules are not always consistently implemented, interpreted, and enforced from jurisdiction to jurisdiction.",
+            "score": 0.694335,
+            "rank": 3,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "googl-10k-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 15",
+            "accession": "0001652044-26-000018",
+            "filed": "2026-02-05",
+            "id": "googl-10k-fy2025-3af29276a1304ec7",
+            "blocks": [
+              834,
+              834
+            ],
+            "text": "Balance at Beginning of Year Additions Usage Balance at End of Year Year ended December 31, 2023 $ 1,213 $ 3,115 $ ( 2,737 ) $ 1,591 Year ended December 31, 2024 $ 1,591 $ 2,895 $ ( 2,850 ) $ 1,636 Year ended December 31, 2025 $ 1,636 $ 4,128 $ ( 3,408 ) $ 2,356",
+            "score": 0.683398,
+            "rank": 4,
+            "method": "embedding"
+          },
+          {
+            "doc_id": "googl-10k-fy2025",
+            "company": "GOOGL",
+            "year": 2025,
+            "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+            "kind": "table",
+            "source_type": "10-K",
+            "section": "Item 7 MD&A",
+            "accession": "0001652044-26-000018",
+            "filed": "2026-02-05",
+            "id": "googl-10k-fy2025-b2ea37dcd9118f23",
+            "blocks": [
+              375,
+              375
+            ],
+            "text": "Year Ended December 31, 2024 2025 General and administrative expenses $ 14,188 $ 21,482 General and administrative expenses as a percentage of revenues 4 % 5 %",
+            "score": 0.679676,
+            "rank": 5,
+            "method": "embedding"
+          }
+        ],
+        "index_available": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.2416452500037849
+    },
+    {
+      "kind": "model",
+      "scope": "evidence",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet had approximately 190,820 employees at the end of FY2025.\", \"plan\": \"Search Alphabet 10-K for FY2025 (or latest available) employee count. Since FY2025 is in the future relative to typical training data, check latest filings (FY2023 or FY2024) or verify if the claim refers to a specific date.\", \"review_issues\": [], \"available_evidence_ids\": [], \"loaded_numeric_years_and_metrics\": \"{\\\"AAPL\\\": [2022, 2023, 2024, 2025, 2026], \\\"GOOGL\\\": [2021, 2022, 2023, 2024, 2025], \\\"MSFT\\\": [2022, 2023, 2024, 2025, 2026]}\\nSupported metrics: revenue, cost_of_revenue, gross_profit, research_and_development, operating_income, interest_expense, pretax_income, income_tax_expense, net_income, preferred_dividends, eps_basic, eps_diluted, weighted_shares_basic, weighted_shares_diluted, operating_cash_flow, capex, depreciation_amortization, depreciation, amortization_intangibles, finance_lease_amortization, dividends_paid, debt_issued, debt_repaid, short_term_debt_net_change, interest_paid, lease_payments, cash, short_term_investments, receivables, inventory, current_assets, net_ppe, total_assets, accounts_payable, current_liabilities, total_liabilities, commercial_paper, short_term_borrowings, long_term_debt_current, long_term_debt_noncurrent, shareholders_equity, shares_outstanding\\nSupported ratios: current_ratio, quick_ratio, cash_ratio, defensive_interval, receivables_turnover, days_sales_outstanding, inventory_turnover, days_inventory_on_hand, payables_turnover, days_payables, cash_conversion_cycle, working_capital_turnover, fixed_asset_turnover, total_asset_turnover, gross_profit_margin, operating_profit_margin, pretax_margin, net_profit_margin, operating_return_on_assets, return_on_assets, return_on_equity, return_on_invested_capital_pretax, return_on_invested_capital, return_on_common_equity, tax_burden, interest_burden, ebit_margin, financial_leverage, total_debt, debt_to_assets, debt_to_equity, debt_to_capital, interest_coverage, fixed_charge_coverage, dividend_payout, retention_rate, sustainable_growth_rate, earnings_per_share, book_value_per_share, free_cash_flow_to_equity, free_cash_flow_to_firm, ebitda, ebitda_margin, free_cash_flow, free_cash_flow_margin, net_debt, net_debt_to_ebitda, rd_to_revenue, capex_to_revenue, effective_tax_rate\"}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "search_filings",
+                "args": {
+                  "query": "employees number of employees 2025 2024",
+                  "year": 2025,
+                  "company": "GOOGL"
+                },
+                "id": "call_15178540005523803510"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "search_filings",
+                "response": {
+                  "passages": [
+                    {
+                      "doc_id": "googl-release-fy2025",
+                      "company": "GOOGL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000012/googexhibit991q42025.htm",
+                      "kind": "table",
+                      "source_type": "earnings_release",
+                      "section": null,
+                      "accession": "0001652044-26-000012",
+                      "filed": "2026-02-04",
+                      "id": "googl-release-fy2025-af91e130814d73fd",
+                      "blocks": [
+                        17,
+                        17
+                      ],
+                      "text": "Quarter Ended December 31, 2024 2025 Google Search & other $ 54,034 $ 63,073 YouTube ads 10,473 11,383 Google Network 7,954 7,828 Google advertising 72,461 82,284 Google subscriptions, platforms, and devices 11,633 13,578 Google Services total 84,094 95,862 Google Cloud 11,955 17,664 Other Bets 400 370 Hedging gains (losses) 20 (68) Total revenues $ 96,469 $ 113,828 Total TAC $ 14,848 $ 16,597 Number of employees 183,323 190,820",
+                      "score": 0.727802,
+                      "rank": 1,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "googl-10k-fy2025",
+                      "company": "GOOGL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0001652044-26-000018",
+                      "filed": "2026-02-05",
+                      "id": "googl-10k-fy2025-11370778b3139b35",
+                      "blocks": [
+                        342,
+                        348
+                      ],
+                      "text": "• Changes to U.S. tax law enacted on July 4, 2025, allow, among other things, for immediate expensing of domestic research and experimentation costs and accelerated depreciation on eligible capital expenditures, the effects of which are included in operating cash flows for the year ended December 31, 2025.\n\n• Repurchases of Class A and Class C shares were $6.5 billion and $38.9 billion, respectively, totaling $45.4 billion for the year ended December 31, 2025.\n\n• Operating cash flow was $164.7 billion for the year ended December 31, 2025.\n\n• Capital expenditures, which primarily reflected investments in technical infrastructure, were $91.4 billion for the year ended December 31, 2025.\n\n• As of December 31, 2025, we had 190,820 employees.\n\nWe are monitoring ongoing developments surrounding international trade and the macroeconomic environment. As a result of volatility in international trade and financial markets, we may experience direct and indirect effects on our business, operations, and financial results. Our past results may not be indicative of our future performance, and our financial results may differ materially from historical trends.\n\nThe following table presents revenues by type (in millions):",
+                      "score": 0.695293,
+                      "rank": 2,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "googl-10k-fy2025",
+                      "company": "GOOGL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                      "kind": "text",
+                      "source_type": "10-K",
+                      "section": "Item 1 Business",
+                      "accession": "0001652044-26-000018",
+                      "filed": "2026-02-05",
+                      "id": "googl-10k-fy2025-d8f5be0e47402d6f",
+                      "blocks": [
+                        77,
+                        79
+                      ],
+                      "text": "As of December 31, 2025, Alphabet had 190,820 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to our employees.\n\nWhen appropriate we partner with outside companies on a contractual basis to provide a specialized service or to temporarily cover a short-term need. The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce. We choose our partners and staffing agencies carefully, and review their compliance with Google’s Supplier Code of Conduct.\n\nWe are subject to numerous United States (US) federal, state, and local, as well as foreign laws, and regulations covering a wide variety of subjects, and the scope of this coverage continues to broaden with continuing new legal and regulatory developments in the US and internationally. Like other companies in the technology industry, we face increasingly heightened scrutiny from both US and foreign governments with respect to our compliance with laws and regulations. Many of these laws and regulations are evolving and their applicability and scope, as interpreted by the courts, remain uncertain. Particularly with regard to AI; competition; consumer protection; content moderation, including access restrictions for minors; data privacy and security; intellectual property; news publications; and sustainability and other social matters, we have seen an increase in new and evolving laws and regulations, as well as related enforcement actions and investigations, being proposed and implemented in recent years by legislative and regulatory bodies around the world. As we have seen in recent years, different laws and regulations on the same topic may not always have the same requirements (and sometimes may seem to have conflicting requirements), and even when requirements overlap, the rules are not always consistently implemented, interpreted, and enforced from jurisdiction to jurisdiction.",
+                      "score": 0.694335,
+                      "rank": 3,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "googl-10k-fy2025",
+                      "company": "GOOGL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 15",
+                      "accession": "0001652044-26-000018",
+                      "filed": "2026-02-05",
+                      "id": "googl-10k-fy2025-3af29276a1304ec7",
+                      "blocks": [
+                        834,
+                        834
+                      ],
+                      "text": "Balance at Beginning of Year Additions Usage Balance at End of Year Year ended December 31, 2023 $ 1,213 $ 3,115 $ ( 2,737 ) $ 1,591 Year ended December 31, 2024 $ 1,591 $ 2,895 $ ( 2,850 ) $ 1,636 Year ended December 31, 2025 $ 1,636 $ 4,128 $ ( 3,408 ) $ 2,356",
+                      "score": 0.683398,
+                      "rank": 4,
+                      "method": "embedding"
+                    },
+                    {
+                      "doc_id": "googl-10k-fy2025",
+                      "company": "GOOGL",
+                      "year": 2025,
+                      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                      "kind": "table",
+                      "source_type": "10-K",
+                      "section": "Item 7 MD&A",
+                      "accession": "0001652044-26-000018",
+                      "filed": "2026-02-05",
+                      "id": "googl-10k-fy2025-b2ea37dcd9118f23",
+                      "blocks": [
+                        375,
+                        375
+                      ],
+                      "text": "Year Ended December 31, 2024 2025 General and administrative expenses $ 14,188 $ 21,482 General and administrative expenses as a percentage of revenues 4 % 5 %",
+                      "score": 0.679676,
+                      "rank": 5,
+                      "method": "embedding"
+                    }
+                  ],
+                  "index_available": true
+                },
+                "id": "call_15178540005523803510"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "propose_verdict",
+                "args": {
+                  "evidence_ids": [
+                    "googl-10k-fy2025-d8f5be0e47402d6f"
+                  ],
+                  "verdict": "supported",
+                  "explanation": "According to Alphabet's FY2025 10-K (Item 1 Business and Item 7 MD&A), as of December 31, 2025, Alphabet had 190,820 employees."
+                },
+                "id": "call_9751372143198374815"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 4432,
+          "candidatesTokenCount": 112,
+          "totalTokenCount": 4544,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4432
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.928302124957554
+    },
+    {
+      "kind": "tool",
+      "scope": "evidence",
+      "name": "propose_verdict",
+      "input": {
+        "evidence_ids": [
+          "googl-10k-fy2025-d8f5be0e47402d6f"
+        ],
+        "verdict": "supported",
+        "explanation": "According to Alphabet's FY2025 10-K (Item 1 Business and Item 7 MD&A), as of December 31, 2025, Alphabet had 190,820 employees."
+      },
+      "output": {
+        "draft_recorded": true,
+        "requires_review": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00010491709690541029
+    },
+    {
+      "kind": "handoff",
+      "scope": "controller",
+      "source": "evidence",
+      "destination": "review",
+      "repair": 0
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet had approximately 190,820 employees at the end of FY2025.\", \"draft\": {\"evidence_ids\": [\"googl-10k-fy2025-d8f5be0e47402d6f\"], \"verdict\": \"supported\", \"explanation\": \"According to Alphabet's FY2025 10-K (Item 1 Business and Item 7 MD&A), as of December 31, 2025, Alphabet had 190,820 employees.\"}, \"required_original_reads\": [\"googl-10k-fy2025-d8f5be0e47402d6f\"]}"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence",
+                "args": {
+                  "source_id": "googl-10k-fy2025-d8f5be0e47402d6f"
+                },
+                "id": "call_15366488358416196122"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 396,
+          "candidatesTokenCount": 45,
+          "totalTokenCount": 441,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 396
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.7717212090501562
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "read_evidence",
+      "input": {
+        "source_id": "googl-10k-fy2025-d8f5be0e47402d6f"
+      },
+      "output": {
+        "doc_id": "googl-10k-fy2025",
+        "company": "GOOGL",
+        "year": 2025,
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+        "kind": "text",
+        "source_type": "10-K",
+        "section": "Item 1 Business",
+        "accession": "0001652044-26-000018",
+        "filed": "2026-02-05",
+        "id": "googl-10k-fy2025-d8f5be0e47402d6f",
+        "blocks": [
+          77,
+          79
+        ],
+        "text": "As of December 31, 2025, Alphabet had 190,820 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to our employees.\n\nWhen appropriate we partner with outside companies on a contractual basis to provide a specialized service or to temporarily cover a short-term need. The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce. We choose our partners and staffing agencies carefully, and review their compliance with Google’s Supplier Code of Conduct.\n\nWe are subject to numerous United States (US) federal, state, and local, as well as foreign laws, and regulations covering a wide variety of subjects, and the scope of this coverage continues to broaden with continuing new legal and regulatory developments in the US and internationally. Like other companies in the technology industry, we face increasingly heightened scrutiny from both US and foreign governments with respect to our compliance with laws and regulations. Many of these laws and regulations are evolving and their applicability and scope, as interpreted by the courts, remain uncertain. Particularly with regard to AI; competition; consumer protection; content moderation, including access restrictions for minors; data privacy and security; intellectual property; news publications; and sustainability and other social matters, we have seen an increase in new and evolving laws and regulations, as well as related enforcement actions and investigations, being proposed and implemented in recent years by legislative and regulatory bodies around the world. As we have seen in recent years, different laws and regulations on the same topic may not always have the same requirements (and sometimes may seem to have conflicting requirements), and even when requirements overlap, the rules are not always consistently implemented, interpreted, and enforced from jurisdiction to jurisdiction."
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 0.00018750003073364496
+    },
+    {
+      "kind": "model",
+      "scope": "review",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "{\"claim\": \"Alphabet had approximately 190,820 employees at the end of FY2025.\", \"draft\": {\"evidence_ids\": [\"googl-10k-fy2025-d8f5be0e47402d6f\"], \"verdict\": \"supported\", \"explanation\": \"According to Alphabet's FY2025 10-K (Item 1 Business and Item 7 MD&A), as of December 31, 2025, Alphabet had 190,820 employees.\"}, \"required_original_reads\": [\"googl-10k-fy2025-d8f5be0e47402d6f\"]}"
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "read_evidence",
+                "args": {
+                  "source_id": "googl-10k-fy2025-d8f5be0e47402d6f"
+                },
+                "id": "call_15366488358416196122"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "read_evidence",
+                "response": {
+                  "doc_id": "googl-10k-fy2025",
+                  "company": "GOOGL",
+                  "year": 2025,
+                  "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+                  "kind": "text",
+                  "source_type": "10-K",
+                  "section": "Item 1 Business",
+                  "accession": "0001652044-26-000018",
+                  "filed": "2026-02-05",
+                  "id": "googl-10k-fy2025-d8f5be0e47402d6f",
+                  "blocks": [
+                    77,
+                    79
+                  ],
+                  "text": "As of December 31, 2025, Alphabet had 190,820 employees. We have work councils and statutory employee representation obligations in certain countries, and we are committed to supporting protected labor rights, maintaining an open culture, and listening to our employees.\n\nWhen appropriate we partner with outside companies on a contractual basis to provide a specialized service or to temporarily cover a short-term need. The employees of our suppliers and staffing partners — vendors and temporary staff, respectively — and independent contractors who are self-employed, make up our extended workforce. We choose our partners and staffing agencies carefully, and review their compliance with Google’s Supplier Code of Conduct.\n\nWe are subject to numerous United States (US) federal, state, and local, as well as foreign laws, and regulations covering a wide variety of subjects, and the scope of this coverage continues to broaden with continuing new legal and regulatory developments in the US and internationally. Like other companies in the technology industry, we face increasingly heightened scrutiny from both US and foreign governments with respect to our compliance with laws and regulations. Many of these laws and regulations are evolving and their applicability and scope, as interpreted by the courts, remain uncertain. Particularly with regard to AI; competition; consumer protection; content moderation, including access restrictions for minors; data privacy and security; intellectual property; news publications; and sustainability and other social matters, we have seen an increase in new and evolving laws and regulations, as well as related enforcement actions and investigations, being proposed and implemented in recent years by legislative and regulatory bodies around the world. As we have seen in recent years, different laws and regulations on the same topic may not always have the same requirements (and sometimes may seem to have conflicting requirements), and even when requirements overlap, the rules are not always consistently implemented, interpreted, and enforced from jurisdiction to jurisdiction."
+                },
+                "id": "call_15366488358416196122"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_review",
+                "args": {
+                  "approved": true,
+                  "issues": []
+                },
+                "id": "call_14963736053866003119"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 1033,
+          "candidatesTokenCount": 17,
+          "totalTokenCount": 1050,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1033
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "status": "ok",
+      "latency_seconds": 0.9036274169338867
+    },
+    {
+      "kind": "tool",
+      "scope": "review",
+      "name": "record_review",
+      "input": {
+        "approved": true,
+        "issues": []
+      },
+      "output": {
+        "review_recorded": true
+      },
+      "status": "ok",
+      "attempt": 0,
+      "latency_seconds": 5.4999953135848045e-05
+    },
+    {
+      "kind": "finalize",
+      "scope": "controller",
+      "status": "ok",
+      "repair": 0
+    }
+  ],
+  "original_trace_sha256": "eb58d6659363fd3c8484df23e0a6e39ff055e484f0ccfd0af7bd0e731ee32e6a"
+}

@@ -1,0 +1,759 @@
+{
+  "case": {
+    "id": "final-029",
+    "claim": "Apple's diluted EPS was $10.00 in FY2031.",
+    "expected": {
+      "verdict": "insufficient_evidence",
+      "company": "AAPL",
+      "fiscal_year": 2031
+    },
+    "category": "missing_coverage",
+    "gold_status": "AI-assisted reference; confirmed correct by Sonia Yin in project chat"
+  },
+  "attempt": {
+    "case_id": "final-029",
+    "system": "agent",
+    "repeat": 0,
+    "status": "complete",
+    "score": {
+      "passed": true,
+      "failures": []
+    },
+    "latency_seconds": 4.941323624923825,
+    "tool_calls": 5,
+    "usage": {
+      "input_tokens": 14384,
+      "output_tokens": 289,
+      "total_tokens": 14673,
+      "usage_complete": true,
+      "model_calls": 5,
+      "retries": 0,
+      "estimated_cost_usd": null,
+      "actual_spend_usd": null,
+      "cost_note": "Estimate unavailable for missing usage, retries, cached/thinking tokens, or absent pricing. Billing is not measured."
+    }
+  },
+  "output": {
+    "verdict": "insufficient_evidence",
+    "calc_id": "calc-1",
+    "evidence_ids": [],
+    "sources": {},
+    "calculation": {
+      "company": "AAPL",
+      "fiscal_year": 2031,
+      "metric": "eps_diluted",
+      "formula": "reported observation",
+      "status": "insufficient_evidence",
+      "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+      "sources": {},
+      "observations": [],
+      "operation": "fact",
+      "measure": "eps_diluted",
+      "claimed_value": "10.00",
+      "claimed_unit": "USD/shares",
+      "verdict": "insufficient_evidence",
+      "calc_id": "calc-1",
+      "calculation_type": "numeric_equality"
+    },
+    "explanation": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+    "evidence_provenance": {},
+    "checked_scope": {
+      "company": "AAPL",
+      "fiscal_year": 2031
+    }
+  },
+  "events": [
+    {
+      "kind": "model",
+      "turn": 0,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's diluted EPS was $10.00 in FY2031."
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset."
+                },
+                "id": "call_14215531556053381185"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2641,
+          "candidatesTokenCount": 57,
+          "totalTokenCount": 2698,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2641
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.7981504159979522
+    },
+    {
+      "kind": "tool",
+      "name": "record_plan",
+      "input": {
+        "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset."
+      },
+      "output": {
+        "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset.",
+        "recorded": true
+      },
+      "status": "ok",
+      "latency_seconds": 3.658304922282696e-05
+    },
+    {
+      "kind": "model",
+      "turn": 1,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's diluted EPS was $10.00 in FY2031."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset."
+                },
+                "id": "call_14215531556053381185"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset.",
+                  "recorded": true
+                },
+                "id": "call_14215531556053381185"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "eps_diluted",
+                  "company": "AAPL",
+                  "year": 2031
+                },
+                "id": "call_3384478493973313072"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2757,
+          "candidatesTokenCount": 34,
+          "totalTokenCount": 2791,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2757
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.824700666940771
+    },
+    {
+      "kind": "tool",
+      "name": "get_financial_fact",
+      "input": {
+        "metric": "eps_diluted",
+        "company": "AAPL",
+        "year": 2031
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2031,
+        "metric": "eps_diluted",
+        "formula": "reported observation",
+        "status": "insufficient_evidence",
+        "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+        "sources": {},
+        "observations": []
+      },
+      "status": "ok",
+      "latency_seconds": 0.0002688340609893203
+    },
+    {
+      "kind": "model",
+      "turn": 2,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's diluted EPS was $10.00 in FY2031."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset."
+                },
+                "id": "call_14215531556053381185"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset.",
+                  "recorded": true
+                },
+                "id": "call_14215531556053381185"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "eps_diluted",
+                  "company": "AAPL",
+                  "year": 2031
+                },
+                "id": "call_3384478493973313072"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2031,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+                  "sources": {},
+                  "observations": []
+                },
+                "id": "call_3384478493973313072"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "verdict": "insufficient_evidence",
+                  "explanation": "Apple's diluted EPS for FY2031 is missing from the loaded dataset (loaded years for Apple are 2022 to 2026).",
+                  "evidence_ids": []
+                },
+                "id": "call_9428627291610152597"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2871,
+          "candidatesTokenCount": 66,
+          "totalTokenCount": 2937,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2871
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.127037875005044
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "verdict": "insufficient_evidence",
+        "explanation": "Apple's diluted EPS for FY2031 is missing from the loaded dataset (loaded years for Apple are 2022 to 2026).",
+        "evidence_ids": []
+      },
+      "output": {
+        "error": "Call calculate before submitting a numeric verdict"
+      },
+      "status": "error",
+      "latency_seconds": 2.704095095396042e-05
+    },
+    {
+      "kind": "model",
+      "turn": 3,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's diluted EPS was $10.00 in FY2031."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset."
+                },
+                "id": "call_14215531556053381185"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset.",
+                  "recorded": true
+                },
+                "id": "call_14215531556053381185"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "eps_diluted",
+                  "company": "AAPL",
+                  "year": 2031
+                },
+                "id": "call_3384478493973313072"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2031,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+                  "sources": {},
+                  "observations": []
+                },
+                "id": "call_3384478493973313072"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "verdict": "insufficient_evidence",
+                  "explanation": "Apple's diluted EPS for FY2031 is missing from the loaded dataset (loaded years for Apple are 2022 to 2026).",
+                  "evidence_ids": []
+                },
+                "id": "call_9428627291610152597"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "submit_verdict",
+                "response": {
+                  "error": "Call calculate before submitting a numeric verdict"
+                },
+                "id": "call_9428627291610152597"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "unit": "USD/shares",
+                  "claimed_value": "10.00",
+                  "year": 2031,
+                  "measure": "eps_diluted",
+                  "company": "AAPL"
+                },
+                "id": "call_8727845581472484465"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 2958,
+          "candidatesTokenCount": 56,
+          "totalTokenCount": 3014,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 2958
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 1.3334010830149055
+    },
+    {
+      "kind": "tool",
+      "name": "calculate",
+      "input": {
+        "operation": "fact",
+        "unit": "USD/shares",
+        "claimed_value": "10.00",
+        "year": 2031,
+        "measure": "eps_diluted",
+        "company": "AAPL"
+      },
+      "output": {
+        "company": "AAPL",
+        "fiscal_year": 2031,
+        "metric": "eps_diluted",
+        "formula": "reported observation",
+        "status": "insufficient_evidence",
+        "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+        "sources": {},
+        "observations": [],
+        "operation": "fact",
+        "measure": "eps_diluted",
+        "claimed_value": "10.00",
+        "claimed_unit": "USD/shares",
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1",
+        "calculation_type": "numeric_equality"
+      },
+      "status": "ok",
+      "latency_seconds": 0.0006125409854575992
+    },
+    {
+      "kind": "model",
+      "turn": 4,
+      "status": "ok",
+      "input": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Apple's diluted EPS was $10.00 in FY2031."
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "record_plan",
+                "args": {
+                  "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset."
+                },
+                "id": "call_14215531556053381185"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "record_plan",
+                "response": {
+                  "plan": "Check Apple's diluted EPS in FY2031. Note loaded years for AAPL are 2022-2026. FY2031 is outside the loaded dataset.",
+                  "recorded": true
+                },
+                "id": "call_14215531556053381185"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "get_financial_fact",
+                "args": {
+                  "metric": "eps_diluted",
+                  "company": "AAPL",
+                  "year": 2031
+                },
+                "id": "call_3384478493973313072"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "get_financial_fact",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2031,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+                  "sources": {},
+                  "observations": []
+                },
+                "id": "call_3384478493973313072"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "verdict": "insufficient_evidence",
+                  "explanation": "Apple's diluted EPS for FY2031 is missing from the loaded dataset (loaded years for Apple are 2022 to 2026).",
+                  "evidence_ids": []
+                },
+                "id": "call_9428627291610152597"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "submit_verdict",
+                "response": {
+                  "error": "Call calculate before submitting a numeric verdict"
+                },
+                "id": "call_9428627291610152597"
+              }
+            }
+          ]
+        },
+        {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "calculate",
+                "args": {
+                  "operation": "fact",
+                  "unit": "USD/shares",
+                  "claimed_value": "10.00",
+                  "year": 2031,
+                  "measure": "eps_diluted",
+                  "company": "AAPL"
+                },
+                "id": "call_8727845581472484465"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "calculate",
+                "response": {
+                  "company": "AAPL",
+                  "fiscal_year": 2031,
+                  "metric": "eps_diluted",
+                  "formula": "reported observation",
+                  "status": "insufficient_evidence",
+                  "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+                  "sources": {},
+                  "observations": [],
+                  "operation": "fact",
+                  "measure": "eps_diluted",
+                  "claimed_value": "10.00",
+                  "claimed_unit": "USD/shares",
+                  "verdict": "insufficient_evidence",
+                  "calc_id": "calc-1",
+                  "calculation_type": "numeric_equality"
+                },
+                "id": "call_8727845581472484465"
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "content": {
+          "parts": [
+            {
+              "functionCall": {
+                "name": "submit_verdict",
+                "args": {
+                  "verdict": "insufficient_evidence",
+                  "evidence_ids": [],
+                  "explanation": "Apple's diluted EPS for FY2031 is missing from the loaded dataset (loaded years for Apple are 2022 to 2026).",
+                  "calc_id": "calc-1"
+                },
+                "id": "call_241589097116328319"
+              }
+            }
+          ],
+          "role": "model"
+        },
+        "usage": {
+          "promptTokenCount": 3157,
+          "candidatesTokenCount": 76,
+          "totalTokenCount": 3233,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3157
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "retries": 0
+      },
+      "latency_seconds": 0.8569700000807643
+    },
+    {
+      "kind": "tool",
+      "name": "submit_verdict",
+      "input": {
+        "verdict": "insufficient_evidence",
+        "evidence_ids": [],
+        "explanation": "Apple's diluted EPS for FY2031 is missing from the loaded dataset (loaded years for Apple are 2022 to 2026).",
+        "calc_id": "calc-1"
+      },
+      "output": {
+        "verdict": "insufficient_evidence",
+        "calc_id": "calc-1",
+        "evidence_ids": [],
+        "sources": {},
+        "calculation": {
+          "company": "AAPL",
+          "fiscal_year": 2031,
+          "metric": "eps_diluted",
+          "formula": "reported observation",
+          "status": "insufficient_evidence",
+          "reason": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+          "sources": {},
+          "observations": [],
+          "operation": "fact",
+          "measure": "eps_diluted",
+          "claimed_value": "10.00",
+          "claimed_unit": "USD/shares",
+          "verdict": "insufficient_evidence",
+          "calc_id": "calc-1",
+          "calculation_type": "numeric_equality"
+        },
+        "explanation": "Expected one AAPL/eps_diluted/2031 observation; found 0",
+        "evidence_provenance": {},
+        "checked_scope": {
+          "company": "AAPL",
+          "fiscal_year": 2031
+        }
+      },
+      "status": "ok",
+      "latency_seconds": 4.854099825024605e-05
+    }
+  ],
+  "original_trace_sha256": "e43204fd2dd67f97efba85d54a5cb7be2f0a470a381323d1c8670ebefcee8488"
+}
