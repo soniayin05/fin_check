@@ -1,12 +1,13 @@
 # Final evaluation evidence
 
-No final results exist yet. `development_20261127.json` contains redacted,
-versioned development counters and original trace hashes. It includes failures
-and interrupted batches and must not be presented as held-out accuracy.
-Interpretation is in `docs/DEVELOPMENT_2026-11-27.md`.
+The completed core evaluation is in `heldout_20261128/`; the new actual-author
+F1 answer grades are in `f1_preselected_20261128/`. Start with
+`docs/FINAL_REPORT_GUIDE.md` for the current writing plan and evidence tables.
 
-Raw traces, source text and PDF contents stay under ignored `artifacts/local/`.
-Commit separately reviewed final evidence here after the frozen held-out run.
+Historical development records below include interrupted and failed attempts.
+They are retained for provenance and must not replace the current final figures.
+Public per-case exports are committed; private uploads remain under ignored
+`artifacts/local/`.
 
 November 28 F1 development retrieval and answer results are in `retrieval_answers_20261128.json`. Answer grades were AI-assisted and user-confirmed, including the explicit rq-25 correction. They are not independent human judgments. Raw answers/checkpoints stay local; input hashes identify the evaluated versions.
 

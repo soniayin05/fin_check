@@ -1,0 +1,45 @@
+{
+  "kind": "Synthetic UI examples, not held-out visual evaluation",
+  "model_calls_for_generation": 0,
+  "samples": [
+    {
+      "file": "sample-correct.png",
+      "printed_values": [
+        {
+          "year": 2023,
+          "value": "211.9"
+        },
+        {
+          "year": 2024,
+          "value": "245.1"
+        }
+      ],
+      "expected_behavior": "After reviewing the readings: supported for both rounded values."
+    },
+    {
+      "file": "sample-incorrect.png",
+      "printed_values": [
+        {
+          "year": 2024,
+          "value": "250.0"
+        }
+      ],
+      "expected_behavior": "After reviewing the 250.0 reading: contradicted; cached FY2024 value is about 245.122 USD billions."
+    },
+    {
+      "file": "sample-missing-year.png",
+      "printed_values": [
+        {
+          "year": 2031,
+          "value": "300.0"
+        }
+      ],
+      "expected_behavior": "After reviewing FY2031: insufficient evidence in the current snapshot, not contradicted."
+    },
+    {
+      "file": "sample-unlabeled.png",
+      "printed_values": [],
+      "expected_behavior": "No exact numeric claim should be checked. Empty extraction or an estimate/unclear reading needing review is acceptable."
+    }
+  ]
+}

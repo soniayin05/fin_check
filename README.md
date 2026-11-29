@@ -1,5 +1,7 @@
 # FinCheck
 
+For final-report structure and verified result tables, read [the report guide](docs/FINAL_REPORT_GUIDE.md).
+
 Optional image support is now available through `python3 -m fincheck_visual serve`.
 Open `http://127.0.0.1:8766/visual` to read PNG/JPEG images or scanned PDF pages,
 review labeled numbers, and check approved annual figures against cached facts.
